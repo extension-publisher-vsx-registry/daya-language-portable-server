@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/License-Open%20Source-orange?style=for-the-badge" alt="Open Source">
 </p>
 
-<img src = "daya.png">
+<img src = "dayaku.png">
 
 ---
 
