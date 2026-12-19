@@ -1,0 +1,18 @@
+if (!(Test-Path $PROFILE)) { New-Item -Path $PROFILE -Type File -Force | Out-Null }
+
+$func = @'
+function main {
+    param([string]$file = "main.asm")
+    $base = [System.IO.Path]::GetFileNameWithoutExtension($file)
+    nasm -f win64 $file -o "$base.obj"
+    if ($LASTEXITCODE -eq 0) {
+        gcc -no-pie "$base.obj" -o "$base.exe"
+        if ($LASTEXITCODE -eq 0) {
+            & ".\$base.exe"
+        }
+    }
+}
+'@
+
+Add-Content -Path $PROFILE -Value "`n$func"
+. $PROFILE

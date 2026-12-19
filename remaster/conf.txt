@@ -1,0 +1,13 @@
+$nasmDir = Get-ChildItem -Path "C:\Program Files", "C:\Program Files (x86)", "$env:LOCALAPPDATA" -Filter "nasm.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty DirectoryName
+
+if ($nasmDir) {
+    $currentPath = [Environment]::GetEnvironmentVariable("Path", "User")
+    if ($currentPath -notlike "*$nasmDir*") {
+        [Environment]::SetEnvironmentVariable("Path", "$currentPath;$nasmDir", "User")
+    }
+    $env:Path += ";$nasmDir"
+    Write-Host "Berhasil ditemukan di: $nasmDir" -ForegroundColor Green
+    nasm -v
+} else {
+    Write-Host "nasm.exe belum terinstal. Jalankan: winget install NASM.NASM" -ForegroundColor Yellow
+}

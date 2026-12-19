@@ -1,0 +1,16 @@
+; Pack 19: env — Application Configuration & Environment Helpers for Daya (.dya)
+mod app_port():
+    ret 18081
+end
+
+mod db_path():
+    ret "data/app.sqlite"
+end
+
+mod save_env(path, key, val):
+    file_write path key + "=" + val + "\n"
+end
+
+mod load_env(path):
+    ret file_read path
+end

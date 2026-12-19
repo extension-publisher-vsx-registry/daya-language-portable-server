@@ -1,0 +1,12 @@
+# Daya Language Extension (`.dya`)
+
+VS Code / Antigravity extension written in TypeScript providing:
+- **`.dya` Language Detection & Syntax Highlighting**: TextMate grammar ([syntaxes/daya.tmLanguage.json](syntaxes/daya.tmLanguage.json)) + folding/bracket matching ([language-configuration.json](language-configuration.json)).
+- **`.dya` File Icon Theme**: Displays [icons/daya.png](icons/daya.png) for all `.dya` files (`Daya File Icons`).
+- **One-Click Run (`daya.runFile`)**: Automatically locates `daya.exe` (or `./daya` on Linux/macOS) in the workspace, parent folders, or `PATH`, and runs `daya.exe <file.dya>` from the editor title play button, explorer context menu, or editor context menu.
+- **Standalone Build (`daya.buildExe`)**: Compiles the active `.dya` file into a standalone `.exe` (`terminal`, `gui`, or `web` mode) with `icon/icon.ico`.
+- **Automatic Windows Registry Association**: Automatically runs `daya.exe register` on activation on Windows (or manually via `Daya: Register .dya File Icon & Association`).
+- **Flutter-style tree guides** (`├── │ └──`): drawn as an overlay on the indentation, so your code never moves. The guides of the block under the cursor are highlighted. Run **Format Document** (`Shift+Alt+F`) so every block is indented consistently and all lines line up.
+- **Colour settings** (Settings → search "daya"): `daya.guides.color`, `daya.guides.activeColor`, `daya.guides.corner` (square / rounded), `daya.guides.dashes`, `daya.guides.style` (flutter / off), `daya.closingLabels.mode|minLines|color`, and per-token colours `daya.colors.keyword|declaration|builtin|api|string|number|boolean|comment|variable|operator|package`. `daya.colors.preset` (default / pygo-dark / midnight / monokai / light) recolours Daya code on ANY VS Code theme, while `default` follows the active theme. Command palette: **Daya: Choose Code Colour Preset**, **Daya: Choose Colour Theme** (PyGo Dark, Midnight, Monokai, Light) and **Daya: Reset Custom Colours**.
+- **Live syntax-error diagnostics** with codes: `DY001` unterminated string, `DY002` unclosed block, `DY003` stray `end`, `DY004` `elif`/`else` without `if`, `DY005` `break`/`cont` outside `while`, `DY006`/`DY007` parentheses, `DY008`-`DY013` malformed statements (missing condition, bad `mod`/`import`, invalid syntax / missing `=`), `DY101` division by zero (warning).
+- **Closing labels** after `end` (toggle with `daya.closingLabels`) and **autocomplete** for all Daya keywords + installed `package/pack/` modules.

@@ -1,0 +1,20 @@
+; Pack 34: health — Laptop & PC Hardware Health Diagnostics (daya_health.dll)
+mod cek_laptop():
+    pc_health
+end
+
+mod ram_usage():
+    ret pc_ram
+end
+
+mod disk_free_gb():
+    ret pc_disk
+end
+
+mod battery_pct():
+    ret pc_battery
+end
+
+mod uptime_min():
+    ret pc_uptime
+end

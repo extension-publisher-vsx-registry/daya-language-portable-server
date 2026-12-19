@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayaServer — Modern Full-Stack Dashboard</title>
+  <link rel="icon" type="image/png" href="/icon/icon.png" />
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icon/icon.png" alt="Daya" class="brand-icon" onerror="this.style.display='none'" />
+      <div>
+        <h1>DayaServer <span class="badge badge-live">LIVE</span></h1>
+        <p class="subtitle">Win32 IOCP &bull; SQLite3 &bull; Package Manager &bull; Llama AI</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-stats">
+      <div class="card stat-card">
+        <span class="label">Total Requests</span>
+        <strong id="statReq">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="label">Active Connections</span>
+        <strong id="statActive">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="label">Total Connections</span>
+        <strong id="statConn">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="label">Bytes Sent</span>
+        <strong id="statSent">0</strong>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Statistics Visual Chart</h2>
+        <span class="badge">Live Telemetry</span>
+      </div>
+      <div id="liveChart" class="live-chart"></div>
+    </section>
+
+    <section class="grid-main">
+      <div class="card">
+        <h2>SQLite Database (<code>data/app.sqlite</code>)</h2>
+        <form id="itemForm" class="form-row">
+          <input id="itemName" type="text" placeholder="Item name (e.g. Deploy Laravel)" required />
+          <input id="itemStatus" type="text" placeholder="Status (e.g. active)" value="active" required />
+          <button type="submit" class="btn btn-primary">Add Row</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody">
+              <tr><td colspan="3" class="muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Upstream Proxies (Laravel &amp; npm)</h2>
+        <p class="muted">Auto-connected to <code>127.0.0.1:8000</code> (Laravel) and <code>127.0.0.1:5173</code> (npm/Vite).</p>
+        <div class="proxy-list">
+          <div class="proxy-item">
+            <div>
+              <strong>Laravel Upstream</strong>
+              <div class="muted"><code>/laravel</code> &rarr; <code>127.0.0.1:8000</code></div>
+            </div>
+            <button class="btn btn-secondary" onclick="testProxy('/laravel', 'laravelOut')">Ping</button>
+          </div>
+          <pre id="laravelOut" class="output">Not tested yet</pre>
+
+          <div class="proxy-item">
+            <div>
+              <strong>npm / Vite Upstream</strong>
+              <div class="muted"><code>/npm</code> &rarr; <code>127.0.0.1:5173</code></div>
+            </div>
+            <button class="btn btn-secondary" onclick="testProxy('/npm', 'npmOut')">Ping</button>
+          </div>
+          <pre id="npmOut" class="output">Not tested yet</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <div class="card">
+        <h2>Mobile / LAN Router Access (HP)</h2>
+        <p class="muted">Open any of these URLs on your phone (HP) connected to the same Wi-Fi router:</p>
+        <div id="lanUrls" class="proxy-list">
+          <div class="muted">Loading LAN URLs...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Network Diagnostics (Ping, Port &amp; Firewall)</h2>
+        <div class="form-row">
+          <input id="diagHost" type="text" value="127.0.0.1" placeholder="Host / IP" />
+          <input id="diagPort" type="number" value="18081" placeholder="Port" style="max-width:110px" />
+        </div>
+        <div class="form-row">
+          <button type="button" class="btn btn-primary" onclick="runPing()">Ping</button>
+          <button type="button" class="btn btn-secondary" onclick="runPortCheck()">Check Port</button>
+          <button type="button" class="btn btn-secondary" onclick="runFirewall()">Firewall</button>
+        </div>
+        <pre id="diagOut" class="output">Click a diagnostic button above...</pre>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <div class="card">
+        <h2>Windows Package Installer (<code>package/pack/</code>)</h2>
+        <form id="pkgForm" class="form-row">
+          <input id="pkgUrl" type="text" placeholder="GitHub repo or .zip/.dya URL" required />
+          <input id="pkgName" type="text" placeholder="Folder name (optional)" style="max-width:160px" />
+          <button type="submit" class="btn btn-primary">Install</button>
+        </form>
+        <div id="pkgStatus" class="muted" style="margin-bottom:10px;"></div>
+        <div id="pkgList" class="proxy-list">
+          <div class="muted">Loading installed packages...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Windows Terminal Runner</h2>
+        <form id="sysForm" class="form-row">
+          <input id="sysCmd" type="text" placeholder="Command (e.g. php -v, npm -v, dir)" required />
+          <button type="submit" class="btn btn-secondary">Run</button>
+        </form>
+        <pre id="sysOut" class="output">Ready to run commands...</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/public/app.js"></script>
+</body>
+</html>

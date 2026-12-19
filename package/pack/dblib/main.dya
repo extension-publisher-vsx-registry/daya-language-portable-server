@@ -1,0 +1,13 @@
+; Pack 6: dblib — SQLite Database Helpers for Daya (.dya)
+mod init_db(path):
+    db_open path
+    db_exec "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, status TEXT NOT NULL)"
+end
+
+mod tampil_tabel(sql):
+    db_show sql
+end
+
+mod sql_exec(sql):
+    db_exec sql
+end

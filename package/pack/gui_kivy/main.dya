@@ -1,0 +1,24 @@
+; Pack 30: gui_kivy — Kivy-style Touch & Responsive Card Elements for Daya (.dya)
+mod kv_box(title, body_html):
+    ret "<div style=\"background:rgba(15,23,42,.88);border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:18px;margin-bottom:14px;\"><h3 style=\"margin:0 0 8px;color:#38bdf8\">" + title + "</h3>" + body_html + "</div>"
+end
+
+mod kv_button(label, onclick_js, color_hex):
+    ret "<button onclick=\"" + onclick_js + "\" style=\"padding:12px 20px;border:none;border-radius:14px;background:" + color_hex + ";color:#fff;font-weight:700;cursor:pointer;\">" + label + "</button>"
+end
+
+mod kv_label(text):
+    ret "<p style=\"margin:6px 0;color:#e2e8f0;font-size:15px;\">" + text + "</p>"
+end
+
+mod kv_input(id, placeholder):
+    ret "<input id=\"" + id + "\" placeholder=\"" + placeholder + "\" style=\"width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;margin-bottom:10px;\">"
+end
+
+mod kv_run_app(title, html_content, port, w, h):
+    doc = "<!DOCTYPE html><html><body style=\"margin:0;padding:24px;font-family:system-ui;background:#020617;color:#f8fafc;\">" + html_content + "</body></html>"
+    file_write "public/kivy_app.html" doc
+    srv_dir "/public" "./public"
+    srv_listen_bg port
+    gui_web title ("http://127.0.0.1:" + port + "/public/kivy_app.html") w h
+end

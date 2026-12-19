@@ -1,0 +1,19 @@
+; Interactive input & calculation in Daya
+nama = input "Masukkan nama Anda: "
+angka_pertama = input "Masukkan angka pertama: "
+angka_kedua = input "Masukkan angka kedua: "
+
+hasil_tambah = angka_pertama + angka_kedua
+hasil_kali = angka_pertama * angka_kedua
+
+pin "Halo, " + nama + "!"
+pin "Hasil tambah: " + hasil_tambah
+pin "Hasil kali: " + hasil_kali
+
+if hasil_tambah > 100
+    pin "Kategori: Besar"
+elif hasil_tambah == 50
+    pin "Kategori: Pas 50"
+else
+    pin "Kategori: Kecil"
+end

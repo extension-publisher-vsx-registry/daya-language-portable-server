@@ -1,0 +1,18 @@
+; Pack 5: sysinfo — Terminal & Network Diagnostics Helpers for Daya (.dya)
+mod banner(judul, subjudul):
+    color 11
+    box judul subjudul
+    color 7
+end
+
+mod cek_port(host, port):
+    net_check host port
+end
+
+mod ping_host(host):
+    net_ping host
+end
+
+mod cek_fw(port):
+    fw_status port
+end

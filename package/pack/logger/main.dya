@@ -1,0 +1,28 @@
+; Pack 20: logger — Structured Application Logger for Daya (.dya)
+mod log_info(msg):
+    color 11
+    print "[INFO] " + msg
+    color 7
+end
+
+mod log_ok(msg):
+    color 10
+    print "[OK]   " + msg
+    color 7
+end
+
+mod log_warn(msg):
+    color 14
+    print "[WARN] " + msg
+    color 7
+end
+
+mod log_err(msg):
+    color 12
+    print "[ERR]  " + msg
+    color 7
+end
+
+mod log_to_file(path, msg):
+    file_write path "[LOG] " + msg + "\n"
+end

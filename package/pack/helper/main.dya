@@ -1,0 +1,8 @@
+; Installed package module inside package/pack/helper/main.dya
+mod sapa(nama):
+    pin "Halo dari package/pack/helper, " + nama + "!"
+end
+
+mod hitung_luas(panjang, lebar):
+    ret panjang * lebar
+end

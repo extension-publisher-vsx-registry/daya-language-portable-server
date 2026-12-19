@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daya GUI Studio — App Builder &amp; Settings</title>
+  <link rel="icon" type="image/png" href="/icon/icon.png" />
+  <link rel="stylesheet" href="/public/gui_app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="/icon/icon.png" alt="Daya Icon" onerror="this.style.display='none'" />
+        <div>
+          <strong>Daya Studio</strong>
+          <span>GUI App Builder</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" onclick="showTab('builder', this)">GUI Settings</button>
+        <button class="nav-btn" onclick="showTab('database', this)">SQLite Data</button>
+        <button class="nav-btn" onclick="showTab('preview', this)">Live Preview</button>
+      </nav>
+      <div class="sidebar-footer">
+        <small>Engine: Win32 IOCP + WebView</small>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section id="tab-builder" class="tab active">
+        <header class="page-head">
+          <h2>GUI App &amp; .exe Settings</h2>
+          <span class="pill">Custom Icon + Mode</span>
+        </header>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Application Configuration</h3>
+            <div class="field">
+              <label>App Title</label>
+              <input id="cfgTitle" type="text" value="My Daya Desktop App" oninput="updateCode()" />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>Window Width</label>
+                <input id="cfgWidth" type="number" value="1100" oninput="updateCode()" />
+              </div>
+              <div class="field">
+                <label>Window Height</label>
+                <input id="cfgHeight" type="number" value="720" oninput="updateCode()" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>Build Mode</label>
+                <select id="cfgMode" onchange="updateCode()">
+                  <option value="web" selected>web (Modern HTML/CSS/JS WebView)</option>
+                  <option value="gui">gui (Native Win32 GUI, no console)</option>
+                  <option value="terminal">terminal (Console App)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Server Port</label>
+                <input id="cfgPort" type="number" value="18083" oninput="updateCode()" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Custom Icon Path (<code>.ico</code> / <code>.png</code>)</label>
+              <input id="cfgIcon" type="text" value="icon/icon.ico" oninput="updateCode()" />
+            </div>
+            <div class="field">
+              <label>SQLite Database Path</label>
+              <input id="cfgDb" type="text" value="data/app.sqlite" oninput="updateCode()" />
+            </div>
+            <div class="field">
+              <label>Output .exe Name</label>
+              <input id="cfgExe" type="text" value="my_app.exe" oninput="updateCode()" />
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Generated <code>.dya</code> &amp; Build Command</h3>
+            <pre id="genDya" class="code-box"></pre>
+            <h4>Compile to Standalone <code>.exe</code></h4>
+            <pre id="genCmd" class="code-box cmd-box"></pre>
+            <button class="btn-primary" onclick="copyBuildCmd()">Copy Build Command</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-database" class="tab">
+        <header class="page-head">
+          <h2>SQLite Database (<code>data/app.sqlite</code>)</h2>
+          <button class="btn-secondary" onclick="loadDb()">Refresh</button>
+        </header>
+        <div class="panel">
+          <form id="dbForm" class="form-inline">
+            <input id="dbName" type="text" placeholder="Record name..." required />
+            <input id="dbStatus" type="text" value="active" placeholder="Status..." required />
+            <button type="submit" class="btn-primary">Save to SQLite</button>
+          </form>
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Status</th></tr></thead>
+            <tbody id="dbRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-preview" class="tab">
+        <header class="page-head">
+          <h2>Icon &amp; Window Preview</h2>
+        </header>
+        <div class="panel preview-card">
+          <div class="mock-window">
+            <div class="mock-titlebar">
+              <img src="/icon/icon.png" alt="Icon" onerror="this.style.display='none'" />
+              <span id="prevTitle">My Daya Desktop App</span>
+            </div>
+            <div class="mock-body">
+              <p><strong>Mode:</strong> <span id="prevMode">web</span></p>
+              <p><strong>Size:</strong> <span id="prevSize">1100 x 720</span></p>
+              <p><strong>Icon:</strong> <code id="prevIcon">icon/icon.ico</code></p>
+              <p><strong>Database:</strong> <code id="prevDb">data/app.sqlite</code></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/public/gui_app.js"></script>
+</body>
+</html>

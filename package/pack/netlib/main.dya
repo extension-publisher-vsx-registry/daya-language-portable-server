@@ -1,0 +1,14 @@
+; Pack 7: netlib — Web Response & Server Route Helpers for Daya (.dya)
+mod buat_json(kunci, nilai):
+    ret "{\"" + kunci + "\":\"" + nilai + "\"}"
+end
+
+mod buat_html(judul, isi):
+    ret "<!DOCTYPE html><html><head><title>" + judul + "</title></head><body><h1>" + judul + "</h1><p>" + isi + "</p></body></html>"
+end
+
+mod pasang_api_standar():
+    srv_stats "/api/stats"
+    srv_network "/api/network"
+    srv_net_tools
+end

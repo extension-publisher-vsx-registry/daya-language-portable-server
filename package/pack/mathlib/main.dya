@@ -1,0 +1,72 @@
+; Pack 2: mathlib — Math, Number Theory & Recursion Module for Daya (.dya)
+mod abs_val(x):
+    if x < 0:
+        ret 0 - x
+    end
+    ret x
+end
+
+mod pow_int(base, exp):
+    r = 1
+    i = 0
+    while i < exp:
+        r = r * base
+        i = i + 1
+    end
+    ret r
+end
+
+mod gcd(a, b):
+    while b != 0:
+        t = a % b
+        a = b
+        b = t
+    end
+    ret a
+end
+
+mod lcm(a, b):
+    g = gcd(a, b)
+    if g == 0:
+        ret 0
+    end
+    ret (a / g) * b
+end
+
+mod is_even(n):
+    if n % 2 == 0:
+        ret 1
+    end
+    ret 0
+end
+
+mod is_prime(n):
+    if n < 2:
+        ret 0
+    end
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            ret 0
+        end
+        i = i + 1
+    end
+    ret 1
+end
+
+mod fib(n):
+    if n <= 1:
+        ret n
+    end
+    ret fib(n - 1) + fib(n - 2)
+end
+
+mod clamp(val, lo, hi):
+    if val < lo:
+        ret lo
+    end
+    if val > hi:
+        ret hi
+    end
+    ret val
+end

@@ -1,0 +1,23 @@
+; Pack 9: datetime — Time, Duration & Age Calculation Helpers for Daya (.dya)
+mod jam_ke_detik(jam):
+    ret jam * 3600
+end
+
+mod menit_ke_detik(menit):
+    ret menit * 60
+end
+
+mod detik_ke_menit(detik):
+    ret detik / 60
+end
+
+mod hari_ke_jam(hari):
+    ret hari * 24
+end
+
+mod hitung_umur(tahun_lahir, tahun_sekarang):
+    if tahun_sekarang < tahun_lahir:
+        ret 0
+    end
+    ret tahun_sekarang - tahun_lahir
+end

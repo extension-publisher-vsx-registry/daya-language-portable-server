@@ -1,0 +1,12 @@
+; Pack 24: middleware — API Response & Server Middleware Helpers for Daya (.dya)
+mod ok_json(msg):
+    ret "{\"ok\":true,\"message\":\"" + msg + "\"}"
+end
+
+mod err_json(code, msg):
+    ret "{\"ok\":false,\"code\":" + code + ",\"error\":\"" + msg + "\"}"
+end
+
+mod register_health(path, service_name):
+    srv_json path "{\"ok\":true,\"service\":\"" + service_name + "\"}"
+end

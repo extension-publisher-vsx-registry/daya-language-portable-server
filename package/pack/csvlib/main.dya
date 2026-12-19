@@ -1,0 +1,12 @@
+; Pack 15: csvlib — CSV & Tabular Row Helpers for Daya (.dya)
+mod csv_row2(a, b):
+    ret a + "," + b
+end
+
+mod csv_row3(a, b, c):
+    ret a + "," + b + "," + c
+end
+
+mod csv_save(path, header, row1, row2):
+    file_write path header + "\n" + row1 + "\n" + row2 + "\n"
+end

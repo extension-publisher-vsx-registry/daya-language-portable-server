@@ -1,0 +1,51 @@
+; Pack 1: stats — Statistics & Data Analysis Module for Daya (.dya)
+mod sum2(a, b):
+    ret a + b
+end
+
+mod sum3(a, b, c):
+    ret a + b + c
+end
+
+mod mean2(a, b):
+    ret (a + b) / 2
+end
+
+mod mean3(a, b, c):
+    ret (a + b + c) / 3
+end
+
+mod min2(a, b):
+    if a < b:
+        ret a
+    end
+    ret b
+end
+
+mod max2(a, b):
+    if a > b:
+        ret a
+    end
+    ret b
+end
+
+mod range2(a, b):
+    if a > b:
+        ret a - b
+    end
+    ret b - a
+end
+
+mod variance2(a, b):
+    m = (a + b) / 2
+    d1 = a - m
+    d2 = b - m
+    ret (d1 * d1 + d2 * d2) / 2
+end
+
+mod pct(part, total):
+    if total == 0:
+        ret 0
+    end
+    ret (part * 100) / total
+end

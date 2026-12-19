@@ -1,0 +1,20 @@
+; Custom variable names + if/elif/else/end
+masukan = 50
+if masukan > 100
+    pin "Besar"
+elif masukan == 20
+    pin "Pas 20"
+elif masukan == 30
+    pin "Pas 30"
+elif masukan == 40
+    pin "Pas 40"
+else
+    pin "Kecil"
+end
+
+; Custom variable calculations
+harga_satuan = 15000
+jumlah_beli = 3
+diskon = 5000
+total_bayar = harga_satuan * jumlah_beli - diskon
+pin "Total bayar: " + total_bayar

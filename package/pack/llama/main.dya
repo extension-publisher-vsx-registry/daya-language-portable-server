@@ -1,0 +1,16 @@
+; Pack 10: llama — Llama.cpp Server & AI Chat Response Module for Daya (.dya)
+mod llama_boot(model_path, port):
+    llama_start model_path port
+end
+
+mod llama_chat(prompt):
+    ret llama_ask "127.0.0.1" 8080 prompt
+end
+
+mod llama_chat_at(host, port, prompt):
+    ret llama_ask host port prompt
+end
+
+mod llama_expose(route_path, port):
+    srv_llama route_path "127.0.0.1" port
+end

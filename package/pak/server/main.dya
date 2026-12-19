@@ -1,0 +1,37 @@
+; Full-stack Public/LAN Daya (.dya) Server:
+;   - Auto-creates data/app.sqlite in folder data/
+;   - Auto-starts Laravel (artisan) & npm (package.json) on http://127.0.0.1 if present
+;   - Accessible from Phone (HP) on the same Wi-Fi router (0.0.0.0)
+;   - HTML/CSS/JS Web UI (public/) + Windows Package Installer + Terminal Runner
+
+sys "echo [Daya] Starting Full-Stack Server..."
+
+; Auto-detect and launch Laravel / npm dev servers in background on 127.0.0.1
+srv_auto_dev
+
+; Open SQLite database in data/ (auto-created) & initialize table
+db_open "data/app.sqlite"
+db_exec "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, status TEXT NOT NULL)"
+
+; Expose SQLite JSON API endpoints
+srv_db "/api/items" "SELECT id, name, status FROM items ORDER BY id DESC"
+srv_db_post "/api/items" "INSERT INTO items (name, status) VALUES (?, ?)"
+
+; Live IOCP stats, LAN/HP URLs, Network Diagnostics & Web Package Installer
+srv_stats "/api/stats"
+srv_network "/api/network"
+srv_net_tools
+srv_json "/health" "{\"status\":\"ok\",\"lang\":\"Daya\",\"engine\":\"IOCP+SQLite+LAN\"}"
+
+; Reverse proxy routes to Laravel (127.0.0.1:8000) & npm/Vite (127.0.0.1:5173)
+srv_proxy "/laravel" "127.0.0.1" 8000
+srv_proxy "/npm" "127.0.0.1" 5173
+
+; Serve Web UI (HTML, CSS, JS)
+srv_dir "/public" "./public"
+srv_dir "/icon" "./icon"
+srv_dir "/" "./public"
+
+p = 18081
+fw_status p
+srv_public p

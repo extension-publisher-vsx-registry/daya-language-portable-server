@@ -1,0 +1,40 @@
+; Pack 28: gui_tk — Tkinter-style Native Win32 GUI Elements for Daya (.dya)
+mod tk_window(title, w, h):
+    gui_win title w h
+end
+
+mod tk_icon(path):
+    gui_icon path
+end
+
+mod tk_frame(title, x, y, w, h):
+    gui_panel title x y w h
+end
+
+mod tk_label(text, x, y, w, h):
+    gui_label text x y w h
+end
+
+mod tk_entry(default_text, x, y, w, h):
+    gui_input default_text x y w h
+end
+
+mod tk_button(text, x, y, w, h, alert_msg):
+    gui_btn text x y w h alert_msg
+end
+
+mod tk_sql_button(text, x, y, w, h, sql):
+    gui_btn_sql text x y w h sql
+end
+
+mod tk_listbox(x, y, w, h):
+    gui_list x y w h
+end
+
+mod tk_alert(title, msg):
+    gui_msg title msg
+end
+
+mod tk_mainloop():
+    gui_show
+end

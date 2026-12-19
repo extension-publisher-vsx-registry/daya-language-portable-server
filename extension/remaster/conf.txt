@@ -1,0 +1,3 @@
+$npmPrefix = npm config get prefix
+$env:Path = "$npmPrefix;$env:Path"
+vsce --version

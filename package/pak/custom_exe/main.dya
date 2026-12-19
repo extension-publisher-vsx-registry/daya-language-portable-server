@@ -1,0 +1,21 @@
+; Custom .exe Appearance Example in Daya (.dya)
+; Build into a standalone GUI .exe with custom icon:
+;   .\daya.exe build package\pak\custom_exe\main.dya my_custom_app.exe gui icon/icon.ico
+
+import theme
+import dblib
+
+set_icon("icon/icon.ico")
+init_db("data/app.sqlite")
+
+gui_win "Custom Branded Daya App" 560 360
+gui_panel "Application Appearance & Icon" 16 14 512 110
+gui_label "Window Icon: icon/icon.ico (embedded into .exe!)" 30 42 480 22
+gui_label "Database: data/app.sqlite (auto-created)" 30 70 480 22
+
+gui_panel "Database Records" 16 136 512 150
+gui_list 30 160 484 114
+gui_db_refresh "SELECT id, name, status FROM items ORDER BY id DESC"
+
+gui_btn "Test Info" 16 300 130 34 "Custom .exe icon & appearance active!"
+gui_show

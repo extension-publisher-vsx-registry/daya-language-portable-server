@@ -1,0 +1,13 @@
+; Pack 16: theme — Customize GUI Window, Icon & .exe Appearance for Daya (.dya)
+mod set_icon(icon_path):
+    gui_icon icon_path
+end
+
+mod launch_web_app(title, url, width, height, icon_path):
+    gui_icon icon_path
+    gui_web title url width height
+end
+
+mod build_custom_exe(dya_path, exe_path, mode, icon_path):
+    sys ".\\daya.exe build \"" + dya_path + "\" \"" + exe_path + "\" " + mode + " \"" + icon_path + "\""
+end
