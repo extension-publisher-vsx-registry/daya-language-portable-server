@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon/icon.png" alt="Daya Programming Language Logo" width="200" height="400">
+  <img src="https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/icon/icon.png" alt="Daya Programming Language Logo" width="200" height="200">
 </p>
 
 <h1 align="center">⚡ Daya Programming Language & Portable Server</h1>
@@ -10,12 +10,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Language-Daya%20(.dya)-blue?style=for-the-badge" alt="Daya Language">
-  <img src="https://img.shields.io/badge/Server-Portable%20LSP-success?style=for-the-badge" alt="Portable Server">
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey?style=for-the-badge" alt="Cross Platform">
-  <img src="https://img.shields.io/badge/License-Open%20Source-orange?style=for-the-badge" alt="Open Source">
+  <a href = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/releases"> <img src="https://img.shields.io/badge/Server-Portable%20LSP-success?style=for-the-badge" alt="Portable Server"><a/>
+  <a href = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/tags" ><img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey?style=for-the-badge" alt="Cross Platform"><a/>
+  <a href = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server" ><img src="https://img.shields.io/badge/License-Open%20Source-orange?style=for-the-badge" alt="Open Source"><a/>
 </p>
 
-<img src = "dayaku.png">
+<img src = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/dayaku.png ">
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-<img src = "dy.png">
+<img src = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/dy.png">
 
 ## 📑 Table of Contents
 
@@ -40,6 +40,8 @@
 * [License](#-license)
 
 ---
+
+<img src = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/dya.png">
 
 ## ✨ Key Features
 
