@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/icon/icon.png" alt="Daya Programming Language Logo" width="200" height="400">
+  <img src="https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/icon/icon.png" alt="Daya Programming Language Logo" width="200" height="200">
 </p>
 
 <h1 align="center">⚡ Daya Programming Language & Portable Server</h1>
