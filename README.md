@@ -15,6 +15,8 @@
   <img src="https://img.shields.io/badge/License-Open%20Source-orange?style=for-the-badge" alt="Open Source">
 </p>
 
+<img src = "daya.png">
+
 ---
 
 **Daya** is a versatile, modern programming language designed to make software development effortless—from CLI scripts, TUI apps, cross-platform GUIs, and *game development* to *web servers* and AI integration. Using the `.dya` file extension, Daya comes bundled with a comprehensive *standard library* (`pack/`) and ready-to-run sample projects (`pak/`).
