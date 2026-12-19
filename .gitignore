@@ -9,7 +9,6 @@
 *.log
 *.log.*
 *.sig
-*daya.asm.*
 
 pkg/
 src/
