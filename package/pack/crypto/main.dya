@@ -1,0 +1,22 @@
+; Pack 8: crypto — OTP, Token & Simple Checksum Utilities for Daya (.dya)
+mod gen_otp(digits):
+    base = 10
+    i = 1
+    while i < digits:
+        base = base * 10
+        i = i + 1
+    end
+    lo = base / 10
+    r = rand (base - lo)
+    ret lo + r
+end
+
+mod gen_token(prefix):
+    n1 = rand 99999
+    n2 = rand 99999
+    ret prefix + "_" + n1 + "_" + n2
+end
+
+mod checksum_num(a, b, c):
+    ret ((a * 31 + b * 17 + c * 13) % 9973)
+end

@@ -1,0 +1,20 @@
+; Pack 32: gui_toga — Toga-style Split-View & Table App Elements for Daya (.dya)
+mod toga_box(heading, content_html):
+    ret "<div style=\"padding:18px;border-radius:12px;border:1px solid #334155;background:#0f172a;margin-bottom:14px;\"><h3 style=\"margin:0 0 10px\">" + heading + "</h3>" + content_html + "</div>"
+end
+
+mod toga_button(label, js_action):
+    ret "<button onclick=\"" + js_action + "\" style=\"padding:9px 16px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#f8fafc;cursor:pointer;\">" + label + "</button>"
+end
+
+mod toga_table(col1, col2, val1, val2):
+    ret "<table style=\"width:100%;border-collapse:collapse\"><tr><th style=\"text-align:left;padding:8px;border-bottom:1px solid #334155\">" + col1 + "</th><th style=\"text-align:left;padding:8px;border-bottom:1px solid #334155\">" + col2 + "</th></tr><tr><td style=\"padding:8px\">" + val1 + "</td><td style=\"padding:8px\">" + val2 + "</td></tr></table>"
+end
+
+mod toga_app(title, body_html, port, w, h):
+    doc = "<!DOCTYPE html><html><body style=\"margin:0;padding:24px;font-family:system-ui;background:#090d16;color:#f1f5f9;\">" + body_html + "</body></html>"
+    file_write "public/toga_app.html" doc
+    srv_dir "/public" "./public"
+    srv_listen_bg port
+    gui_web title ("http://127.0.0.1:" + port + "/public/toga_app.html") w h
+end

@@ -1,0 +1,10 @@
+; Package Template for Daya (.dya)
+; How to share your own package:
+;   1. Create a GitHub repository with `main.dya` at the root
+;   2. Define reusable functions using `mod nama_fungsi(param1, param2): ... end`
+;   3. Other users install it with: .\daya.exe install https://github.com/user/repo
+;   4. And import it in any .dya script with: import repo
+
+mod contoh_fungsi(nama):
+    ret "Halo dari package buatan sendiri, " + nama + "!"
+end

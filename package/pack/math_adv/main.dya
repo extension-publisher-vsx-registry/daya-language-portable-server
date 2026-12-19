@@ -1,0 +1,37 @@
+; Pack 33: math_adv — Advanced Math & Scientific Computing (daya_math.dll)
+; Note: sin, cos, tan, log return values scaled by 1000 (e.g. sin(30) = 500 -> 0.500)
+mod sqrt(x):
+    ret m_sqrt x
+end
+
+mod sin_deg(deg):
+    ret m_sin deg
+end
+
+mod cos_deg(deg):
+    ret m_cos deg
+end
+
+mod tan_deg(deg):
+    ret m_tan deg
+end
+
+mod ln_scaled(x):
+    ret m_log x
+end
+
+mod power(base, exp):
+    ret m_pow base exp
+end
+
+mod factorial(n):
+    ret m_fact n
+end
+
+mod pythagoras(a, b):
+    ret m_sqrt (a * a + b * b)
+end
+
+mod circle_area(r):
+    ret (3141 * r * r) / 1000
+end

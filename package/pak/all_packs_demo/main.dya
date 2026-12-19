@@ -1,0 +1,47 @@
+; Demo importing and running all 10 Daya packages from package/pack/
+import stats
+import mathlib
+import strlib
+import finance
+import sysinfo
+import dblib
+import netlib
+import crypto
+import datetime
+import llama
+
+banner("Daya 10-Pack Suite", "Testing stats, math, finance, crypto, SQLite & Llama")
+
+; 1. stats
+print "mean3(10, 20, 30) = " + mean3(10, 20, 30)
+print "variance2(10, 20) = " + variance2(10, 20)
+print "pct(45, 90) = " + pct(45, 90) + "%"
+
+; 2. mathlib
+print "pow_int(2, 10) = " + pow_int(2, 10)
+print "gcd(48, 18) = " + gcd(48, 18)
+print "is_prime(29) = " + is_prime(29)
+print "fib(10) = " + fib(10)
+
+; 3. strlib
+print wrap_tag("h1", "Daya")
+print badge("Status", "OK")
+
+; 4. finance
+print "total_harga = " + total_harga(100000, 2, 10, 11)
+
+; 5. crypto
+print "OTP 6-digit = " + gen_otp(6)
+print "Token = " + gen_token("DY")
+
+; 6. datetime
+print "2 jam = " + jam_ke_detik(2) + " detik"
+print "Umur = " + hitung_umur(2000, 2026)
+
+; 7. dblib
+init_db("data/app.sqlite")
+tampil_tabel("SELECT id, name, status FROM items ORDER BY id DESC")
+
+; 8. llama (offline check / live check)
+jawab = llama_ask "127.0.0.1" 18088 "Halo Llama!"
+print "Llama reply: " + jawab

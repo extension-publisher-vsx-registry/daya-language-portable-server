@@ -1,0 +1,36 @@
+; Pack 29: gui_qt — PyQt / PySide-style Widget & Layout Elements for Daya (.dya)
+mod q_application(icon_path):
+    gui_icon icon_path
+end
+
+mod q_main_window(title, w, h):
+    gui_win title w h
+end
+
+mod q_group_box(title, x, y, w, h):
+    gui_panel title x y w h
+end
+
+mod q_label(text, x, y, w, h):
+    gui_label text x y w h
+end
+
+mod q_line_edit(placeholder, x, y, w, h):
+    gui_input placeholder x y w h
+end
+
+mod q_push_button(text, x, y, w, h, msg):
+    gui_btn text x y w h msg
+end
+
+mod q_cmd_button(text, x, y, w, h, cmd):
+    gui_btn_cmd text x y w h cmd
+end
+
+mod q_list_widget(x, y, w, h):
+    gui_list x y w h
+end
+
+mod q_exec():
+    gui_show
+end

@@ -1,0 +1,16 @@
+; Pack 39: seclib — Developer Security, Hashing, UUID v4 & Base64 (daya_sec.dll)
+mod uuid():
+    ret sec_uuid
+end
+
+mod hash_str(text):
+    ret sec_hash text
+end
+
+mod b64_encode(text):
+    ret sec_b64e text
+end
+
+mod b64_decode(text):
+    ret sec_b64d text
+end

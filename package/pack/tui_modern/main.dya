@@ -1,0 +1,36 @@
+; Pack 37: tui_modern — Composable Modern TrueColor Terminal UI Pack (100% Pure .dya)
+mod m_header(title, subtitle, r, g, b):
+    tui_header title subtitle r g b
+end
+
+mod m_card(title, body, r, g, b):
+    tui_card title body r g b
+end
+
+mod m_badge(label, r, g, b):
+    tui_badge label r g b
+end
+
+mod m_divider(r, g, b):
+    tui_line r g b
+end
+
+mod m_kv(key, val, r, g, b):
+    tui_rgb r g b
+    print "  " + key + " : " + val
+    tui_reset
+end
+
+mod m_status_ok(msg):
+    tui_badge "OK" 16 185 129
+    tui_rgb 226 232 240
+    print " " + msg
+    tui_reset
+end
+
+mod m_status_warn(msg):
+    tui_badge "WARN" 245 158 11
+    tui_rgb 226 232 240
+    print " " + msg
+    tui_reset
+end

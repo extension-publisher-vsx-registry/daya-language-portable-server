@@ -1,0 +1,13 @@
+{
+  "iconDefinitions": {
+    "daya-file": {
+      "iconPath": "./daya.png"
+    }
+  },
+  "fileExtensions": {
+    "dya": "daya-file"
+  },
+  "languageIds": {
+    "daya": "daya-file"
+  }
+}

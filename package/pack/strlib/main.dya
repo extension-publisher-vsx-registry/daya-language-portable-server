@@ -1,0 +1,29 @@
+; Pack 3: strlib — String & Formatting Utilities for Daya (.dya)
+mod join2(a, b, sep):
+    ret a + sep + b
+end
+
+mod wrap_tag(tag, content):
+    ret "<" + tag + ">" + content + "</" + tag + ">"
+end
+
+mod badge(label, value):
+    ret "[" + label + ": " + value + "]"
+end
+
+mod repeat_str(s, count):
+    out = ""
+    i = 0
+    while i < count:
+        out = out + s
+        i = i + 1
+    end
+    ret out
+end
+
+mod is_empty(s):
+    if len s == 0:
+        ret 1
+    end
+    ret 0
+end

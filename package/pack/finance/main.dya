@@ -1,0 +1,25 @@
+; Pack 4: finance — Business, Tax, Discount & Loan Calculations for Daya (.dya)
+mod diskon(harga, persen):
+    potongan = (harga * persen) / 100
+    ret harga - potongan
+end
+
+mod pajak(harga, persen):
+    ret (harga * persen) / 100
+end
+
+mod total_harga(harga_satuan, qty, diskon_persen, pajak_persen):
+    sub = harga_satuan * qty
+    stlh_diskon = diskon(sub, diskon_persen)
+    ppn = pajak(stlh_diskon, pajak_persen)
+    ret stlh_diskon + ppn
+end
+
+mod bunga_sederhana(pokok, persen_tahun, tahun):
+    ret (pokok * persen_tahun * tahun) / 100
+end
+
+mod cicilan_bulanan(pokok, persen_tahun, bulan):
+    bunga = (pokok * persen_tahun * bulan) / 1200
+    ret (pokok + bunga) / bulan
+end

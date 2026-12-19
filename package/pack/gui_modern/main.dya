@@ -1,0 +1,115 @@
+; Pack 27: gui_modern — Composable Modern UI Elements (100% Pure .dya)
+; Compose custom animated dashboards, sidebars, cards, forms, and tables
+; by calling individual element functions directly in .dya!
+
+mod ui_theme_css(accent_hex, accent2_hex):
+    c1 = ":root{--bg:#060914;--side:#0c1222;--card:rgba(17,24,39,.82);--bd:rgba(148,163,184,.16);--tx:#f1f5f9;--mu:#94a3b8;--ac:" + accent_hex + ";--ac2:" + accent2_hex + ";}"
+    c2 = "*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:radial-gradient(circle at top right,rgba(99,102,241,.2),transparent 55%),var(--bg);color:var(--tx)}"
+    c3 = ".shell{display:flex;min-height:100vh}.side{width:248px;background:var(--side);border-right:1px solid var(--bd);padding:22px 16px;display:flex;flex-direction:column;gap:18px;transition:width .25s ease}"
+    c4 = ".brand{display:flex;align-items:center;gap:12px}.brand img{width:36px;height:36px;border-radius:10px}.nav{display:flex;flex-direction:column;gap:8px;flex:1}"
+    c5 = ".nbtn{text-align:left;padding:11px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mu);cursor:pointer;font-weight:600;transition:all .2s ease}"
+    c6 = ".nbtn:hover,.nbtn.on{background:rgba(99,102,241,.18);border-color:rgba(99,102,241,.4);color:var(--tx);transform:translateX(4px)}"
+    c7 = ".main{flex:1;padding:28px;overflow-y:auto}.tab{display:none;animation:fadeSlide .3s ease}.tab.on{display:block}"
+    c8 = "@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}"
+    c9 = ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}"
+    c10 = ".card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:16px;transition:transform .2s ease,border-color .2s ease}"
+    c11 = ".card:hover{transform:translateY(-3px);border-color:var(--ac2)}.stat strong{font-size:1.8rem;background:linear-gradient(90deg,#fff,var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}"
+    c12 = ".row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:#050811;color:var(--tx)}"
+    c13 = ".btn{padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--ac),#4f46e5);color:#fff;font-weight:600;cursor:pointer;transition:transform .12s ease}.btn:active{transform:scale(.97)}"
+    c14 = ".badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.35);color:var(--ac2)}"
+    c15 = "table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left}"
+    ret c1 + c2 + c3 + c4 + c5 + c6 + c7 + c8 + c9 + c10 + c11 + c12 + c13 + c14 + c15
+end
+
+mod ui_runtime_js():
+    j1 = "function goTab(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.nbtn').forEach(x=>x.classList.remove('on'));document.getElementById('t-'+id).classList.add('on');if(b)b.classList.add('on');}"
+    j2 = "async function syncStats(){try{const r=await fetch('/api/stats');const d=await r.json();const q=i=>document.getElementById(i);if(q('sReq'))q('sReq').textContent=d.total_requests||0;if(q('sAct'))q('sAct').textContent=d.active_connections||0;if(q('sCon'))q('sCon').textContent=d.total_connections||0;if(q('sSnt'))q('sSnt').textContent=d.bytes_sent||0;}catch(e){}}"
+    j3 = "async function syncDb(){try{const r=await fetch('/api/items');const rows=await r.json();const tb=document.getElementById('dbBody');if(tb)tb.innerHTML=rows.map(x=>`<tr><td>${x.id}</td><td>${x.name}</td><td><span class='badge'>${x.status}</span></td></tr>`).join('')||'<tr><td colspan=3>No rows</td></tr>';}catch(e){}}"
+    j4 = "document.getElementById('fDb')?.addEventListener('submit',async e=>{e.preventDefault();const n=document.getElementById('iName').value.trim();const s=document.getElementById('iStat').value.trim();if(!n)return;await fetch('/api/items',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,status:s})});document.getElementById('iName').value='';syncDb();syncStats();});"
+    j5 = "syncStats();syncDb();setInterval(syncStats,2500);"
+    ret j1 + j2 + j3 + j4 + j5
+end
+
+; --- Composable UI Elements ---
+mod ui_head(title):
+    ret "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><title>" + title + "</title><link rel=\"icon\" type=\"image/png\" href=\"/icon/icon.png\"><link rel=\"stylesheet\" href=\"/public/modern_dash.css\"></head><body><div class=\"shell\">"
+end
+
+mod ui_sidebar_open(title, subtitle):
+    ret "<aside class=\"side\"><div class=\"brand\"><img src=\"/icon/icon.png\"><div><strong>" + title + "</strong><div style=\"font-size:12px;color:#94a3b8\">" + subtitle + "</div></div></div><nav class=\"nav\">"
+end
+
+mod ui_nav_item(tab_id, label, is_active):
+    if is_active == 1:
+        ret "<button class=\"nbtn on\" onclick=\"goTab('" + tab_id + "',this)\">" + label + "</button>"
+    end
+    ret "<button class=\"nbtn\" onclick=\"goTab('" + tab_id + "',this)\">" + label + "</button>"
+end
+
+mod ui_sidebar_close():
+    ret "</nav></aside><main class=\"main\">"
+end
+
+mod ui_tab_open(tab_id, heading, is_active):
+    if is_active == 1:
+        ret "<section id=\"t-" + tab_id + "\" class=\"tab on\"><h2>" + heading + "</h2>"
+    end
+    ret "<section id=\"t-" + tab_id + "\" class=\"tab\"><h2>" + heading + "</h2>"
+end
+
+mod ui_tab_close():
+    ret "</section>"
+end
+
+mod ui_grid_open():
+    ret "<div class=\"grid\">"
+end
+
+mod ui_grid_close():
+    ret "</div>"
+end
+
+mod ui_stat_card(label, elem_id, initial_val):
+    ret "<div class=\"card stat\"><div>" + label + "</div><strong id=\"" + elem_id + "\">" + initial_val + "</strong></div>"
+end
+
+mod ui_card(title, body_html):
+    ret "<div class=\"card\"><h3>" + title + "</h3>" + body_html + "</div>"
+end
+
+mod ui_badge(text):
+    ret "<span class=\"badge\">" + text + "</span>"
+end
+
+mod ui_button(label, onclick_js):
+    ret "<button class=\"btn\" onclick=\"" + onclick_js + "\">" + label + "</button>"
+end
+
+mod ui_sqlite_crud_widget():
+    f = "<form id=\"fDb\" class=\"row\"><input id=\"iName\" placeholder=\"Record name...\" required><input id=\"iStat\" value=\"active\" required><button class=\"btn\">Save</button></form>"
+    t = "<table><thead><tr><th>ID</th><th>Name</th><th>Status</th></tr></thead><tbody id=\"dbBody\"></tbody></table>"
+    ret "<div class=\"card\">" + f + t + "</div>"
+end
+
+mod ui_footer():
+    ret "</main></div><script src=\"/public/modern_dash.js\"></script></body></html>"
+end
+
+mod ui_write_app(html_body, accent_hex, accent2_hex):
+    file_write "public/modern_dash.css" ui_theme_css(accent_hex, accent2_hex)
+    file_write "public/modern_dash.js" ui_runtime_js()
+    file_write "public/modern_dash.html" html_body
+end
+
+mod ui_run_webview(title, port, width, height, icon_path):
+    gui_icon icon_path
+    db_open "data/app.sqlite"
+    db_exec "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, status TEXT NOT NULL)"
+    srv_db "/api/items" "SELECT id, name, status FROM items ORDER BY id DESC"
+    srv_db_post "/api/items" "INSERT INTO items (name, status) VALUES (?, ?)"
+    srv_stats "/api/stats"
+    srv_dir "/public" "./public"
+    srv_dir "/icon" "./icon"
+    srv_listen_bg port
+    gui_web title ("http://127.0.0.1:" + port + "/public/modern_dash.html") width height
+end

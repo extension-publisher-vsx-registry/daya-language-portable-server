@@ -1,0 +1,24 @@
+; Pack 17: media — Audio, Video & Image (PNG, JPG, JPEG, BMP, GIF, TIFF) for Daya (.dya)
+mod play_audio(path):
+    audio_play path
+end
+
+mod stop_audio():
+    audio_stop
+end
+
+mod play_video(path, width, height):
+    video_play path width height
+end
+
+mod draw_image(path, x, y, w, h):
+    game_image path x y w h
+end
+
+mod draw_gui_image(path, x, y, w, h):
+    gui_image path x y w h
+end
+
+mod play_sfx(freq, ms):
+    game_beep freq ms
+end

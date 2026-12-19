@@ -1,0 +1,20 @@
+; Pack 13: oslib — Python-like OS, File & Process Utilities for Daya (.dya)
+mod run_cmd(cmd):
+    sys cmd
+end
+
+mod run_bg(cmd):
+    spawn cmd
+end
+
+mod write_text(path, content):
+    file_write path content
+end
+
+mod read_text(path):
+    ret file_read path
+end
+
+mod sleep_ms(ms):
+    sleep ms
+end

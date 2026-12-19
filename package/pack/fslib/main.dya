@@ -1,0 +1,20 @@
+; Pack 38: fslib — Developer Filesystem & Project Scaffolding (daya_fs.dll)
+mod mkdir(path):
+    fs_mkdir path
+end
+
+mod exists(path):
+    ret fs_exists path
+end
+
+mod copy_file(src, dst):
+    fs_copy src dst
+end
+
+mod rm_file(path):
+    fs_rm path
+end
+
+mod ls(path):
+    fs_ls path
+end

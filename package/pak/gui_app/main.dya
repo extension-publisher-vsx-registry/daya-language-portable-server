@@ -1,0 +1,40 @@
+; Custom Modern GUI Dashboard composed 100% from `gui_modern` elements in Daya (.dya)
+; Compile to standalone GUI .exe (zero console + custom icon):
+;   .\daya.exe build package\pak\gui_app\main.dya gui_modern_app.exe web icon/icon.ico
+
+import gui_modern
+
+; Compose custom layout using individual UI elements
+h = ui_head("Daya Custom Studio")
+h = h + ui_sidebar_open("Daya Studio", "Composable UI")
+h = h + ui_nav_item("home", "Dashboard", 1)
+h = h + ui_nav_item("data", "SQLite Data", 0)
+h = h + ui_nav_item("tools", "Custom Widgets", 0)
+h = h + ui_sidebar_close()
+
+; Tab 1: Dashboard
+h = h + ui_tab_open("home", "System Overview", 1)
+h = h + ui_grid_open()
+h = h + ui_stat_card("Total Requests", "sReq", "0")
+h = h + ui_stat_card("Active Connections", "sAct", "0")
+h = h + ui_stat_card("Total Connections", "sCon", "0")
+h = h + ui_stat_card("Bytes Sent", "sSnt", "0")
+h = h + ui_grid_close()
+h = h + ui_card("Composable Daya UI", "<p>Every sidebar item, card, stat, and button is assembled directly in <code>.dya</code>! " + ui_badge("v2.2") + "</p>" + ui_button("Refresh Telemetry", "syncStats()"))
+h = h + ui_tab_close()
+
+; Tab 2: SQLite Data
+h = h + ui_tab_open("data", "SQLite Database (data/app.sqlite)", 0)
+h = h + ui_sqlite_crud_widget()
+h = h + ui_tab_close()
+
+; Tab 3: Custom Widgets
+h = h + ui_tab_open("tools", "Custom GUI Elements", 0)
+h = h + ui_card("Python-Style GUI Packs Available", "<p>Import <code>gui_modern</code>, <code>gui_tk</code>, <code>gui_qt</code>, <code>gui_kivy</code>, <code>gui_simple</code>, or <code>gui_toga</code> directly in your <code>.dya</code> scripts.</p>")
+h = h + ui_tab_close()
+
+h = h + ui_footer()
+
+; Write generated HTML + CSS (custom accent colors) + JS and launch WebView
+ui_write_app(h, "#6366f1", "#22d3ee")
+ui_run_webview("Daya Custom Studio", 18083, 1140, 720, "icon/icon.ico")

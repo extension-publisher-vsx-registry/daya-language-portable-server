@@ -1,0 +1,11 @@
+; String variables, concatenation, and comparison in Daya
+nama_depan = "Daya"
+versi = 2
+pesan = "Halo dari bahasa " + nama_depan + " v" + versi
+pin pesan
+
+if nama_depan == "Daya"
+    pin "Bahasa dikenali!"
+else
+    pin "Bahasa lain"
+end

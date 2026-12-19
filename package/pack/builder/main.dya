@@ -1,0 +1,20 @@
+; Pack 26: builder — Developer Build, Compile & Release Pipeline for Daya (.dya)
+mod build_terminal(dya_file, exe_file):
+    sys ".\\daya.exe build \"" + dya_file + "\" \"" + exe_file + "\" terminal"
+end
+
+mod build_gui(dya_file, exe_file, icon_file):
+    sys ".\\daya.exe build \"" + dya_file + "\" \"" + exe_file + "\" gui \"" + icon_file + "\""
+end
+
+mod build_web(dya_file, exe_file, icon_file):
+    sys ".\\daya.exe build \"" + dya_file + "\" \"" + exe_file + "\" web \"" + icon_file + "\""
+end
+
+mod compile_dll():
+    sys "gcc -O3 -Wall -Wextra -shared src/daya_server.c -o daya_server.dll -Wl,--out-implib,libdaya_server.a -lws2_32 -lsqlite3 -lwinhttp -luser32 -lgdi32 -lshell32 -lgdiplus -lwinmm"
+end
+
+mod compile_daya():
+    sys "nasm -f win64 daya.asm -o daya.o && windres daya.rc -O coff -o daya_res.o && gcc -no-pie daya.o daya_res.o -o daya.exe"
+end

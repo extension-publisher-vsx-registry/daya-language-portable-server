@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Daya",
+  "scopeName": "source.daya",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#builtins" },
+    { "include": "#operators" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.daya",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.line.number-sign.daya",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.daya",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.daya",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.integer.daya",
+          "match": "\\b[0-9]+\\b"
+        },
+        {
+          "name": "constant.language.boolean.daya",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(import)\\s+([A-Za-z_][A-Za-z0-9_]*|\"[^\"]*\")",
+          "captures": {
+            "1": { "name": "keyword.other.import.daya" },
+            "2": { "name": "entity.name.type.package.daya entity.name.package.daya support.class.daya" }
+          }
+        },
+        {
+          "name": "storage.type.function.daya",
+          "match": "\\b(mod|def)\\b"
+        },
+        {
+          "name": "keyword.other.import.daya",
+          "match": "\\bimport\\b"
+        },
+        {
+          "name": "keyword.control.daya",
+          "match": "\\b(if|elif|else|end|while|break|cont|ret|return)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.daya",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.daya",
+          "match": "\\b(pin|print|input|len|rand|sleep|file_read|file_write|sys|spawn|wget|arr_set|arr_get)\\b"
+        },
+        {
+          "name": "support.function.server.daya",
+          "match": "\\b(srv_html|srv_text|srv_json|srv_dir|srv_stats|srv_listen|srv_listen_bg|srv_public|srv_public_bg|srv_proxy|srv_network|srv_net_tools|srv_auto_dev|srv_llama|db_open|db_exec|db_show|srv_db|srv_db_post|net_ping|net_check|fw_status|fw_allow|llama_start|llama_ask)\\b"
+        },
+        {
+          "name": "support.function.gui.daya",
+          "match": "\\b(cls|color|box|tui_at|tui_rgb|tui_bgrgb|tui_reset|tui_header|tui_card|tui_badge|tui_line|key_poll|gui_win|gui_panel|gui_label|gui_input|gui_list|gui_db_refresh|gui_btn|gui_btn_sql|gui_btn_cmd|gui_show|gui_msg|gui_web|gui_icon|gui_image|game_win|game_clear|game_rect|game_text|game_present|game_key|game_image|game_beep|audio_play|audio_stop|video_play|tts_speak|chart_svg|preview|m_sqrt|m_sin|m_cos|m_tan|m_log|m_pow|m_fact|pc_health|pc_ram|pc_disk|pc_battery|pc_uptime|anim_spin|anim_bar|anim_type|anim_rainbow|fs_mkdir|fs_exists|fs_copy|fs_rm|fs_ls|sec_hash|sec_uuid|sec_b64e|sec_b64d)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "name": "keyword.operator.daya",
+      "match": "(==|!=|<=|>=|[+\\-*/%=<>])"
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.daya" }
+          }
+        },
+        {
+          "name": "variable.other.daya",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+; Modern Terminal UI App — 100% Pure Daya (.dya)
+; Combines `tui_modern`, `color_pal`, `health`, `seclib`, `fslib`, and `dblib`
+; Compile to standalone Terminal .exe:
+;   .\daya.exe build package\pak\tui_app\main.dya tui_modern_app.exe terminal
+
+import tui_modern
+import color_pal
+import health
+import seclib
+import fslib
+import dblib
+
+cls
+m_header("DAYA MODERN TERMINAL STUDIO", "TrueColor RGB UI + 7 Native DLLs + SQLite", 99, 102, 241)
+
+m_card("System Telemetry", "RAM: " + ram_usage() + "% | Disk C: " + disk_free_gb() + " GB | Battery: " + battery_pct() + "%", 34, 211, 238)
+m_card("Session Security", "UUID: " + uuid(), 16, 185, 129)
+
+m_divider(71, 85, 105)
+m_status_ok("All 7 Daya DLLs loaded cleanly")
+m_status_warn("Custom RGB Color Palette active")
+neon_pink("  -> Custom RGB Color: Neon Pink (244, 114, 182)")
+emerald("  -> Custom RGB Color: Emerald (52, 211, 153)")
+m_divider(71, 85, 105)
+
+init_db("data/app.sqlite")
+tampil_tabel("SELECT id, name, status FROM items ORDER BY id DESC")

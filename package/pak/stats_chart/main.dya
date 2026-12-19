@@ -1,0 +1,14 @@
+; Statistics Chart Image Generator & Preview Demo
+import stats
+import plot
+
+m = mean3(40, 85, 65)
+v = variance2(40, 85)
+print "Mean(40, 85, 65) = " + m
+print "Variance(40, 85) = " + v
+
+; Generate visual SVG chart inside public/charts/stats.svg
+bar_chart("public/charts/stats.svg", "Daya Statistics Overview", "Jan,Feb,Mar,Apr,May,Jun", "40,85,65,92,74,98")
+print "Chart saved to public/charts/stats.svg"
+; To open preview automatically in browser/viewer, uncomment:
+; open_preview("public/charts/stats.svg")

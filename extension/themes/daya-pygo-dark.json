@@ -1,0 +1,232 @@
+{
+ "$schema": "vscode://schemas/color-theme",
+ "name": "Daya PyGo Dark (Python + Go)",
+ "type": "dark",
+ "colors": {
+  "editor.background": "#1E1E1E",
+  "editor.foreground": "#D4D4D4",
+  "editor.lineHighlightBackground": "#2A2D2E",
+  "editor.selectionBackground": "#264F78",
+  "editor.inactiveSelectionBackground": "#264F7888",
+  "editor.selectionHighlightBackground": "#264F7866",
+  "editor.wordHighlightBackground": "#264F7866",
+  "editor.findMatchBackground": "#38BDF866",
+  "editor.findMatchHighlightBackground": "#38BDF833",
+  "editorCursor.foreground": "#38BDF8",
+  "editorLineNumber.foreground": "#6E7681",
+  "editorLineNumber.activeForeground": "#D4D4D4",
+  "editorWhitespace.foreground": "#30363D",
+  "editorRuler.foreground": "#30363D",
+  "editorBracketMatch.background": "#264F7866",
+  "editorBracketMatch.border": "#38BDF8",
+  "editorGutter.background": "#1E1E1E",
+  "editorWidget.background": "#181818",
+  "editorSuggestWidget.background": "#181818",
+  "editorSuggestWidget.selectedBackground": "#264F78",
+  "editorHoverWidget.background": "#181818",
+  "editorError.foreground": "#F14C4C",
+  "editorWarning.foreground": "#CCA700",
+  "editorIndentGuide.background": "#30363D",
+  "editorIndentGuide.activeBackground": "#38BDF8",
+  "editorIndentGuide.background1": "#30363D",
+  "editorIndentGuide.activeBackground1": "#38BDF8",
+  "minimap.background": "#1E1E1E",
+  "minimap.selectionHighlight": "#38BDF888",
+  "minimap.findMatchHighlight": "#38BDF888",
+  "minimapSlider.background": "#6E768133",
+  "minimapSlider.hoverBackground": "#6E768155",
+  "minimapSlider.activeBackground": "#6E768177",
+  "scrollbarSlider.background": "#6E768144",
+  "scrollbarSlider.hoverBackground": "#6E768166",
+  "scrollbarSlider.activeBackground": "#6E768188",
+  "sideBar.background": "#181818",
+  "sideBar.foreground": "#D4D4D4",
+  "sideBar.border": "#30363D",
+  "sideBarSectionHeader.background": "#252526",
+  "activityBar.background": "#181818",
+  "activityBar.foreground": "#D4D4D4",
+  "activityBar.inactiveForeground": "#6E7681",
+  "activityBar.border": "#30363D",
+  "activityBarBadge.background": "#38BDF8",
+  "activityBarBadge.foreground": "#1E1E1E",
+  "titleBar.activeBackground": "#181818",
+  "titleBar.activeForeground": "#D4D4D4",
+  "titleBar.inactiveBackground": "#181818",
+  "titleBar.border": "#30363D",
+  "statusBar.background": "#252526",
+  "statusBar.foreground": "#D4D4D4",
+  "statusBar.border": "#30363D",
+  "statusBar.noFolderBackground": "#252526",
+  "statusBar.debuggingBackground": "#38BDF8",
+  "tab.activeBackground": "#1E1E1E",
+  "tab.inactiveBackground": "#181818",
+  "tab.activeForeground": "#D4D4D4",
+  "tab.inactiveForeground": "#6E7681",
+  "tab.border": "#30363D",
+  "tab.activeBorderTop": "#38BDF8",
+  "editorGroupHeader.tabsBackground": "#181818",
+  "editorGroup.border": "#30363D",
+  "panel.background": "#1E1E1E",
+  "panel.border": "#30363D",
+  "panelTitle.activeForeground": "#D4D4D4",
+  "panelTitle.activeBorder": "#38BDF8",
+  "panelTitle.inactiveForeground": "#6E7681",
+  "list.activeSelectionBackground": "#264F78",
+  "list.activeSelectionForeground": "#D4D4D4",
+  "list.hoverBackground": "#2A2D2E",
+  "list.inactiveSelectionBackground": "#2A2D2E",
+  "list.highlightForeground": "#38BDF8",
+  "input.background": "#252526",
+  "input.foreground": "#D4D4D4",
+  "input.border": "#30363D",
+  "inputOption.activeBorder": "#38BDF8",
+  "focusBorder": "#38BDF8",
+  "button.background": "#38BDF8",
+  "button.foreground": "#1E1E1E",
+  "button.hoverBackground": "#38BDF8CC",
+  "dropdown.background": "#252526",
+  "dropdown.foreground": "#D4D4D4",
+  "badge.background": "#38BDF8",
+  "badge.foreground": "#1E1E1E",
+  "terminal.background": "#1E1E1E",
+  "terminal.foreground": "#D4D4D4",
+  "terminalCursor.foreground": "#38BDF8",
+  "breadcrumb.foreground": "#6E7681",
+  "breadcrumb.focusForeground": "#D4D4D4",
+  "textLink.foreground": "#38BDF8",
+  "textLink.activeForeground": "#38BDF8",
+  "menu.background": "#181818",
+  "menu.foreground": "#D4D4D4",
+  "menu.selectionBackground": "#264F78",
+  "peekViewEditor.background": "#181818",
+  "peekViewResult.background": "#252526",
+  "diffEditor.insertedTextBackground": "#2EA04333",
+  "diffEditor.removedTextBackground": "#F8514933"
+ },
+ "tokenColors": [
+  {
+   "name": "Comments (Python/Go muted slate)",
+   "scope": [
+    "comment",
+    "comment.line"
+   ],
+   "settings": {
+    "foreground": "#6E7681",
+    "fontStyle": "italic"
+   }
+  },
+  {
+   "name": "Control Keywords (Python purple-pink: if, elif, else, while, end, ret)",
+   "scope": [
+    "keyword.control",
+    "keyword.control.daya"
+   ],
+   "settings": {
+    "foreground": "#C586C0",
+    "fontStyle": "bold"
+   }
+  },
+  {
+   "name": "Storage & Module Keywords (Go blue: mod, def, import)",
+   "scope": [
+    "storage.type",
+    "keyword.other.import",
+    "keyword.operator.logical"
+   ],
+   "settings": {
+    "foreground": "#569CD6",
+    "fontStyle": "bold"
+   }
+  },
+  {
+   "name": "Imported Package Name (Green)",
+   "scope": [
+    "entity.name.package.daya",
+    "support.module.daya"
+   ],
+   "settings": {
+    "foreground": "#4ADE80",
+    "fontStyle": "bold"
+   }
+  },
+  {
+   "name": "Built-in Functions (Python yellow / Go cyan)",
+   "scope": [
+    "support.function",
+    "support.function.builtin",
+    "entity.name.function"
+   ],
+   "settings": {
+    "foreground": "#DCDCAA"
+   }
+  },
+  {
+   "name": "Server, GUI, Media & Hardware APIs (Go cyan)",
+   "scope": [
+    "support.function.server.daya",
+    "support.function.gui.daya"
+   ],
+   "settings": {
+    "foreground": "#4EC9B0"
+   }
+  },
+  {
+   "name": "Strings (Python/Go warm orange-tan)",
+   "scope": [
+    "string",
+    "string.quoted.double"
+   ],
+   "settings": {
+    "foreground": "#CE9178"
+   }
+  },
+  {
+   "name": "Escape Sequences",
+   "scope": [
+    "constant.character.escape"
+   ],
+   "settings": {
+    "foreground": "#D7BA7D"
+   }
+  },
+  {
+   "name": "Numbers (Go/Python mint green)",
+   "scope": [
+    "constant.numeric"
+   ],
+   "settings": {
+    "foreground": "#B5CEA8"
+   }
+  },
+  {
+   "name": "Booleans (true/false)",
+   "scope": [
+    "constant.language.boolean"
+   ],
+   "settings": {
+    "foreground": "#569CD6",
+    "fontStyle": "bold"
+   }
+  },
+  {
+   "name": "Variables & Parameters (Go light ice blue)",
+   "scope": [
+    "variable",
+    "variable.other",
+    "variable.parameter"
+   ],
+   "settings": {
+    "foreground": "#9CDCFE"
+   }
+  },
+  {
+   "name": "Operators",
+   "scope": [
+    "keyword.operator"
+   ],
+   "settings": {
+    "foreground": "#D4D4D4"
+   }
+  }
+ ]
+}

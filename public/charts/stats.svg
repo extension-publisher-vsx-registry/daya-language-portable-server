@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="420" rx="16" fill="url(#bg)"/>
+  <text x="64" y="38" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700">Daya Statistics Overview</text>
+  <line x1="64" y1="64" x2="728" y2="64" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="54" y="68" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">98</text>
+  <line x1="64" y1="137" x2="728" y2="137" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="54" y="141" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">74</text>
+  <line x1="64" y1="210" x2="728" y2="210" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="54" y="214" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">49</text>
+  <line x1="64" y1="283" x2="728" y2="283" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="54" y="287" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">24</text>
+  <line x1="64" y1="356" x2="728" y2="356" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="54" y="360" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">0</text>
+  <rect x="86" y="237" width="66" height="119" rx="8" fill="#6366f1"/>
+  <text x="119" y="229" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">40</text>
+  <text x="119" y="380" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">Jan</text>
+  <rect x="196" y="103" width="66" height="253" rx="8" fill="#22d3ee"/>
+  <text x="229" y="95" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">85</text>
+  <text x="229" y="380" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">Feb</text>
+  <rect x="306" y="163" width="66" height="193" rx="8" fill="#10b981"/>
+  <text x="339" y="155" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">65</text>
+  <text x="339" y="380" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">Mar</text>
+  <rect x="416" y="82" width="66" height="274" rx="8" fill="#f59e0b"/>
+  <text x="449" y="74" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">92</text>
+  <text x="449" y="380" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">Apr</text>
+  <rect x="526" y="136" width="66" height="220" rx="8" fill="#ec4899"/>
+  <text x="559" y="128" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">74</text>
+  <text x="559" y="380" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">May</text>
+  <rect x="636" y="64" width="66" height="292" rx="8" fill="#8b5cf6"/>
+  <text x="669" y="56" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">98</text>
+  <text x="669" y="380" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">Jun</text>
+</svg>

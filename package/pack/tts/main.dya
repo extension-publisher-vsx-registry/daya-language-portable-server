@@ -1,0 +1,9 @@
+; Pack 18: tts — Text-to-Speech (Voice Output) for Daya (.dya)
+mod speak(text):
+    tts_speak text
+end
+
+mod announce(title, text):
+    print "[" + title + "] " + text
+    tts_speak text
+end

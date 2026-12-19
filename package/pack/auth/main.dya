@@ -1,0 +1,17 @@
+; Pack 25: auth — Session Tokens, API Keys & Verification Helpers for Daya (.dya)
+mod gen_api_key(app_prefix):
+    a = rand 99999
+    b = rand 99999
+    ret app_prefix + "_" + a + "_" + b
+end
+
+mod verify_pin(input_pin, expected_pin):
+    if input_pin == expected_pin:
+        ret 1
+    end
+    ret 0
+end
+
+mod hash_num(seed, val):
+    ret ((seed * 131 + val * 37) % 1000003)
+end

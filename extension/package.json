@@ -1,0 +1,324 @@
+{
+  "name": "daya-language",
+  "displayName": "Daya Language (.dya)",
+  "description": "Daya (.dya) language support: syntax highlighting, straight indent guides, live syntax-error diagnostics (DYxxx codes), formatter, file icons, Windows association and one-click Run.",
+  "version": "2.5.0",
+  "publisher": "DwiDevelopes",
+  "icon": "icons/daya.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Python-Project-2/daya-language-vscode.git"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "activationEvents": [
+    "onLanguage:daya",
+    "onCommand:daya.runFile",
+    "onCommand:daya.buildExe",
+    "onCommand:daya.registerAssociation",
+    "onCommand:daya.pickTheme",
+    "onCommand:daya.resetColors",
+    "onCommand:daya.pickPreset"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "daya",
+        "aliases": [
+          "Daya",
+          "daya"
+        ],
+        "extensions": [
+          ".dya"
+        ],
+        "icon": {
+          "light": "./icons/daya.png",
+          "dark": "./icons/daya.png"
+        },
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "daya",
+        "scopeName": "source.daya",
+        "path": "./syntaxes/daya.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "daya-icon-theme",
+        "label": "Daya File Icons",
+        "path": "./icons/daya-theme.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Daya PyGo Dark (Python + Go)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/daya-pygo-dark.json"
+      },
+      {
+        "label": "Daya Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/daya-midnight.json"
+      },
+      {
+        "label": "Daya Monokai",
+        "uiTheme": "vs-dark",
+        "path": "./themes/daya-monokai.json"
+      },
+      {
+        "label": "Daya Light",
+        "uiTheme": "vs",
+        "path": "./themes/daya-light.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "daya.runFile",
+        "title": "Daya: Run .dya File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "daya.buildExe",
+        "title": "Daya: Build Standalone .exe",
+        "icon": "$(package)"
+      },
+      {
+        "command": "daya.registerAssociation",
+        "title": "Daya: Register .dya File Icon & Association (Windows Registry)"
+      },
+      {
+        "command": "daya.pickTheme",
+        "title": "Daya: Choose Colour Theme"
+      },
+      {
+        "command": "daya.resetColors",
+        "title": "Daya: Reset Custom Colours"
+      },
+      {
+        "command": "daya.pickPreset",
+        "title": "Daya: Choose Code Colour Preset"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "resourceExtname == .dya",
+          "command": "daya.runFile",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "when": "resourceExtname == .dya",
+          "command": "daya.runFile",
+          "group": "navigation"
+        },
+        {
+          "when": "resourceExtname == .dya",
+          "command": "daya.buildExe",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "when": "resourceExtname == .dya",
+          "command": "daya.runFile",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "[daya]": {
+        "editor.guides.indentation": false,
+        "editor.guides.highlightActiveIndentation": false,
+        "editor.guides.bracketPairs": false,
+        "editor.guides.bracketPairsHorizontal": false,
+        "editor.detectIndentation": false,
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.autoIndent": "full",
+        "editor.renderWhitespace": "none",
+        "editor.minimap.renderCharacters": false,
+        "editor.minimap.maxColumn": 60,
+        "editor.minimap.showSlider": "mouseover",
+        "editor.minimap.size": "proportional",
+        "editor.renderLineHighlight": "line",
+        "editor.minimap.showRegionSectionHeaders": false,
+        "editor.minimap.showMarkSectionHeaders": false
+      }
+    },
+    "configuration": {
+      "title": "Daya Language",
+      "properties": {
+        "daya.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path to daya.exe (auto-detected if empty)."
+        },
+        "daya.autoRegisterWindowsAssociation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically register .dya file icon and association in Windows Registry (HKCU) when daya.exe is detected."
+        },
+        "daya.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show live syntax errors and warnings (DY001...) for .dya files."
+        },
+        "daya.guides.style": {
+          "type": "string",
+          "default": "flutter",
+          "description": "Indent guide style. 'flutter' draws a tree (├── │ └──) like the Flutter widget guides; 'off' hides them (turn on VS Code's own guides if you want plain lines).",
+          "enum": [
+            "flutter",
+            "off"
+          ]
+        },
+        "daya.guides.color": {
+          "type": "string",
+          "default": "",
+          "description": "Colour of the tree guides (hex, e.g. #4B5563). Empty = follow the active theme."
+        },
+        "daya.guides.activeColor": {
+          "type": "string",
+          "default": "",
+          "description": "Colour of the guides of the block your cursor is in. Empty = follow the active theme."
+        },
+        "daya.guides.highlightActive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight the guides of the block that contains the cursor."
+        },
+        "daya.guides.corner": {
+          "type": "string",
+          "default": "square",
+          "description": "Corner style of the last child.",
+          "enum": [
+            "square",
+            "rounded"
+          ]
+        },
+        "daya.guides.dashes": {
+          "type": "number",
+          "default": 2,
+          "description": "Number of horizontal dashes after ├ / └ (limited by indent size).",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "daya.closingLabels.mode": {
+          "type": "string",
+          "default": "short",
+          "description": "Label after 'end': 'short' (// while), 'full' (// while x < 10) or 'off'.",
+          "enum": [
+            "off",
+            "short",
+            "full"
+          ]
+        },
+        "daya.closingLabels.minLines": {
+          "type": "number",
+          "default": 6,
+          "description": "Only label blocks that are at least this many lines long.",
+          "minimum": 0
+        },
+        "daya.closingLabels.color": {
+          "type": "string",
+          "default": "",
+          "description": "Colour of the closing labels. Empty = follow the active theme."
+        },
+        "daya.colors.keyword": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for keywords (if, elif, else, while, end, break, cont, ret) (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.declaration": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for mod / def / import / and / or / not (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.builtin": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for built-in functions and your own functions (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.api": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for server / GUI API functions (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.string": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for strings (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.number": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for numbers (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.boolean": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for true / false (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.comment": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for comments (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.variable": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for variables (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.operator": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for operators (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.package": {
+          "type": "string",
+          "default": "",
+          "description": "Override colour for package name after import (hex like #C586C0; empty = use theme)."
+        },
+        "daya.colors.preset": {
+          "type": "string",
+          "default": "default",
+          "enum": [
+            "default",
+            "pygo-dark",
+            "midnight",
+            "monokai",
+            "light"
+          ],
+          "enumDescriptions": [
+            "Use the colours of the active VS Code theme",
+            "Python + Go dark palette",
+            "Deep blue palette",
+            "Classic Monokai palette",
+            "Palette for light themes"
+          ],
+          "description": "Colour preset for Daya code. Works on ANY VS Code theme. Individual daya.colors.* values override it."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.4.0"
+  }
+}

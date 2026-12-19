@@ -1,0 +1,13 @@
+; Pack 11: plot — Visual Statistics Charts (SVG Image) & Preview for Daya (.dya)
+mod bar_chart(out_path, title, labels_csv, values_csv):
+    chart_svg out_path title labels_csv values_csv
+end
+
+mod bar_preview(out_path, title, labels_csv, values_csv):
+    chart_svg out_path title labels_csv values_csv
+    preview out_path
+end
+
+mod open_preview(path_or_url):
+    preview path_or_url
+end

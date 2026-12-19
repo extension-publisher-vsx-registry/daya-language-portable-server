@@ -1,0 +1,54 @@
+; Terminal Game (TUI) in Daya (.dya) — Dodge & Collect Stars!
+; Controls: W/A/S/D or Q to quit. Compile to .exe: .\daya.exe build package\pak\game_tui\main.dya game_tui.exe terminal
+
+cls
+px = 10
+py = 6
+sx = 18
+sy = 6
+score = 0
+running = 1
+
+while running == 1:
+    cls
+    color 11
+    tui_at 0 0 "=== DAYA TERMINAL GAME (W/A/S/D move, Q quit) ==="
+    color 14
+    tui_at 0 1 "Score: " + score
+    color 10
+    tui_at sx sy "*"
+    color 15
+    tui_at px py "@"
+
+    k = key_poll
+    if k == 113 or k == 81:
+        running = 0
+    elif k == 119 or k == 87:
+        if py > 3:
+            py = py - 1
+        end
+    elif k == 115 or k == 83:
+        if py < 16:
+            py = py + 1
+        end
+    elif k == 97 or k == 65:
+        if px > 1:
+            px = px - 1
+        end
+    elif k == 100 or k == 68:
+        if px < 36:
+            px = px + 1
+        end
+    end
+
+    if px == sx and py == sy:
+        score = score + 10
+        sx = 2 + rand 34
+        sy = 3 + rand 12
+    end
+    sleep 60
+end
+
+color 7
+cls
+print "Game Over! Final Score: " + score

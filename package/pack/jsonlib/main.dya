@@ -1,0 +1,16 @@
+; Pack 12: jsonlib — Python-like JSON Builder & Serializer for Daya (.dya)
+mod json_kv(k, v):
+    ret "{\"" + k + "\":\"" + v + "\"}"
+end
+
+mod json_num(k, n):
+    ret "{\"" + k + "\":" + n + "}"
+end
+
+mod json_pair2(k1, v1, k2, v2):
+    ret "{\"" + k1 + "\":\"" + v1 + "\",\"" + k2 + "\":\"" + v2 + "\"}"
+end
+
+mod json_arr2(a, b):
+    ret "[" + a + "," + b + "]"
+end

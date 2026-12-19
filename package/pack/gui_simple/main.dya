@@ -1,0 +1,24 @@
+; Pack 31: gui_simple — PySimpleGUI-style Rapid One-Liner GUI Elements for Daya (.dya)
+mod sg_window(title, w, h):
+    gui_win title w h
+end
+
+mod sg_text(text, x, y):
+    gui_label text x y 320 24
+end
+
+mod sg_input(default_val, x, y):
+    gui_input default_val x y 220 26
+end
+
+mod sg_button(label, x, y, msg):
+    gui_btn label x y 120 32 msg
+end
+
+mod sg_popup(title, msg):
+    gui_msg title msg
+end
+
+mod sg_read():
+    gui_show
+end

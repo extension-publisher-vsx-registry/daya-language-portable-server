@@ -1,0 +1,11 @@
+i = 0
+while i < 8
+    i = i + 1
+    if i == 2
+        cont
+    end
+    if i == 6
+        break
+    end
+    pin i
+end

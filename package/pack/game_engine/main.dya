@@ -1,0 +1,32 @@
+; Pack 23: game_engine — 2D Collision, Patrol AI & Scoring Helpers for Daya (.dya)
+mod rect_hit(ax, ay, aw, ah, bx, by, bw, bh):
+    if ax + aw > bx and ax < bx + bw and ay + ah > by and ay < by + bh:
+        ret 1
+    end
+    ret 0
+end
+
+mod grid_hit(ax, ay, bx, by):
+    if ax == bx and ay == by:
+        ret 1
+    end
+    ret 0
+end
+
+mod clamp_val(v, lo, hi):
+    if v < lo:
+        ret lo
+    end
+    if v > hi:
+        ret hi
+    end
+    ret v
+end
+
+mod patrol_next(pos, dir, lo, hi):
+    nxt = pos + dir
+    if nxt < lo or nxt > hi:
+        ret pos - dir
+    end
+    ret nxt
+end

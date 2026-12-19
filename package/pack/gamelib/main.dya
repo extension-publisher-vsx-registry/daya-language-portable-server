@@ -1,0 +1,20 @@
+; Pack 14: gamelib — Terminal & Native 2D GUI Game Helpers for Daya (.dya)
+mod tui_init():
+    cls
+end
+
+mod tui_draw(x, y, text):
+    tui_at x y text
+end
+
+mod gui_game_init(title, w, h):
+    game_win title w h
+end
+
+mod gui_game_bg(r, g, b):
+    game_clear r g b
+end
+
+mod gui_game_box(x, y, w, h, r, g, b):
+    game_rect x y w h r g b
+end

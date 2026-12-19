@@ -1,0 +1,42 @@
+; Pack 36: color_pal — Custom TrueColor (RGB) Terminal Palette Pack (daya_tui.dll)
+mod rgb(r, g, b):
+    tui_rgb r g b
+end
+
+mod bg_rgb(r, g, b):
+    tui_bgrgb r g b
+end
+
+mod reset_color():
+    tui_reset
+end
+
+mod print_rgb(r, g, b, text):
+    tui_rgb r g b
+    print text
+    tui_reset
+end
+
+mod neon_cyan(text):
+    print_rgb(34, 211, 238, text)
+end
+
+mod neon_pink(text):
+    print_rgb(244, 114, 182, text)
+end
+
+mod emerald(text):
+    print_rgb(52, 211, 153, text)
+end
+
+mod amber(text):
+    print_rgb(251, 191, 36, text)
+end
+
+mod crimson(text):
+    print_rgb(248, 113, 113, text)
+end
+
+mod indigo(text):
+    print_rgb(129, 140, 248, text)
+end

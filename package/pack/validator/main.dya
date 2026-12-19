@@ -1,0 +1,30 @@
+; Pack 21: validator — Input & Form Validation Helpers for Daya (.dya)
+mod min_len(s, n):
+    l = len s
+    if l >= n:
+        ret 1
+    end
+    ret 0
+end
+
+mod max_len(s, n):
+    l = len s
+    if l <= n:
+        ret 1
+    end
+    ret 0
+end
+
+mod in_range(val, lo, hi):
+    if val >= lo and val <= hi:
+        ret 1
+    end
+    ret 0
+end
+
+mod is_positive(val):
+    if val > 0:
+        ret 1
+    end
+    ret 0
+end

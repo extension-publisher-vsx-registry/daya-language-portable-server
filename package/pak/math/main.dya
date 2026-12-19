@@ -1,0 +1,2 @@
+pin 2 + 3 * 4          ; 14 (precedence benar!)
+pin (2 + 3) * 4        ; 20

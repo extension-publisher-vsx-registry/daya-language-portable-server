@@ -1,0 +1,6 @@
+node_modules/**
+src/**
+remaster/**
+tsconfig.json
+**/*.map
+package-lock.json

@@ -1,0 +1,23 @@
+; Python-style syntax & package/pack/ import demo in Daya (.dya)
+import helper
+
+; Call functions imported from package/pack/helper/main.dya
+sapa("Daya Developer")
+luas = hitung_luas(12, 5)
+print "Luas persegi panjang: " + luas
+
+; Define local functions using `mod` (or `def`) + `ret` (or `return`)
+mod faktorial(n):
+    if n <= 1:
+        ret 1
+    end
+    ret n * faktorial(n - 1)
+end
+
+hasil_fak = faktorial(5)
+pin "Faktorial 5 = " + hasil_fak
+
+aktif = true
+if aktif == true:
+    print "Mode Pythonic di Daya aktif!"
+end

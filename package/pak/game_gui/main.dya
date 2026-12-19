@@ -1,0 +1,176 @@
+; Modern Snake Game (Game Ular + Enemies) written 100% in Daya (.dya)
+; Features:
+;   - Growing snake body using Daya arrays (arr_set / arr_get)
+;   - 2 Moving Patrol Enemies (assets/enemy.png)
+;   - Real PNG & BMP image sprites (assets/bg_grid.bmp, assets/snake_head.png, assets/food.png, assets/enemy.png)
+;   - Sound effects (assets/eat.wav + game_beep)
+;   - Compile to standalone GUI .exe (no terminal + custom icon):
+;       .\daya.exe build package\pak\game_gui\main.dya snake_game.exe gui icon/icon.ico
+
+import media
+import game_engine
+
+gui_icon "icon/icon.ico"
+game_win "Daya Modern Snake — Game Ular + Enemies" 640 480
+
+cell = 20
+len_snake = 4
+dir = 1
+
+i = 0
+while i < len_snake:
+    arr_set i (10 - i)
+    arr_set (500 + i) 10
+    i = i + 1
+end
+
+fx = 20
+fy = 10
+; Enemy 1 (horizontal patrol) & Enemy 2 (vertical patrol)
+e1x = 15
+e1y = 6
+e1d = 1
+e2x = 24
+e2y = 14
+e2d = 1
+tick = 0
+score = 0
+alive = 1
+play_sfx(520, 70)
+
+while game_present == 1:
+    k = game_key
+    if alive == 1:
+        if (k == 39 or k == 68) and dir != 2:
+            dir = 1
+        elif (k == 37 or k == 65) and dir != 1:
+            dir = 2
+        elif (k == 38 or k == 87) and dir != 4:
+            dir = 3
+        elif (k == 40 or k == 83) and dir != 3:
+            dir = 4
+        end
+
+        ; Move snake body
+        j = len_snake - 1
+        while j > 0:
+            arr_set j (arr_get (j - 1))
+            arr_set (500 + j) (arr_get (500 + j - 1))
+            j = j - 1
+        end
+
+        hx = arr_get 0
+        hy = arr_get 500
+        if dir == 1:
+            hx = hx + 1
+        elif dir == 2:
+            hx = hx - 1
+        elif dir == 3:
+            hy = hy - 1
+        elif dir == 4:
+            hy = hy + 1
+        end
+        arr_set 0 hx
+        arr_set 500 hy
+
+        ; Move enemies every 2 ticks
+        tick = tick + 1
+        if tick % 2 == 0:
+            e1x = e1x + e1d
+            if e1x >= 29 or e1x <= 2:
+                e1d = 0 - e1d
+            end
+            e2y = e2y + e2d
+            if e2y >= 22 or e2y <= 4:
+                e2d = 0 - e2d
+            end
+        end
+
+        ; Wall collision
+        if hx < 0 or hx >= 32 or hy < 3 or hy >= 24:
+            alive = 0
+            play_sfx(180, 220)
+        end
+
+        ; Enemy collision
+        if grid_hit(hx, hy, e1x, e1y) == 1 or grid_hit(hx, hy, e2x, e2y) == 1:
+            alive = 0
+            play_sfx(150, 260)
+        end
+
+        ; Self collision
+        c = 1
+        while c < len_snake:
+            if (arr_get c) == hx and (arr_get (500 + c)) == hy:
+                alive = 0
+                play_sfx(180, 220)
+            end
+            c = c + 1
+        end
+
+        ; Food collision
+        if hx == fx and hy == fy:
+            score = score + 10
+            if len_snake < 400:
+                arr_set len_snake (arr_get (len_snake - 1))
+                arr_set (500 + len_snake) (arr_get (500 + len_snake - 1))
+                len_snake = len_snake + 1
+            end
+            fx = 1 + rand 30
+            fy = 3 + rand 20
+            play_audio("assets/eat.wav")
+            play_sfx(880, 50)
+        end
+    else:
+        if k == 32 or k == 82:
+            len_snake = 4
+            dir = 1
+            score = 0
+            alive = 1
+            e1x = 15
+            e1y = 6
+            e2x = 24
+            e2y = 14
+            i = 0
+            while i < len_snake:
+                arr_set i (10 - i)
+                arr_set (500 + i) 10
+                i = i + 1
+            end
+            play_sfx(660, 70)
+        end
+    end
+
+    ; Render frame
+    game_clear 10 15 28
+    draw_image("assets/bg_grid.bmp", 0, 52, 640, 428)
+
+    ; Top HUD Bar
+    game_rect 0 0 640 52 17 24 39
+    game_rect 0 50 640 2 99 102 241
+    game_text 18 16 "DAYA SNAKE  |  Score: " + score + "  |  Len: " + len_snake 241 245 249
+    game_text 410 16 "Avoid Red Enemies! | SPACE: Retry" 148 163 184
+
+    ; Draw food & enemies
+    draw_image("assets/food.png", fx * cell, fy * cell, cell, cell)
+    draw_image("assets/enemy.png", e1x * cell, e1y * cell, cell, cell)
+    draw_image("assets/enemy.png", e2x * cell, e2y * cell, cell, cell)
+
+    ; Draw snake body & head
+    s = len_snake - 1
+    while s > 0:
+        sx = (arr_get s) * cell
+        sy = (arr_get (500 + s)) * cell
+        game_rect (sx + 2) (sy + 2) (cell - 4) (cell - 4) 16 185 129
+        s = s - 1
+    end
+    draw_image("assets/snake_head.png", (arr_get 0) * cell, (arr_get 500) * cell, cell, cell)
+
+    if alive == 0:
+        game_rect 170 190 300 90 15 23 42
+        game_text 245 210 "GAME OVER! Score: " + score 248 113 113
+        game_text 215 242 "Press SPACE or R to Play Again" 226 232 240
+    end
+
+    sleep 95
+end

@@ -1,0 +1,8 @@
+x = 15
+if x > 20
+    pin "Besar"
+elif x == 15
+    pin "Pas 15"
+else
+    pin "Kecil"
+end

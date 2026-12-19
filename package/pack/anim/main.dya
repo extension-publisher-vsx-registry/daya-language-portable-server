@@ -1,0 +1,23 @@
+; Pack 35: anim — Complete Terminal Animation & Color Palette Pack (daya_anim.dll)
+mod preload(label, duration_ms):
+    anim_spin label duration_ms
+end
+
+mod progress_bar(label, delay_ms):
+    anim_bar label delay_ms
+end
+
+mod typewriter(text, delay_ms):
+    anim_type text delay_ms
+end
+
+mod rainbow(text):
+    anim_rainbow text
+end
+
+mod boot_sequence(app_name):
+    anim_rainbow "=== " + app_name + " ==="
+    anim_spin "Loading modules" 450
+    anim_bar "Initializing" 15
+    anim_type "Ready!" 15
+end
