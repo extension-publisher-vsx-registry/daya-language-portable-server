@@ -5,7 +5,9 @@
 #include <stddef.h>
 
 #ifdef _WIN32
-  #ifdef DAYA_SERVER_EXPORTS
+  #ifdef DAYA_STATIC
+    #define DS_API
+  #elif defined(DAYA_SERVER_EXPORTS)
     #define DS_API __declspec(dllexport)
   #else
     #define DS_API __declspec(dllimport)

@@ -2301,23 +2301,51 @@ DS_API int DS_CALL ds_install_pkg(const char *url, const char *custom_name) {
     return 0;
 }
 
+static int ds_file_exists_non_dir(const char *path) {
+    DWORD attr = GetFileAttributesA(path);
+    return (attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY));
+}
+
 DS_API int DS_CALL ds_resolve_import(const char *name, char *out_path, size_t out_cap) {
     if (!name || !*name || !out_path || out_cap == 0) return -1;
 
-    char candidates[7][512];
-    snprintf(candidates[0], 512, "package/pack/%s/main.dya", name);
-    snprintf(candidates[1], 512, "package/pack/%s/index.dya", name);
-    snprintf(candidates[2], 512, "package/pack/%s/%s.dya", name, name);
-    snprintf(candidates[3], 512, "package/pack/%s.dya", name);
-    snprintf(candidates[4], 512, "package/pack/%s", name);
-    snprintf(candidates[5], 512, "package/pak/%s/main.dya", name);
-    snprintf(candidates[6], 512, "%s", name);
+    char exe_dir[MAX_PATH] = {0};
+    DWORD n = GetModuleFileNameA(NULL, exe_dir, MAX_PATH);
+    if (n > 0 && n < MAX_PATH) {
+        char *slash = strrchr(exe_dir, '\\');
+        char *fslash = strrchr(exe_dir, '/');
+        char *sep = (slash && fslash) ? (slash > fslash ? slash : fslash) : (slash ? slash : fslash);
+        if (sep) *sep = '\0';
+        else exe_dir[0] = '\0';
+    } else {
+        exe_dir[0] = '\0';
+    }
 
-    for (int i = 0; i < 7; i++) {
-        DWORD attr = GetFileAttributesA(candidates[i]);
-        if (attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY)) {
-            snprintf(out_path, out_cap, "%s", candidates[i]);
-            return 0;
+    const char *bases[2] = { "", exe_dir };
+    for (int b = 0; b < 2; b++) {
+        if (b == 1 && !bases[1][0]) continue;
+        char prefix[MAX_PATH + 2];
+        if (bases[b][0]) snprintf(prefix, sizeof(prefix), "%s/", bases[b]);
+        else prefix[0] = '\0';
+
+        char candidates[11][768];
+        snprintf(candidates[0], 768, "%spackage/pack/%s/main.dya", prefix, name);
+        snprintf(candidates[1], 768, "%spackage/pack/%s/index.dya", prefix, name);
+        snprintf(candidates[2], 768, "%spackage/pack/%s/%s.dya", prefix, name, name);
+        snprintf(candidates[3], 768, "%spackage/pack/%s.dya", prefix, name);
+        snprintf(candidates[4], 768, "%spackage/pack/%s", prefix, name);
+        snprintf(candidates[5], 768, "%spackage/pak/%s/main.dya", prefix, name);
+        snprintf(candidates[6], 768, "%spackage/pak/%s/index.dya", prefix, name);
+        snprintf(candidates[7], 768, "%spackage/pak/%s/%s.dya", prefix, name, name);
+        snprintf(candidates[8], 768, "%spackage/pak/%s.dya", prefix, name);
+        snprintf(candidates[9], 768, "%s%s.dya", prefix, name);
+        snprintf(candidates[10], 768, "%s%s", prefix, name);
+
+        for (int i = 0; i < 11; i++) {
+            if (ds_file_exists_non_dir(candidates[i])) {
+                snprintf(out_path, out_cap, "%s", candidates[i]);
+                return 0;
+            }
         }
     }
     return -1;
