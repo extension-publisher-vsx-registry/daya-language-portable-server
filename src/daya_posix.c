@@ -416,6 +416,7 @@ static int lex_source(const char *src) {
 
 static int64_t eval_expr(int *pos, char **out_str);
 static void run_block(int *pos);
+static int resolve_import_posix(const char *name, char *out, size_t cap);
 
 static int64_t eval_unary(int *pos, char **out_str);
 
@@ -631,12 +632,12 @@ static void run_block(int *pos) {
             (*pos)++;
             const char *name = (g_toks[*pos].kind == T_STR) ? g_toks[*pos].str : g_vars[g_toks[*pos].num].name;
             (*pos)++;
-            char cands[4][512];
-            snprintf(cands[0], 512, "package/pack/%s/main.dya", name);
-            snprintf(cands[1], 512, "package/pack/%s/index.dya", name);
-            snprintf(cands[2], 512, "package/pak/%s/main.dya", name);
-            snprintf(cands[3], 512, "%s", name);
-            for (int i = 0; i < 4; i++) { if (file_exists(cands[i])) { run_file(cands[i]); break; } }
+            char resolved[1024] = {0};
+            if (resolve_import_posix(name, resolved, sizeof(resolved)) == 0) {
+                run_file(resolved);
+            } else {
+                fprintf(stderr, "Daya Error: Failed to import '%s'.\n", name ? name : "");
+            }
         } else if (k == T_MOD) {
             (*pos)++;
             if (g_toks[*pos].kind == T_VAR) {
@@ -742,15 +743,75 @@ static void run_block(int *pos) {
     }
 }
 
+static char g_script_dir[1024] = {0};
+
+static void extract_dir(const char *path, char *out, size_t cap) {
+    if (!path || !*path || cap == 0) { if (cap) out[0] = '\0'; return; }
+    snprintf(out, cap, "%s", path);
+    char *s1 = strrchr(out, '/');
+    char *s2 = strrchr(out, '\\');
+    char *sep = (s1 && s2) ? (s1 > s2 ? s1 : s2) : (s1 ? s1 : s2);
+    if (sep) *sep = '\0';
+    else out[0] = '\0';
+}
+
+static int resolve_import_posix(const char *name, char *out, size_t cap) {
+    if (!name || !*name || !out || cap == 0) return -1;
+    char self[1024] = {0}, exe_dir[1024] = {0};
+    get_self_exe(self, sizeof(self));
+    extract_dir(self, exe_dir, sizeof(exe_dir));
+
+    const char *bases[4] = {
+        "",
+        g_script_dir,
+        exe_dir,
+#ifdef _WIN32
+        ""
+#else
+        "/usr/local/share/daya"
+#endif
+    };
+    for (int b = 0; b < 4; b++) {
+        if (b > 0 && !bases[b][0]) continue;
+        char prefix[1030];
+        if (bases[b][0]) snprintf(prefix, sizeof(prefix), "%s/", bases[b]);
+        else prefix[0] = '\0';
+
+        char cands[11][1280];
+        snprintf(cands[0], 1280, "%spackage/pack/%s/main.dya", prefix, name);
+        snprintf(cands[1], 1280, "%spackage/pack/%s/index.dya", prefix, name);
+        snprintf(cands[2], 1280, "%spackage/pack/%s/%s.dya", prefix, name, name);
+        snprintf(cands[3], 1280, "%spackage/pack/%s.dya", prefix, name);
+        snprintf(cands[4], 1280, "%spackage/pack/%s", prefix, name);
+        snprintf(cands[5], 1280, "%spackage/pak/%s/main.dya", prefix, name);
+        snprintf(cands[6], 1280, "%spackage/pak/%s/index.dya", prefix, name);
+        snprintf(cands[7], 1280, "%spackage/pak/%s/%s.dya", prefix, name, name);
+        snprintf(cands[8], 1280, "%spackage/pak/%s.dya", prefix, name);
+        snprintf(cands[9], 1280, "%s%s.dya", prefix, name);
+        snprintf(cands[10], 1280, "%s%s", prefix, name);
+        for (int i = 0; i < 11; i++) {
+            if (file_exists(cands[i])) {
+                snprintf(out, cap, "%s", cands[i]);
+                return 0;
+            }
+        }
+    }
+    return -1;
+}
+
 static int run_file(const char *path) {
     FILE *fp = fopen(path, "rb");
     if (!fp) return -1;
+    char prev_dir[1024];
+    snprintf(prev_dir, sizeof(prev_dir), "%s", g_script_dir);
+    extract_dir(path, g_script_dir, sizeof(g_script_dir));
     fseek(fp, 0, SEEK_END); long sz = ftell(fp); fseek(fp, 0, SEEK_SET);
     char *buf = (char *)malloc((size_t)sz + 1);
     size_t rd = fread(buf, 1, (size_t)sz, fp); buf[rd] = '\0'; fclose(fp);
     int pos = lex_source(buf);
     free(buf);
     run_block(&pos);
+    snprintf(g_script_dir, sizeof(g_script_dir), "%s", prev_dir);
     return 0;
 }
 
