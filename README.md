@@ -28,6 +28,7 @@
 ## 📑 Table of Contents
 
 * [Key Features](#-key-features)
+* [Daya Language Guide](docs/DAYA_LANGUAGE_GUIDE.md)
 * [1. Setup & Portable Server Installation](#-1-setup--portable-server-installation)
 * [2. Ecosystem Directory Structure (`package/`)](#-2-ecosystem-directory-structure-package)
 * [3. Usage & Running Projects](#-3-usage--running-projects)
