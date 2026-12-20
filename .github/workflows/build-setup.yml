@@ -17,28 +17,68 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare build folder & apply patch
+      - name: Prepare build folder
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path build | Out-Null
-          # Copy file portable/server atau jalankan script build/patch repo kamu di sini
-          # Contoh jika kamu punya file exe/dll di root atau folder dist:
-          # Copy-Item -Path "src\*" -Destination "build\" -Recurse -Force
-          Write-Host "Folder build siap untuk dikemas."
+          New-Item -ItemType Directory -Force -Path build, dist | Out-Null
 
-      - name: Install Inno Setup
+          # Jalankan build.ps1 jika diperlukan (opsional, hapus tanda # jika ingin build ulang dari source)
+          # if (Test-Path "build.ps1") { .\build.ps1 }
+
+          # Salin binary, DLL, launcher, ikon, dan folder package ke folder build
+          $itemsToCopy = @(
+            "daya.exe",
+            "daya-launcher.bat",
+            "daya_*.dll",
+            "main.dya",
+            "LICENSE",
+            "README.md",
+            "package",
+            "icon"
+          )
+
+          foreach ($item in $itemsToCopy) {
+            if (Test-Path $item) {
+              Copy-Item -Path $item -Destination "build\" -Recurse -Force
+            }
+          }
+          Write-Host "Isi folder build:"
+          Get-ChildItem -Path "build"
+
+      - name: Install Inno Setup 7
         shell: pwsh
-        run: choco install innosetup --no-progress -y
+        run: |
+          choco install innosetup --pre --no-progress -y
 
       - name: Compile setup.iss
         shell: pwsh
         run: |
-          $iscc = "C:\Program Files\Inno Setup 6\ISCC.exe"
+          $possiblePaths = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          )
+
+          $iscc = $possiblePaths | Where-Object { Test-Path $_ } | Select-Object -First 1
+
+          if (-not $iscc) {
+            Write-Error "ISCC.exe tidak ditemukan di sistem!"
+            exit 1
+          }
+
+          Write-Host "Menggunakan compiler: $iscc"
+
+          if (-not (Test-Path "setup.iss")) {
+            Write-Error "File setup.iss tidak ditemukan di root repositori!"
+            exit 1
+          }
+
           $version = "${{ github.ref_name }}".TrimStart('v')
           if ($version -eq "main" -or [string]::IsNullOrEmpty($version)) {
-            $version = "dev-${{ github.run_number }}"
+            $version = "1.0.0-dev.${{ github.run_number }}"
           }
-          & $iscc "/DMyAppVersion=$version" setup.iss
+
+          & $iscc "/DMyAppVersion=$version" "setup.iss"
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
