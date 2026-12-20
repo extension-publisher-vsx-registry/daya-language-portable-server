@@ -33,7 +33,7 @@ jobs:
       - name: Compile setup.iss
         shell: pwsh
         run: |
-          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          $iscc = "C:\Program Files\Inno Setup 6\ISCC.exe"
           $version = "${{ github.ref_name }}".TrimStart('v')
           if ($version -eq "main" -or [string]::IsNullOrEmpty($version)) {
             $version = "dev-${{ github.run_number }}"
