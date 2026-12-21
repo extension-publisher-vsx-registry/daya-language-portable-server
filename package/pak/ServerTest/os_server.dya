@@ -1,0 +1,125 @@
+; ============================================================================
+; Daya OS Server 24.04 LTS — Ubuntu Server-Style Terminal UI & Server Runtime
+; Run: ..\daya.exe os_server.dya   (or: daya os_server.dya)
+; ============================================================================
+
+import tui_modern
+import health
+import seclib
+
+; Initialize OS Server SQLite Database & Default Service Registry
+db_open "data/os_server.sqlite"
+db_exec "CREATE TABLE IF NOT EXISTS services (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, port INTEGER NOT NULL, status TEXT NOT NULL)"
+db_exec "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, status TEXT NOT NULL)"
+
+; Configure HTTP/IOCP Server Routes
+srv_stats "/api/stats"
+srv_network "/api/network"
+srv_net_tools
+srv_db "/api/services" "SELECT id, name, port, status FROM services ORDER BY id ASC"
+srv_db "/api/items" "SELECT id, name, status FROM items ORDER BY id DESC"
+srv_db_post "/api/items" "INSERT INTO items (name, status) VALUES (?, ?)"
+srv_json "/health" "{\"os\":\"Daya OS Server 24.04 LTS\",\"status\":\"online\",\"engine\":\"IOCP+SQLite\"}"
+srv_proxy "/laravel" "127.0.0.1" 8000
+srv_proxy "/npm" "127.0.0.1" 5173
+srv_dir "/public" "./public"
+srv_dir "/" "./public"
+
+srv_port = 18081
+srv_running = 0
+session_id = uuid()
+os_loop = 1
+empty_count = 0
+
+mod draw_os_banner(port, is_running, sid):
+    cls
+    m_header("DAYA OS SERVER 24.04 LTS (GNU/Daya x86_64)", "Ubuntu-Style Server Console | IOCP + SQLite + LAN", 233, 84, 32)
+    tui_rgb 148 163 184
+    print " * Documentation:  https://github.com/dwidevelopes/daya"
+    print " * Session ID   :  " + sid
+    tui_reset
+    m_divider(71, 85, 105)
+
+    m_card("System Information (Live Telemetry)", "RAM Usage: " + ram_usage() + "%  |  Disk Free: " + disk_free_gb() + " GB  |  Uptime: " + uptime_min() + " min", 56, 189, 248)
+
+    if is_running == 1:
+        m_card("Server Engine Status", "ONLINE on 0.0.0.0:" + port + "  |  Web UI: http://127.0.0.1:" + port + "/  |  API: /api/stats", 16, 185, 129)
+    else:
+        m_card("Server Engine Status", "STANDBY (Port " + port + ")  |  SQLite: data/os_server.sqlite READY", 245, 158, 11)
+    end
+
+    m_divider(71, 85, 105)
+    tui_rgb 226 232 240
+    print "  [1] Start Server in Background (Port " + port + " - LAN/Public)"
+    print "  [2] Hardware & Server Health Monitor"
+    print "  [3] Network, Ping & Firewall Diagnostics"
+    print "  [4] SQLite Server Database Viewer"
+    print "  [5] Run Server Shell Command"
+    print "  [6] Auto-Start Dev Stack (Laravel / npm)"
+    print "  [7] Start Dedicated Foreground Server (Blocking Port " + port + ")"
+    print "  [0] Shutdown Daya OS Server"
+    tui_reset
+    m_divider(71, 85, 105)
+end
+
+while os_loop == 1:
+    draw_os_banner(srv_port, srv_running, session_id)
+    cmd = input "daya@server:~$ "
+
+    if cmd == 1 or cmd == "1":
+        if srv_running == 0:
+            fw_status srv_port
+            srv_public_bg srv_port
+            srv_running = 1
+            m_status_ok("Daya OS Server started in background on port " + srv_port)
+        else:
+            m_status_warn("Server is already running on port " + srv_port)
+        end
+        pause_key = input "Press Enter to return to console..."
+    elif cmd == 2 or cmd == "2":
+        cls
+        m_header("DAYA OS SERVER — HARDWARE & HEALTH MONITOR", "Real-Time Host Diagnostics", 16, 185, 129)
+        cek_laptop()
+        m_kv("RAM Usage", ram_usage() + "%", 56, 189, 248)
+        m_kv("Disk Free", disk_free_gb() + " GB", 56, 189, 248)
+        m_kv("Uptime", uptime_min() + " minutes", 56, 189, 248)
+        pause_key = input "Press Enter to return to console..."
+    elif cmd == 3 or cmd == "3":
+        cls
+        m_header("DAYA OS SERVER — NETWORK & FIREWALL", "Connectivity & Port Diagnostics", 56, 189, 248)
+        fw_status srv_port
+        net_ping "1.1.1.1"
+        net_check "127.0.0.1" srv_port
+        pause_key = input "Press Enter to return to console..."
+    elif cmd == 4 or cmd == "4":
+        cls
+        m_header("DAYA OS SERVER — SQLITE CONSOLE", "Database: data/os_server.sqlite", 168, 85, 247)
+        db_show "data/os_server.sqlite" "TABLES"
+        db_show "data/os_server.sqlite" "SELECT * FROM items ORDER BY id DESC"
+        pause_key = input "Press Enter to return to console..."
+    elif cmd == 5 or cmd == "5":
+        sh_cmd = input "shell# "
+        sys sh_cmd
+        pause_key = input "Press Enter to return to console..."
+    elif cmd == 6 or cmd == "6":
+        m_status_ok("Detecting & launching Laravel / npm dev services...")
+        srv_auto_dev
+        pause_key = input "Press Enter to return to console..."
+    elif cmd == 7 or cmd == "7":
+        m_status_ok("Switching to Dedicated Server Mode on 0.0.0.0:" + srv_port + "...")
+        fw_status srv_port
+        srv_public srv_port
+    elif cmd == 0 or cmd == "0" or cmd == "q" or cmd == "exit":
+        m_status_ok("Shutting down Daya OS Server cleanly...")
+        os_loop = 0
+    elif cmd == "":
+        empty_count = empty_count + 1
+        if empty_count >= 3:
+            os_loop = 0
+        end
+    else:
+        empty_count = 0
+        m_status_warn("Unknown option '" + cmd + "'. Choose 0-7.")
+        sleep 800
+    end
+end
