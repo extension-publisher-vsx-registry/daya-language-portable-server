@@ -1,0 +1,28 @@
+name: Publish Termux APT
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build DEB & APT Repo
+        run: |
+          mkdir -p pkg/DEBIAN pkg/data/data/com.termux/files/usr/bin pkg/data/data/com.termux/files/usr/share/daya
+          tar -xzf daya-3.0-linux.tar.gz -C pkg/data/data/com.termux/files/usr/share/daya
+          printf '#!/data/data/com.termux/files/usr/bin/bash\nBIN=$(find /data/data/com.termux/files/usr/share/daya -maxdepth 2 -type f -name "daya" | head -n 1)\nchmod +x "$BIN" 2>/dev/null || true\nexec "$BIN" "$@"\n' > pkg/data/data/com.termux/files/usr/bin/daya
+          chmod +x pkg/data/data/com.termux/files/usr/bin/daya
+          printf 'Package: daya\nVersion: 3.0.0\nArchitecture: aarch64\nMaintainer: daya\nDescription: Daya Language\n' > pkg/DEBIAN/control
+          dpkg-deb --build pkg daya_3.0.0_aarch64.deb
+          mkdir -p apt-repo/dists/stable/main/binary-aarch64
+          cp daya_3.0.0_aarch64.deb apt-repo/dists/stable/main/binary-aarch64/
+          cd apt-repo && dpkg-scanpackages dists/stable/main/binary-aarch64 > dists/stable/main/binary-aarch64/Packages
+          gzip -k -f dists/stable/main/binary-aarch64/Packages
+          printf 'Suite: stable\nCodename: stable\nArchitectures: aarch64\nComponents: main\n' > dists/stable/Release
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./apt-repo
