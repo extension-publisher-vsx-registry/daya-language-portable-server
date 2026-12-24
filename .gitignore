@@ -12,3 +12,9 @@
 
 pkg/
 src/
+
+runtimes/
+dist/
+daya
+!src/
+!src/**

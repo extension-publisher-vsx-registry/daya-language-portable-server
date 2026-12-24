@@ -1,0 +1,19 @@
+# cache - penyimpanan sementara di memori dengan masa berlaku (Daya 3.0)
+CACHE = {}
+
+def cache_set(key, value, ttl=60):
+    CACHE[key] = [time() + ttl, value]
+
+def cache_get(key, default=None):
+    if key not in CACHE:
+        return default
+    if CACHE[key][0] < time():
+        CACHE.pop(key)
+        return default
+    return CACHE[key][1]
+
+def cache_delete(key):
+    CACHE.pop(key, None)
+
+def cache_clear_all():
+    CACHE.clear()

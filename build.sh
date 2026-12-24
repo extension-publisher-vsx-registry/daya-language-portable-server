@@ -1,17 +1,10 @@
-#!/usr/bin/env bash
+#!/usr/bin/env sh
+# Build the Daya runtime for this computer (Linux or macOS). SQLite is compiled in.
 set -e
-
-OS="$(uname -s)"
-echo "[Daya] Building for $OS..."
-
-SQLITE_FLAG=""
-if printf '#include <sqlite3.h>\nint main(){return 0;}' | cc -x c - -lsqlite3 -o /tmp/_daya_sq_chk 2>/dev/null; then
-  rm -f /tmp/_daya_sq_chk
-  SQLITE_FLAG="-lsqlite3"
-fi
-
-cc -O3 src/daya_posix.c -o daya -lpthread -lm $SQLITE_FLAG
-chmod +x daya
-
-echo "[Daya] Built ./daya successfully for $OS!"
+cd "$(dirname "$0")"
+CC="${CC:-cc}"
+echo "[Daya] Building for $(uname -s) $(uname -m)..."
+LIBS="-lpthread -lm"
+[ "$(uname -s)" = "Linux" ] && LIBS="$LIBS -ldl"
+"$CC" -O2 -DSQLITE_OMIT_LOAD_EXTENSION -Ithird_party/sqlite src/daya_posix.c third_party/sqlite/sqlite3.c -o daya $LIBS
 ./daya -v

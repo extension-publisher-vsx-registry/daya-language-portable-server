@@ -9,5 +9,5 @@ mod launch_web_app(title, url, width, height, icon_path):
 end
 
 mod build_custom_exe(dya_path, exe_path, mode, icon_path):
-    sys ".\\daya.exe build \"" + dya_path + "\" \"" + exe_path + "\" " + mode + " \"" + icon_path + "\""
+    sys("\"" + daya_exe() + "\" build \"" + dya_path + "\" \"" + exe_path + "\" " + mode + " \"" + icon_path + "\"")
 end

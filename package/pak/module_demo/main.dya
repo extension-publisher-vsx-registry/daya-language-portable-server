@@ -1,4 +1,4 @@
-; Python-style syntax & package/pack/ import demo in Daya (.dya)
+; Indentation syntax & package/pack/ import demo in Daya (.dya)
 import helper
 
 ; Call functions imported from package/pack/helper/main.dya
@@ -19,5 +19,5 @@ pin "Faktorial 5 = " + hasil_fak
 
 aktif = true
 if aktif == true:
-    print "Mode Pythonic di Daya aktif!"
+    print "Mode indentasi Daya aktif!"
 end

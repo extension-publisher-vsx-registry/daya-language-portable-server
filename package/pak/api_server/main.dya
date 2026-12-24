@@ -1,0 +1,19 @@
+# Server API lengkap: daya package/pak/api_server/main.dya
+import "env"
+import "rest"
+import "auth"
+import "middleware"
+
+dotenv()
+db_open(db_path())
+
+def halo(req):
+    if not rate_ok(req, 100, 60):
+        return api_fail(429, "terlalu banyak permintaan")
+    return api_ok("Halo, " + req["params"]["nama"])
+
+api_healthcheck("/health", "toko")
+api_get("/halo/:nama", halo)
+rest_resource("/api/produk", "produk", ["nama", "harga"])
+auth_routes("/auth")
+srv_listen(app_port())

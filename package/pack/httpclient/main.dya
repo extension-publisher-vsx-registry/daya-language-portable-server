@@ -1,0 +1,39 @@
+# httpclient - klien HTTP (Daya 3.0, memakai curl)
+def get_text(url):
+    return http_get(url)
+
+def get_json(url):
+    return json_parse(http_get(url))
+
+def post_json(url, data):
+    return http_post(url, json_dump(data))
+
+# hasil: {"status": 200, "ok": 1, "body": "..."}; tidak error walau status 4xx/5xx
+def fetch(method, url, body=None, headers=None):
+    return http_request(method, url, body, headers)
+
+def put_json(url, data, headers=None):
+    return http_request("PUT", url, data, headers)
+
+def delete_url(url, headers=None):
+    return http_request("DELETE", url, None, headers)
+
+def bearer(token):
+    return {"Authorization": "Bearer " + token}
+
+def build_url(base, params):
+    parts = []
+    for k in params.keys():
+        parts.append(url_encode(str(k)) + "=" + url_encode(str(params[k])))
+    if len(parts) == 0:
+        return base
+    return base + "?" + "&".join(parts)
+
+def fetch_retry(url, times=3):
+    res = None
+    for i in range(times):
+        res = http_request("GET", url)
+        if res["ok"]:
+            return res
+        sleep(300 * (i + 1))
+    return res

@@ -1,4 +1,4 @@
-; Python-like capabilities in Daya (.dya):
+; File and string features in Daya (.dya):
 ; Custom variables, strings, file I/O, len, rand, sleep, net_ping, net_check, fw_status
 
 nama_app = "DayaToolkit"
@@ -11,8 +11,8 @@ angka_acak = rand 100
 pin "Angka acak (0-99): " + angka_acak
 
 ; File write & read
-file_write "package/python_like/demo.txt" "Halo dari " + nama_app + "!"
-isi_file = file_read "package/python_like/demo.txt"
+file_write "package/pak/serve/demo.txt" "Halo dari " + nama_app + "!"
+isi_file = file_read "package/pak/serve/demo.txt"
 pin "Isi file: " + isi_file
 
 ; Network diagnostics from Daya script

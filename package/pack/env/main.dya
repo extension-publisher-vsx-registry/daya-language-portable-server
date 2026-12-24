@@ -1,16 +1,32 @@
-; Pack 19: env — Application Configuration & Environment Helpers for Daya (.dya)
-mod app_port():
-    ret 18081
-end
+# env - konfigurasi dan file .env (Daya 3.0)
+def app_port():
+    return int(getenv("PORT", "18081"))
 
-mod db_path():
-    ret "data/app.sqlite"
-end
+def db_path():
+    return getenv("DB_PATH", "data/app.sqlite")
 
-mod save_env(path, key, val):
-    file_write path key + "=" + val + "\n"
-end
+def load_env(path):
+    if not exists(path):
+        return ""
+    return read_file(path)
 
-mod load_env(path):
-    ret file_read path
-end
+def dotenv(path=".env"):
+    # memuat KUNCI=nilai; variabel yang sudah ada tidak ditimpa
+    for line in load_env(path).splitlines():
+        line = line.strip()
+        i = line.find("=")
+        if i > 0 and not line.startswith("#"):
+            key = line[0:i].strip()
+            val = line[i + 1:].strip()
+            if len(val) > 1 and val[0] == val[-1] and (val[0] == "\"" or val[0] == "'"):
+                val = val[1:-1]
+            if getenv(key) == "":
+                setenv(key, val)
+
+def save_env(path, key, val):
+    lines = []
+    for line in load_env(path).splitlines():
+        if not line.startswith(key + "="):
+            lines.append(line)
+    lines.append(key + "=" + str(val))
+    write_file(path, "\n".join(lines) + "\n")

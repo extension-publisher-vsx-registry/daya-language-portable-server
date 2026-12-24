@@ -1,0 +1,16 @@
+# cli - membaca argumen baris perintah: --port=8080 --verbose nama (Daya 3.0)
+def cli_parse():
+    out = {"flags": {}, "rest": []}
+    for a in args():
+        if a.startswith("--"):
+            i = a.find("=")
+            if i < 0:
+                out["flags"][a[2:]] = True
+            else:
+                out["flags"][a[2:i]] = a[i + 1:]
+        else:
+            out["rest"].append(a)
+    return out
+
+def cli_flag(name, default=None):
+    return cli_parse()["flags"].get(name, default)

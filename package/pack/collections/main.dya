@@ -1,0 +1,39 @@
+# collections — Counter, group, unique, chunk, flatten (Daya 3 runtime)
+def counter(items):
+    result = {}
+    for x in items:
+        result[x] = result.get(x, 0) + 1
+    return result
+
+def unique(items):
+    result = []
+    for x in items:
+        if x not in result:
+            result.append(x)
+    return result
+
+def chunk(items, size):
+    result = []
+    i = 0
+    while i < len(items):
+        result.append(items[i:i + size])
+        i += size
+    return result
+
+def flatten(items):
+    result = []
+    for x in items:
+        if type(x) == "list":
+            result.extend(flatten(x))
+        else:
+            result.append(x)
+    return result
+
+def group_by(rows, key):
+    result = {}
+    for row in rows:
+        k = row[key]
+        if k not in result:
+            result[k] = []
+        result[k].append(row)
+    return result

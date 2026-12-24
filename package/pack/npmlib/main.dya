@@ -1,0 +1,12 @@
+# npmlib — npm helpers, including patch-package
+def install(name):
+    return npm_install(name)
+
+def build():
+    return npm_run("build")
+
+def apply_patches():
+    return npm_patch()
+
+def make_patch(name):
+    return npm_patch(name)

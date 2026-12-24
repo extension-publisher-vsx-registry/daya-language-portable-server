@@ -1,6 +1,7 @@
 ; Pack 33: math_adv — Advanced Math & Scientific Computing (daya_math.dll)
 ; Note: sin, cos, tan, log return values scaled by 1000 (e.g. sin(30) = 500 -> 0.500)
-mod sqrt(x):
+# sqrt() sudah bawaan Daya; akar() membulatkan ke bilangan bulat
+mod akar(x):
     ret m_sqrt x
 end
 

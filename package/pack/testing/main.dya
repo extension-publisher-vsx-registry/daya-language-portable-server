@@ -1,0 +1,17 @@
+# testing - tes sederhana (Daya 3.0)
+T_STATE = {"pass": 0, "fail": 0}
+
+def assert_true(cond, name):
+    if cond:
+        T_STATE["pass"] += 1
+    else:
+        T_STATE["fail"] += 1
+        print("GAGAL: " + name)
+
+def assert_eq(got, want, name):
+    assert_true(got == want, f"{name} (dapat {got}, harusnya {want})")
+
+def test_summary():
+    print(f"{T_STATE['pass']} lulus, {T_STATE['fail']} gagal")
+    if T_STATE["fail"] > 0:
+        exit(1)

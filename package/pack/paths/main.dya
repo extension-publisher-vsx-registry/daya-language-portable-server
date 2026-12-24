@@ -1,0 +1,24 @@
+# paths — os.path style helpers
+def join_path(a, b):
+    if a == "" or a.endswith("/"):
+        return a + b
+    return a + "/" + b
+
+def basename(path):
+    return path.replace("\\", "/").split("/")[-1]
+
+def extension(path):
+    name = basename(path)
+    if "." not in name:
+        return ""
+    return "." + name.split(".")[-1]
+
+def walk(folder):
+    result = []
+    for name in listdir(folder):
+        p = join_path(folder, name)
+        if isdir(p):
+            result.extend(walk(p))
+        else:
+            result.append(p)
+    return result

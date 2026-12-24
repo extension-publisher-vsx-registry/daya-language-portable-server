@@ -75,7 +75,7 @@ jobs:
 
           $version = "${{ github.ref_name }}".TrimStart('v')
           if ($version -eq "main" -or [string]::IsNullOrEmpty($version)) {
-            $version = "1.0.0-dev.${{ github.run_number }}"
+            $version = "3.0.0-dev.${{ github.run_number }}"
           }
 
           & $iscc "/DMyAppVersion=$version" "setup.iss"

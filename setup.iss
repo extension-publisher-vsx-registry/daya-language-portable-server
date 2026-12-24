@@ -1,9 +1,9 @@
 #ifndef MyAppVersion
-  #define MyAppVersion "2.2.0"
+  #define MyAppVersion "3.0.0"
 #endif
 
 #define MyAppExeName "daya-launcher.bat"
-#define SourceRoot "C:\Users\User\Desktop\wsm"
+#define SourceRoot RemoveBackslash(SourcePath)
 
 [Setup]
 AppName=Daya Programming Language & Portable Server
@@ -11,7 +11,7 @@ AppVersion={#MyAppVersion}
 AppPublisher=dwidevelopes
 DefaultDirName={autopf}\DayaLanguage
 DefaultGroupName=Daya Language
-OutputDir={#SourceRoot}\build
+OutputDir={#SourceRoot}\dist
 OutputBaseFilename=daya-setup-win64
 SetupIconFile={#SourceRoot}\icon\icon.ico
 UninstallDisplayIcon={app}\daya.exe

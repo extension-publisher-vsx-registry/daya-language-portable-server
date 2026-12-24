@@ -1,0 +1,36 @@
+# Daya indentation style: indentation blocks, lists, dicts, f-strings, try/except.
+import collections
+import textutil
+import mathx
+import todo_db
+
+nilai = [85, 92, 78, 92, 60]
+print("rata-rata:", mean(nilai), "median:", median(nilai))
+print(f"tertinggi {max(nilai)}, terendah {min(nilai)}, urut {sorted(nilai)}")
+print("hitung:", counter(nilai))
+
+siswa = {"nama": "Sari", "umur": 17}
+siswa["kelas"] = "XI"
+for kunci, isi in siswa.items():
+print(f"  {kunci} = {isi}")
+
+mod kategori(n, batas=75):
+    return "lulus" if n >= batas else "remedial"
+end
+
+for i, n in enumerate(nilai, 1):
+print(i, n, kategori(n))
+
+print(slugify("Halo Dunia, Ini Daya 3!"))
+
+try:
+x = 1 / 0
+except e:
+print("error ditangkap:", e)
+
+todo_open(":memory:")
+todo_add("belajar Daya")
+todo_add("rilis \"v3\"; DROP TABLE todo")
+todo_done(1)
+for t in todo_list():
+print(t["id"], t["title"], t["done"])

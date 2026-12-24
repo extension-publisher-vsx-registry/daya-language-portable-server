@@ -32,11 +32,12 @@ gcc -O3 -Wall -Wextra -c src/daya_tui.c    -o build_obj/daya_tui.o
 Write-Host "[Daya] Assembling daya.asm & linking standalone daya.exe..." -ForegroundColor Cyan
 & $NASM -f win64 daya.asm -o daya.o
 windres daya.rc -O coff -o daya_res.o
-gcc -no-pie daya.o daya_res.o build_obj/daya_server.o build_obj/daya_math.o build_obj/daya_health.o build_obj/daya_anim.o build_obj/daya_fs.o build_obj/daya_sec.o build_obj/daya_tui.o -o daya.exe -static-libgcc "-Wl,-Bstatic" -lsqlite3 "-Wl,-Bdynamic" -lws2_32 -lwinhttp -luser32 -lgdi32 -lshell32 -lgdiplus -lwinmm -ladvapi32 -lm
+gcc -no-pie daya.o daya_res.o build_obj/daya_server.o build_obj/daya_math.o build_obj/daya_health.o build_obj/daya_anim.o build_obj/daya_fs.o build_obj/daya_sec.o build_obj/daya_tui.o -o daya_legacy.exe -static-libgcc "-Wl,-Bstatic" -lsqlite3 "-Wl,-Bdynamic" -lws2_32 -lwinhttp -luser32 -lgdi32 -lshell32 -lgdiplus -lwinmm -ladvapi32 -lm
 Remove-Item -Recurse -Force "build_obj"
 
-Write-Host "[Daya] Compiling cross-platform daya_portable.exe..." -ForegroundColor Cyan
-gcc -O3 src/daya_posix.c -o daya_portable.exe -static-libgcc -lws2_32 -lm
+Write-Host "[Daya] Compiling Daya 3.0 runtime (daya.exe)..." -ForegroundColor Cyan
+gcc -O3 -Ithird_party/sqlite src/daya_posix.c third_party/sqlite/sqlite3.c -o daya.exe -static -lws2_32 -ladvapi32 -lm
+Copy-Item daya.exe daya_portable.exe -Force
 
 .\daya.exe -v
 .\daya_portable.exe -v

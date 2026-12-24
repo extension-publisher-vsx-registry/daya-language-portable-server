@@ -1,0 +1,8 @@
+# Jalankan api_server dulu, lalu: daya package/pak/api_client/main.dya
+import "httpclient"
+
+base = "http://127.0.0.1:18081"
+print(fetch("GET", base + "/health")["body"])
+r = fetch("POST", base + "/api/produk", {"nama": "Kopi", "harga": "15000"})
+print(r["status"], r["body"])
+print(get_json(base + "/api/produk")["data"])

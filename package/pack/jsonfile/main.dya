@@ -1,0 +1,8 @@
+# jsonfile — load and save JSON files
+def load_json(path, default=None):
+    if not exists(path):
+        return default
+    return json_parse(read_file(path))
+
+def save_json(path, data):
+    write_file(path, json_dump(data))

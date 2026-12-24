@@ -1,9 +1,9 @@
 ; Pack 38: fslib — Developer Filesystem & Project Scaffolding (daya_fs.dll)
-mod mkdir(path):
+mod buat_folder(path):
     fs_mkdir path
 end
 
-mod exists(path):
+mod ada(path):
     ret fs_exists path
 end
 

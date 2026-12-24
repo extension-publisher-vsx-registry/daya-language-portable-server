@@ -1,4 +1,4 @@
-; Pack 13: oslib — Python-like OS, File & Process Utilities for Daya (.dya)
+; Pack 13: oslib — OS, File & Process Utilities for Daya (.dya)
 mod run_cmd(cmd):
     sys cmd
 end

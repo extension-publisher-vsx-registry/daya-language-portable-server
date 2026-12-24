@@ -1,12 +1,20 @@
-; Pack 24: middleware — API Response & Server Middleware Helpers for Daya (.dya)
-mod ok_json(msg):
-    ret "{\"ok\":true,\"message\":\"" + msg + "\"}"
-end
+# middleware - pembantu server API (Daya 3.0)
+RATE = {}
 
-mod err_json(code, msg):
-    ret "{\"ok\":false,\"code\":" + code + ",\"error\":\"" + msg + "\"}"
-end
+def ok_json(msg):
+    return json_dump({"ok": True, "message": msg})
 
-mod register_health(path, service_name):
-    srv_json path "{\"ok\":true,\"service\":\"" + service_name + "\"}"
-end
+def err_json(code, msg):
+    return json_dump({"ok": False, "code": code, "error": msg})
+
+def register_health(path, service_name):
+    srv_json(path, json_dump({"ok": True, "service": service_name}))
+
+def rate_ok(req, limit=60, window=60):
+    # 1 bila alamat ini masih di bawah batas permintaan per jendela waktu
+    ip = req["ip"]
+    t = time()
+    if ip not in RATE or t - RATE[ip][0] > window:
+        RATE[ip] = [t, 0]
+    RATE[ip][1] += 1
+    return RATE[ip][1] <= limit

@@ -1,11 +1,10 @@
-CC ?= cc
-CFLAGS ?= -O3 -Wall -Wextra
-LIBS = -lpthread -lm
-
-all: daya
-
-daya: src/daya_posix.c
-	$(CC) $(CFLAGS) src/daya_posix.c -o daya $(LIBS)
-
+all:
+	./build.sh
+cross:
+	./build-all.sh
+release:
+	./release.sh
+test: all
+	./daya tests/test.dya
 clean:
-	rm -f daya
+	rm -rf daya runtimes dist

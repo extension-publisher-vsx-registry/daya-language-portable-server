@@ -1,0 +1,71 @@
+# daya tests/test.dya  (jalankan dari folder utama proyek; butuh curl)
+import "testing"
+import "rest"
+import "auth"
+import "httpclient"
+import "env"
+import "cache"
+import "csvlib"
+import "jsonlib"
+import "netlib"
+import "middleware"
+import "logger"
+import "migrate"
+import "math_adv"
+import "mathx"
+import "fslib"
+import "cli"
+import "router"
+
+db_file = "tests/tmp.sqlite"
+remove(db_file)
+remove("tests/tmp.env")
+remove("tests/tmp.log")
+db_open(db_file)
+
+assert_eq(sqrt(2) > 1.41, True, "sqrt tidak tertimpa math_adv")
+assert_eq(akar(16), 4, "akar")
+assert_eq(csv_row2("a,b", "c"), "\"a,b\",c", "csv quoting")
+assert_eq(json_parse(json_kv("k", "a\"b"))["k"], "a\"b", "json escape")
+assert_eq(html_escape("<a>"), "&lt;a&gt;", "html escape")
+save_env("tests/tmp.env", "A", "1")
+save_env("tests/tmp.env", "B", "2")
+save_env("tests/tmp.env", "A", "3")
+dotenv("tests/tmp.env")
+assert_eq(getenv("A") + getenv("B"), "32", "env")
+log_to_file("tests/tmp.log", "satu")
+log_to_file("tests/tmp.log", "dua")
+assert_eq(len(read_file("tests/tmp.log").splitlines()), 2, "log menambah baris")
+cache_set("x", 5)
+assert_eq(cache_get("x"), 5, "cache")
+assert_eq(migrate_up("001", "CREATE TABLE m (a TEXT)"), 1, "migrasi pertama")
+assert_eq(migrate_up("001", "CREATE TABLE m (a TEXT)"), 0, "migrasi diulang")
+assert_eq(build_url("http://h/p", {"q": "a b"}), "http://h/p?q=a%20b", "build_url")
+
+rest_resource("/api/produk", "produk", ["nama", "harga"])
+auth_routes("/auth")
+api_healthcheck("/health", "tes")
+srv_listen_bg(18998)
+base = "http://127.0.0.1:18998"
+
+assert_eq(get_json(base + "/health")["status"], "ok", "health")
+r = post_json(base + "/api/produk", {"nama": "Kopi", "harga": "10"})
+assert_eq(json_parse(r)["data"]["nama"], "Kopi", "create")
+assert_eq(put_json(base + "/api/produk/1", {"harga": "12"})["status"], 200, "update")
+assert_eq(get_json(base + "/api/produk/1")["data"]["harga"], "12", "show")
+assert_eq(fetch("POST", base + "/api/produk", {"nama": "x"})["status"], 422, "validasi")
+assert_eq(delete_url(base + "/api/produk/1")["status"], 200, "delete")
+assert_eq(fetch("GET", base + "/api/produk/1")["status"], 404, "404")
+
+user = {"username": "budi", "password": "rahasia123"}
+assert_eq(fetch("POST", base + "/auth/register", user)["status"], 201, "register")
+assert_eq(fetch("POST", base + "/auth/register", user)["status"], 409, "register ganda")
+assert_eq(fetch("POST", base + "/auth/login", {"username": "budi", "password": "salah123"})["status"], 401, "password salah")
+token = json_parse(fetch("POST", base + "/auth/login", user)["body"])["data"]["token"]
+assert_eq(fetch("GET", base + "/auth/me", None, bearer(token))["status"], 200, "me")
+assert_eq(fetch("GET", base + "/auth/me")["status"], 401, "me tanpa token")
+
+remove("tests/tmp.env")
+remove("tests/tmp.log")
+remove(db_file)
+test_summary()

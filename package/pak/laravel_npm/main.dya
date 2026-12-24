@@ -1,0 +1,5 @@
+# Run a Laravel + npm project behind one address: http://127.0.0.1:8080
+# Put this next to "artisan" and/or "package.json", then:
+#   daya build main.dya myapp --with-project --target all
+import webapp
+laravel_app(8080)

@@ -1,0 +1,8 @@
+# migrate - perubahan skema database yang hanya dijalankan sekali (Daya 3.0)
+def migrate_up(name, sql):
+    db_run("CREATE TABLE IF NOT EXISTS daya_migrations (name TEXT PRIMARY KEY)")
+    if len(db_query("SELECT name FROM daya_migrations WHERE name = ?", [name])) > 0:
+        return 0
+    db_run(sql)
+    db_run("INSERT INTO daya_migrations (name) VALUES (?)", [name])
+    return 1

@@ -30,7 +30,7 @@ h = h + ui_tab_close()
 
 ; Tab 3: Custom Widgets
 h = h + ui_tab_open("tools", "Custom GUI Elements", 0)
-h = h + ui_card("Python-Style GUI Packs Available", "<p>Import <code>gui_modern</code>, <code>gui_tk</code>, <code>gui_qt</code>, <code>gui_kivy</code>, <code>gui_simple</code>, or <code>gui_toga</code> directly in your <code>.dya</code> scripts.</p>")
+h = h + ui_card("GUI Packs Available", "<p>Import <code>gui_modern</code>, <code>gui_tk</code>, <code>gui_qt</code>, <code>gui_kivy</code>, <code>gui_simple</code>, or <code>gui_toga</code> directly in your <code>.dya</code> scripts.</p>")
 h = h + ui_tab_close()
 
 h = h + ui_footer()

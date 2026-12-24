@@ -1,0 +1,15 @@
+# randomlib — dice, sample, random strings (not for secrets; use sec_uuid for those)
+def dice(sides=6):
+    return randint(1, sides)
+
+def sample(items, k):
+    pool = list(items)
+    shuffle(pool)
+    return pool[0:k]
+
+def random_string(n):
+    letters = "abcdefghijklmnopqrstuvwxyz0123456789"
+    out = ""
+    for i in range(n):
+        out += choice(letters)
+    return out

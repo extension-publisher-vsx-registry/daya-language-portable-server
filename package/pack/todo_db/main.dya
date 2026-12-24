@@ -1,0 +1,17 @@
+# todo_db — tiny SQLite CRUD with safe "?" parameters
+mod todo_open(path):
+    db_open path
+    db_run("CREATE TABLE IF NOT EXISTS todo (id INTEGER PRIMARY KEY, title TEXT, done INTEGER DEFAULT 0)")
+end
+
+mod todo_add(title):
+    return db_run("INSERT INTO todo (title) VALUES (?)", [title])
+end
+
+mod todo_done(id):
+    return db_run("UPDATE todo SET done = 1 WHERE id = ?", [id])
+end
+
+mod todo_list():
+    return db_query("SELECT id, title, done FROM todo ORDER BY id")
+end

@@ -25,6 +25,10 @@
 
 <img src = "dy.png">
 
+> **Baru: Daya 3 untuk Windows, Linux, dan macOS** dengan sintaks ala Python, `daya build` lintas platform, dan installer. Lihat [docs/DAYA3.md](docs/DAYA3.md).
+
+> **Daya 3.0:** endpoint API ditulis langsung dalam bahasa Daya (`api_get`, `api_post`, ...), ditambah paket `api`, `rest`, `auth`, `testing`, dan lainnya. Panduan: [docs/DAYA3.md](docs/DAYA3.md).
+
 ## 📑 Table of Contents
 
 * [Key Features](#-key-features)

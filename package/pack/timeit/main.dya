@@ -1,0 +1,6 @@
+# timeit — measure how long one of your functions takes
+def timeit(fn, arg):
+    start = time()
+    result = fn(arg)
+    print(f"took {round(time() - start, 3)} s")
+    return result
