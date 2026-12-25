@@ -99,17 +99,27 @@ jobs:
             $version = "3.0.0-dev.${{ github.run_number }}"
           }
           $shortSha = (git rev-parse --short HEAD)
-          $commits = git log -n 10 --pretty=format:"- %s (`%h`)"
+          $commits = git log -n 10 --pretty=format:"- **%s** (`%h` — %an, %ar)"
+          $changedFiles = git diff-tree --no-commit-id --name-status -r HEAD | ForEach-Object {
+            $parts = $_ -split "`t", 2
+            if ($parts.Count -eq 2) { "- ``$($parts[1])`` ($($parts[0]))" }
+          }
+          if (-not $changedFiles) { $changedFiles = @("- Initial or merge commit") }
           $lines = @(
             "## Daya $version (``$shortSha``)",
             "",
-            "### Recent Updates"
+            "**Publisher:** Dwi Bakti N | **Branch/Tag:** ``${{ github.ref_name }}``",
+            "",
+            "### Recent Commits & Updates"
           ) + $commits + @(
             "",
-            "### Downloads",
-            "- **Linux (x64 & arm64):** ``daya-3.0-linux.tar.gz``",
-            "- **macOS (x64 & arm64):** ``daya-3.0-macos.tar.gz``",
-            "- **Windows (x64 Installer):** ``daya-setup-win64.exe``",
+            "### Updated Files in Latest Commit"
+          ) + $changedFiles + @(
+            "",
+            "### Included Packages & Platforms",
+            "- **Linux (``daya-3.0-linux.tar.gz``):** Static binaries (``x64`` & ``arm64``), standard library (``package/pack/``), sample projects (``package/pak/``), and ``install.sh``.",
+            "- **macOS (``daya-3.0-macos.tar.gz``):** Native binaries (``x64`` & ``arm64``), standard library (``package/pack/``), sample projects (``package/pak/``), and ``install.sh``.",
+            "- **Windows (``daya-setup-win64.exe``):** Inno Setup 7 installer with automatic ``PATH`` registration, ``.dya`` file association, and clean uninstaller.",
             "",
             "See [README.md](https://github.com/${{ github.repository }}/blob/main/README.md) and [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for full details."
           )
