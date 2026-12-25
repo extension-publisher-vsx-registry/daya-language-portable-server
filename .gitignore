@@ -1,4 +1,35 @@
-runtimes/
+# Build & output directories
+build/
+build_obj/
 dist/
+runtimes/
+pkg/
+remaster/
+
+# Compiled objects, libraries & debug symbols
+*.o
+*.a
+*.lib
+*.pdb
+
+# Release & installer packages
+*.tar.gz
+*.deb
+daya-setup-*.exe
+
+# Test & runtime temporary files
+tests/tmp.*
+*.sqlite
+*.log
+*.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+node_modules/
+
+# Keep source files
 !src/
 !src/**
