@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
 
       - name: Setup Zig
         uses: mlugg/setup-zig@v2
@@ -29,6 +31,28 @@ jobs:
           ./build.sh
           ./daya tests/test.dya
 
+      - name: Generate release notes
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          if [ "$VERSION" = "main" ] || [ -z "$VERSION" ]; then
+            VERSION="3.0.0-dev.${GITHUB_RUN_NUMBER}"
+          fi
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          {
+            echo "## Daya ${VERSION} (\`${SHORT_SHA}\`)"
+            echo ""
+            echo "### Recent Updates"
+            git log -n 10 --pretty=format:"- %s (\`%h\`)"
+            echo ""
+            echo ""
+            echo "### Downloads"
+            echo "- **Linux (x64 & arm64):** \`daya-3.0-linux.tar.gz\`"
+            echo "- **macOS (x64 & arm64):** \`daya-3.0-macos.tar.gz\`"
+            echo "- **Windows (x64 Installer):** \`daya-setup-win64.exe\`"
+            echo ""
+            echo "See [README.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/README.md) and [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) for full details."
+          } > release-notes.md
+
       - name: Upload platform artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -39,6 +63,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          body_path: release-notes.md
+          generate_release_notes: true
           files: dist/*.tar.gz
 
       - name: Update Latest Release (main)
@@ -47,6 +73,7 @@ jobs:
         with:
           tag_name: latest
           name: Daya Latest (main)
+          body_path: release-notes.md
           prerelease: false
           files: dist/*.tar.gz
 

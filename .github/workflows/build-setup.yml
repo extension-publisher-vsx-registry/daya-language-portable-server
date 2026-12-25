@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
 
       - name: Install Inno Setup 7
         shell: pwsh
@@ -70,6 +72,30 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           & $iscc "/DMyAppVersion=$version" "setup.iss"
 
+      - name: Generate release notes
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}"
+          if ($version -eq "main" -or [string]::IsNullOrEmpty($version)) {
+            $version = "3.0.0-dev.${{ github.run_number }}"
+          }
+          $shortSha = (git rev-parse --short HEAD)
+          $commits = git log -n 10 --pretty=format:"- %s (`%h`)"
+          $lines = @(
+            "## Daya $version (``$shortSha``)",
+            "",
+            "### Recent Updates"
+          ) + $commits + @(
+            "",
+            "### Downloads",
+            "- **Linux (x64 & arm64):** ``daya-3.0-linux.tar.gz``",
+            "- **macOS (x64 & arm64):** ``daya-3.0-macos.tar.gz``",
+            "- **Windows (x64 Installer):** ``daya-setup-win64.exe``",
+            "",
+            "See [README.md](https://github.com/${{ github.repository }}/blob/main/README.md) and [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for full details."
+          )
+          $lines | Set-Content -Path release-notes.md -Encoding UTF8
+
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
@@ -80,6 +106,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          body_path: release-notes.md
+          generate_release_notes: true
           files: dist/daya-setup-win64.exe
 
       - name: Update Latest Release (main)
@@ -88,5 +116,6 @@ jobs:
         with:
           tag_name: latest
           name: Daya Latest (main)
+          body_path: release-notes.md
           prerelease: false
           files: dist/daya-setup-win64.exe
