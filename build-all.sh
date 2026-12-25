@@ -9,7 +9,6 @@ build() { # target-triple output extra-libs
   $ZIG cc -target "$1" -O2 -s -DSQLITE_OMIT_LOAD_EXTENSION -Ithird_party/sqlite \
     src/daya_posix.c third_party/sqlite/sqlite3.c -o "runtimes/$2" $3
 }
-build x86_64-windows-gnu   daya-windows-x64.exe "-lws2_32"
 build x86_64-linux-musl    daya-linux-x64       "-static -lpthread -lm"
 build aarch64-linux-musl   daya-linux-arm64     "-static -lpthread -lm"
 build x86_64-macos.11.0    daya-macos-x64       ""
