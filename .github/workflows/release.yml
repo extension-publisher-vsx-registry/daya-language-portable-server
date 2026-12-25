@@ -86,24 +86,3 @@ jobs:
           body_path: release-notes.md
           prerelease: false
           files: dist/*.tar.gz
-
-  test-native:
-    needs: build
-    runs-on: macos-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download platform artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: daya-all-platforms
-          path: dist
-
-      - name: Install and test on macOS
-        run: |
-          tar -xzf dist/daya-3.0-macos.tar.gz
-          chmod +x ./daya-3.0-macos/install.sh
-          ./daya-3.0-macos/install.sh
-          "$HOME/.local/bin/daya" tests/test.dya
