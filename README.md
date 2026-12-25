@@ -31,6 +31,7 @@
 
 ## 📑 Table of Contents
 
+* [Versions & Auto-Update Releases](#-versions--auto-update-releases)
 * [Key Features](#-key-features)
 * [1. Setup & Portable Server Installation](#-1-setup--portable-server-installation)
 * [2. Ecosystem Directory Structure (`package/`)](#-2-ecosystem-directory-structure-package)
@@ -46,6 +47,35 @@
 ---
 
 <img src = "dya.png">
+
+## 🚀 Versions & Auto-Update Releases
+
+Daya is automatically built and published via GitHub Actions on every commit to `main` (rolling `latest` release) and on version tags (`v*`):
+
+| Version / Channel | Target Platform | Package / Artifact | Auto-Update Trigger |
+| :--- | :--- | :--- | :--- |
+| **`v3.0.0`** (Stable) | Linux (`x64`, `arm64`) | `daya-3.0-linux.tar.gz` | Tag `v*` & Commit to `main` (`latest`) |
+| **`v3.0.0`** (Stable) | macOS (`x64`, `arm64`) | `daya-3.0-macos.tar.gz` | Tag `v*` & Commit to `main` (`latest`) |
+| **`v3.0.0`** (Stable) | Windows (`x64` Inno Setup 7) | `daya-setup-win64.exe` | Tag `v*` & Commit to `main` (`latest`) |
+| **`v3.0.0`** (Stable) | Android / Termux (`aarch64`) | `daya_3.0.0_aarch64.deb` | Commit to `main` (GitHub Pages APT) |
+| **`v3.0.0`** (Stable) | GitHub Packages (npm) | `@extension-publisher-vsx-registry/daya-language-portable-server` | GitHub Release (`published`) |
+
+> Download the newest builds anytime from the [**GitHub Releases (`latest`)**](https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/releases) page.
+
+### 📝 What's New & Recent Updates (`v3.0.0` — 2026-12-25)
+
+* **Daya 3.0 Core & Syntax:** Python-like syntax with cross-platform compilation (`build-all.sh`, `build.sh`).
+* **Built-in API & Web Routing:** Native HTTP endpoints (`api_get`, `api_post`), `router`, `middleware`, `rest`, and `auth`.
+* **Automatic Cross-Platform Publishing:**
+  * **Linux & macOS (`release.yml`):** Automatically compiles `x64`/`arm64` binaries, runs `tests/test.dya`, and updates the `latest` GitHub Release on every commit to `main`.
+  * **Windows Setup (`build-setup.yml`):** Builds `daya-setup-win64.exe` with **Inno Setup 7**, automatically configures system `PATH`, registers `.dya` file associations, and updates the `latest` release.
+  * **Termux APT (`termux.yml`):** Automatically packages `daya_3.0.0_aarch64.deb` and deploys the APT repository to GitHub Pages.
+  * **Package Registry (`publish-package.yml`):** Publishes `@extension-publisher-vsx-registry/daya-language-portable-server` to GitHub Packages on release.
+* **Standard Library & Demos:** 35+ modules in `package/pack/` (fixed `csvlib` module indentation) and runnable demos in `package/pak/`.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+
+---
 
 ## ✨ Key Features
 
