@@ -38,29 +38,21 @@ jobs:
             VERSION="3.0.0-dev.${GITHUB_RUN_NUMBER}"
           fi
           SHORT_SHA=$(git rev-parse --short HEAD)
-          CHANGED_FILES=$(git diff-tree --no-commit-id --name-status -r HEAD | awk '{print "- `" $2 "` (" $1 ")"}')
           {
             echo "## Daya ${VERSION} (\`${SHORT_SHA}\`)"
             echo ""
             echo "**Publisher:** Dwi Bakti N | **Branch/Tag:** \`${GITHUB_REF_NAME}\`"
             echo ""
-            echo "### Recent Commits & Updates"
-            git log -n 10 --pretty=format:"- **%s** (\`%h\` — %an, %ar)"
+            echo "### What's Changed"
+            git log -n 10 --pretty=format:"* %s by @%an in \`%h\`"
             echo ""
             echo ""
-            echo "### Updated Files in Latest Commit"
-            if [ -n "$CHANGED_FILES" ]; then
-              echo "$CHANGED_FILES"
-            else
-              echo "- Initial or merge commit"
-            fi
+            echo "### Downloads & Platforms"
+            echo "* **Linux (\`daya-3.0-linux.tar.gz\`):** Static binaries (\`x64\` & \`arm64\`), standard library (\`package/pack/\`), sample projects (\`package/pak/\`), and \`install.sh\`."
+            echo "* **macOS (\`daya-3.0-macos.tar.gz\`):** Native binaries (\`x64\` & \`arm64\`), standard library (\`package/pack/\`), sample projects (\`package/pak/\`), and \`install.sh\`."
+            echo "* **Windows (\`daya-setup-win64.exe\`):** Inno Setup 7 installer with automatic \`PATH\` registration, \`.dya\` file association, and clean uninstaller."
             echo ""
-            echo "### Included Packages & Platforms"
-            echo "- **Linux (\`daya-3.0-linux.tar.gz\`):** Static binaries (\`x64\` & \`arm64\`), standard library (\`package/pack/\`), sample projects (\`package/pak/\`), and \`install.sh\`."
-            echo "- **macOS (\`daya-3.0-macos.tar.gz\`):** Native binaries (\`x64\` & \`arm64\`), standard library (\`package/pack/\`), sample projects (\`package/pak/\`), and \`install.sh\`."
-            echo "- **Windows (\`daya-setup-win64.exe\`):** Inno Setup 7 installer with automatic \`PATH\` registration, \`.dya\` file association, and clean uninstaller."
-            echo ""
-            echo "See [README.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/README.md) and [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) for full details."
+            echo "**Full Changelog:** [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) | [README.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/README.md)"
           } > release-notes.md
 
       - name: Upload platform artifacts
