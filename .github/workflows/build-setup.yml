@@ -19,27 +19,46 @@ jobs:
 
       - name: Install Inno Setup 7
         shell: pwsh
-        run: choco install innosetup --pre --no-progress -y
+        run: |
+          $isccPath = "C:\Program Files\Inno Setup 7\ISCC.exe"
+          if (-not (Test-Path $isccPath)) {
+            $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/jrsoftware/issrc/releases?per_page=15"
+            $asset = $releases |
+              ForEach-Object { $_.assets } |
+              Where-Object { $_.name -match '^innosetup-7.*\.exe$' } |
+              Select-Object -First 1
+
+            if (-not $asset) {
+              Write-Error "Failed to find Inno Setup 7 installer in GitHub releases!"
+              exit 1
+            }
+
+            $installer = "$env:TEMP\$($asset.name)"
+            Write-Host "Downloading $($asset.name)..."
+            Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $installer
+            Start-Process -FilePath $installer -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR="C:\Program Files\Inno Setup 7"' -Wait
+          }
 
       - name: Compile setup.iss
         shell: pwsh
         run: |
           $possiblePaths = @(
-            "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
-            "$env:ProgramFiles\Inno Setup 7\ISCC.exe"
+            "C:\Program Files\Inno Setup 7\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe"
           )
 
           $iscc = $possiblePaths | Where-Object { Test-Path $_ } | Select-Object -First 1
 
           if (-not $iscc) {
-            Write-Error "ISCC.exe (Inno Setup 7) tidak ditemukan di sistem!"
+            Write-Error "ISCC.exe (Inno Setup 7) was not found on the system!"
             exit 1
           }
 
-          Write-Host "Menggunakan compiler: $iscc"
+          Write-Host "Using compiler: $iscc"
 
           if (-not (Test-Path "setup.iss")) {
-            Write-Error "File setup.iss tidak ditemukan di root repositori!"
+            Write-Error "setup.iss was not found in the repository root!"
             exit 1
           }
 
