@@ -8,12 +8,12 @@
 [Setup]
 AppName=Daya Programming Language & Portable Server
 AppVersion={#MyAppVersion}
-AppPublisher=dwidevelopes
+AppPublisher=Dwi Bakti N
 AppPublisherURL=https://github.com/extension-publisher-vsx-registry/daya-language-portable-server
 AppSupportURL=https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/issues
 AppUpdatesURL=https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/releases
 VersionInfoVersion=3.0.0.0
-VersionInfoCompany=dwidevelopes
+VersionInfoCompany=Dwi Bakti N
 VersionInfoDescription=Daya Programming Language & Portable Server Setup
 VersionInfoProductName=Daya Programming Language
 DefaultDirName={autopf}\DayaLanguage

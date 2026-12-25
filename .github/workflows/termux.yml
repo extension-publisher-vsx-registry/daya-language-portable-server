@@ -46,7 +46,7 @@ jobs:
           Package: daya
           Version: 3.0.0
           Architecture: aarch64
-          Maintainer: daya
+          Maintainer: Dwi Bakti N
           Description: Daya Language
           EOF
 
