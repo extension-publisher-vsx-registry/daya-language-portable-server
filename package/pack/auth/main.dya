@@ -1,63 +1,80 @@
 # auth - daftar, login, dan token JWT (Daya 3.0)
 import "api"
 
-def auth_secret():
+mod auth_secret():
     s = getenv("DAYA_SECRET")
     if s == "":
         # tanpa DAYA_SECRET, token hangus setiap server dinyalakan ulang
         s = random_token(32)
         setenv("DAYA_SECRET", s)
+    end
     return s
 
-def auth_routes(base="/auth"):
+end
+mod auth_routes(base="/auth"):
     db_run("CREATE TABLE IF NOT EXISTS daya_users (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password TEXT NOT NULL)")
     api_post(base + "/register", auth_register)
     api_post(base + "/login", auth_login)
     api_get(base + "/me", auth_me)
 
-def auth_register(req):
+end
+mod auth_register(req):
     b = api_body(req)
     name = str(b.get("username", "")).strip()
     pw = str(b.get("password", ""))
     if len(name) < 3 or len(pw) < 8:
         return api_fail(422, "username minimal 3, password minimal 8 karakter")
+    end
     if len(db_query("SELECT id FROM daya_users WHERE username = ?", [name])) > 0:
         return api_fail(409, "username sudah dipakai")
+    end
     db_run("INSERT INTO daya_users (username, password) VALUES (?, ?)", [name, password_hash(pw)])
     return api_created({"username": name})
 
-def auth_login(req):
+end
+mod auth_login(req):
     b = api_body(req)
     rows = db_query("SELECT * FROM daya_users WHERE username = ?", [str(b.get("username", "")).strip()])
     if len(rows) == 0 or not password_verify(str(b.get("password", "")), rows[0]["password"]):
         return api_fail(401, "username atau password salah")
+    end
     token = jwt_sign({"sub": rows[0]["username"]}, auth_secret(), 3600)
     return api_ok({"token": token})
 
-def auth_user(req):
+end
+mod auth_user(req):
     # nama pengguna dari header "Authorization: Bearer <token>", atau None
     h = req["headers"].get("authorization", "")
     if not h.startswith("Bearer "):
         return None
+    end
     claims = jwt_verify(h[7:], auth_secret())
     if claims == None:
         return None
+    end
     return claims["sub"]
 
-def auth_me(req):
+end
+mod auth_me(req):
     user = auth_user(req)
     if user == None:
         return api_fail(401, "belum login")
+    end
     return api_ok({"username": user})
 
 # fungsi lama
-def gen_api_key(app_prefix):
+end
+mod gen_api_key(app_prefix):
     return app_prefix + "_" + random_token(16)
 
-def verify_pin(input_pin, expected_pin):
+end
+mod verify_pin(input_pin, expected_pin):
     if input_pin == expected_pin:
         return 1
+    end
     return 0
 
-def hash_num(seed, val):
+end
+mod hash_num(seed, val):
     return (seed * 131 + val * 37) % 1000003
+end

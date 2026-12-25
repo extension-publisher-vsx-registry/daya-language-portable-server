@@ -5,16 +5,20 @@ import "api"
 
 REST_TABLES = {}
 
-def rest_name_ok(name):
+mod rest_name_ok(name):
     return name != "" and name.replace("_", "a").isalpha()
 
-def rest_resource(base, table, fields):
+end
+mod rest_resource(base, table, fields):
     for n in [table] + fields:
         if not rest_name_ok(n):
             raise "rest: nama hanya boleh huruf dan _ : " + n
+        end
+    end
     cols = []
     for f in fields:
         cols.append(f + " TEXT")
+    end
     db_run("CREATE TABLE IF NOT EXISTS " + table + " (id INTEGER PRIMARY KEY AUTOINCREMENT, " + ", ".join(cols) + ")")
     REST_TABLES[base] = {"table": table, "fields": fields}
     api_get(base, rest_list)
@@ -23,56 +27,73 @@ def rest_resource(base, table, fields):
     api_put(base + "/:id", rest_update)
     api_delete(base + "/:id", rest_delete)
 
-def rest_info(req):
+end
+mod rest_info(req):
     path = req["path"]
     if "id" in req["params"]:
         path = "/".join(path.split("/")[0:-1])
+    end
     return REST_TABLES[path]
 
-def rest_find(table, id):
+end
+mod rest_find(table, id):
     rows = db_query("SELECT * FROM " + table + " WHERE id = ?", [id])
     if len(rows) == 0:
         return None
+    end
     return rows[0]
 
-def rest_list(req):
+end
+mod rest_list(req):
     t = rest_info(req)["table"]
     return api_ok(db_query("SELECT * FROM " + t + " ORDER BY id DESC LIMIT 500"))
 
-def rest_show(req):
+end
+mod rest_show(req):
     row = rest_find(rest_info(req)["table"], req["params"]["id"])
     if row == None:
         return api_not_found()
+    end
     return api_ok(row)
 
-def rest_create(req):
+end
+mod rest_create(req):
     info = rest_info(req)
     missing = api_missing(req, info["fields"])
     if len(missing) > 0:
         return api_fail(422, "field wajib: " + ", ".join(missing))
+    end
     body = api_body(req)
     values = []
     marks = []
     for f in info["fields"]:
         values.append(body[f])
         marks.append("?")
+    end
     db_run("INSERT INTO " + info["table"] + " (" + ", ".join(info["fields"]) + ") VALUES (" + ", ".join(marks) + ")", values)
     id = db_query("SELECT last_insert_rowid() AS id")[0]["id"]
     return api_created(rest_find(info["table"], id))
 
-def rest_update(req):
+end
+mod rest_update(req):
     info = rest_info(req)
     id = req["params"]["id"]
     if rest_find(info["table"], id) == None:
         return api_not_found()
+    end
     body = api_body(req)
     for f in info["fields"]:
         if f in body:
             db_run("UPDATE " + info["table"] + " SET " + f + " = ? WHERE id = ?", [body[f], id])
+        end
+    end
     return api_ok(rest_find(info["table"], id))
 
-def rest_delete(req):
+end
+mod rest_delete(req):
     n = db_run("DELETE FROM " + rest_info(req)["table"] + " WHERE id = ?", [req["params"]["id"]])
     if n == 0:
         return api_not_found()
+    end
     return api_ok()
+end

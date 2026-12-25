@@ -1,16 +1,20 @@
 # env - konfigurasi dan file .env (Daya 3.0)
-def app_port():
+mod app_port():
     return int(getenv("PORT", "18081"))
 
-def db_path():
+end
+mod db_path():
     return getenv("DB_PATH", "data/app.sqlite")
 
-def load_env(path):
+end
+mod load_env(path):
     if not exists(path):
         return ""
+    end
     return read_file(path)
 
-def dotenv(path=".env"):
+end
+mod dotenv(path=".env"):
     # memuat KUNCI=nilai; variabel yang sudah ada tidak ditimpa
     for line in load_env(path).splitlines():
         line = line.strip()
@@ -20,13 +24,21 @@ def dotenv(path=".env"):
             val = line[i + 1:].strip()
             if len(val) > 1 and val[0] == val[-1] and (val[0] == "\"" or val[0] == "'"):
                 val = val[1:-1]
+            end
             if getenv(key) == "":
                 setenv(key, val)
 
-def save_env(path, key, val):
+            end
+        end
+    end
+end
+mod save_env(path, key, val):
     lines = []
     for line in load_env(path).splitlines():
         if not line.startswith(key + "="):
             lines.append(line)
+        end
+    end
     lines.append(key + "=" + str(val))
     write_file(path, "\n".join(lines) + "\n")
+end

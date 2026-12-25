@@ -1,4 +1,4 @@
-# Daya indentation style: indentation blocks, lists, dicts, f-strings, try/except.
+# Daya indentation style: blocks with `end`, lists, dicts, f-strings, try/except.
 import collections
 import textutil
 import mathx
@@ -12,25 +12,29 @@ print("hitung:", counter(nilai))
 siswa = {"nama": "Sari", "umur": 17}
 siswa["kelas"] = "XI"
 for kunci, isi in siswa.items():
-print(f"  {kunci} = {isi}")
+    print(f"  {kunci} = {isi}")
+end
 
 mod kategori(n, batas=75):
     return "lulus" if n >= batas else "remedial"
 end
 
 for i, n in enumerate(nilai, 1):
-print(i, n, kategori(n))
+    print(i, n, kategori(n))
+end
 
 print(slugify("Halo Dunia, Ini Daya 3!"))
 
 try:
-x = 1 / 0
+    x = 1 / 0
 except e:
-print("error ditangkap:", e)
+    print("error ditangkap:", e)
+end
 
 todo_open(":memory:")
 todo_add("belajar Daya")
 todo_add("rilis \"v3\"; DROP TABLE todo")
 todo_done(1)
 for t in todo_list():
-print(t["id"], t["title"], t["done"])
+    print(t["id"], t["title"], t["done"])
+end

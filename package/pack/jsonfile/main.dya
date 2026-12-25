@@ -1,8 +1,11 @@
 # jsonfile — load and save JSON files
-def load_json(path, default=None):
+mod load_json(path, default=None):
     if not exists(path):
         return default
+    end
     return json_parse(read_file(path))
 
-def save_json(path, data):
+end
+mod save_json(path, data):
     write_file(path, json_dump(data))
+end

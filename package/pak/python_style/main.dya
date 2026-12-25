@@ -14,12 +14,15 @@ siswa["kelas"] = "XI"
 for kunci, isi in siswa.items():
     print(f"  {kunci} = {isi}")
 
-def kategori(n, batas=75):
+end
+mod kategori(n, batas=75):
     return "lulus" if n >= batas else "remedial"
 
+end
 for i, n in enumerate(nilai, 1):
     print(i, n, kategori(n))
 
+end
 print(slugify("Halo Dunia, Ini Daya 3!"))
 
 try:
@@ -27,9 +30,11 @@ try:
 except e:
     print("error ditangkap:", e)
 
+end
 todo_open(":memory:")
 todo_add("belajar Daya")
 todo_add("rilis \"v3\"; DROP TABLE todo")
 todo_done(1)
 for t in todo_list():
     print(t["id"], t["title"], t["done"])
+end

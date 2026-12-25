@@ -1,16 +1,17 @@
 {
   "name": "daya-language",
   "displayName": "Daya Language (.dya)",
-  "description": "Daya (.dya) language support: syntax highlighting, straight indent guides, live syntax-error diagnostics (DYxxx codes), formatter, file icons, Windows association and one-click Run.",
-  "version": "2.5.0",
+  "description": "Daya 3.0 (.dya) language support: Python-like & classic syntax highlighting, straight indent guides, live diagnostics (DYxxx codes), formatter, file icons, Windows association, and one-click Run/Build.",
+  "version": "3.0.0",
   "publisher": "DwiDevelopes",
+  "author": "Dwi Bakti N",
   "icon": "icons/daya.png",
   "engines": {
     "vscode": "^1.75.0"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Python-Project-2/daya-language-vscode.git"
+    "url": "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server.git"
   },
   "categories": [
     "Programming Languages",

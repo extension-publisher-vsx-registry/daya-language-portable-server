@@ -1,20 +1,26 @@
 # logger - catatan aplikasi (Daya 3.0)
-def log_line(code, tag, msg):
+mod log_line(code, tag, msg):
     color(code)
     print(tag + " " + str(msg))
     color(7)
 
-def log_info(msg):
+end
+mod log_info(msg):
     log_line(11, "[INFO]", msg)
 
-def log_ok(msg):
+end
+mod log_ok(msg):
     log_line(10, "[OK]  ", msg)
 
-def log_warn(msg):
+end
+mod log_warn(msg):
     log_line(14, "[WARN]", msg)
 
-def log_err(msg):
+end
+mod log_err(msg):
     log_line(12, "[ERR] ", msg)
 
-def log_to_file(path, msg):
+end
+mod log_to_file(path, msg):
     append_file(path, now() + " " + str(msg) + "\n")
+end

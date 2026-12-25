@@ -1,34 +1,45 @@
 # api - jawaban API yang seragam (Daya 3.0)
-def api_ok(data=None):
+mod api_ok(data=None):
     return reply(200, {"ok": True, "data": data})
 
-def api_created(data=None):
+end
+mod api_created(data=None):
     return reply(201, {"ok": True, "data": data})
 
-def api_fail(status, message):
+end
+mod api_fail(status, message):
     return reply(status, {"ok": False, "error": message})
 
-def api_not_found(message="data tidak ditemukan"):
+end
+mod api_not_found(message="data tidak ditemukan"):
     return api_fail(404, message)
 
-def api_body(req):
+end
+mod api_body(req):
     # isi JSON berbentuk object, atau {} bila bukan
     if type(req["json"]) == "dict":
         return req["json"]
+    end
     return {}
 
-def api_missing(req, fields):
+end
+mod api_missing(req, fields):
     body = api_body(req)
     missing = []
     for f in fields:
         if f not in body or body[f] == "":
             missing.append(f)
+        end
+    end
     return missing
 
-def api_healthcheck(path, app_name):
+end
+mod api_healthcheck(path, app_name):
     global API_APP
     API_APP = app_name
     api_get(path, api_health_handler)
 
-def api_health_handler(req):
+end
+mod api_health_handler(req):
     return {"status": "ok", "app": API_APP, "daya": "3.0", "time": now()}
+end

@@ -15,8 +15,10 @@ let extContext: vscode.ExtensionContext;
 const timers = new Map<string, NodeJS.Timeout>();
 
 const DAYA_KEYWORDS = [
-  'if', 'elif', 'else', 'end', 'while', 'break', 'cont',
-  'mod', 'def', 'ret', 'return', 'import', 'true', 'false', 'and', 'or', 'not',
+  'if', 'elif', 'else', 'end', 'while', 'for', 'in', 'break', 'cont', 'continue', 'pass',
+  'mod', 'def', 'ret', 'return', 'import', 'from', 'as', 'class', 'with',
+  'try', 'except', 'finally', 'raise', 'yield', 'lambda', 'is',
+  'true', 'false', 'True', 'False', 'None', 'and', 'or', 'not',
   ...BUILTINS
 ];
 
@@ -60,6 +62,23 @@ export function findDayaExecutable(targetFile?: string): string | undefined {
     if (!entry) continue;
     const candidate = path.join(entry, exeName);
     if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+
+  const standardCandidates = process.platform === 'win32'
+    ? [
+        path.join(process.env.ProgramFiles || 'C:\\Program Files', 'DayaLanguage', 'daya.exe'),
+        path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Daya', 'daya.exe')
+      ]
+    : [
+        path.join(process.env.HOME || '', '.local', 'bin', 'daya'),
+        '/usr/local/bin/daya',
+        '/data/data/com.termux/files/usr/bin/daya'
+      ];
+
+  for (const candidate of standardCandidates) {
+    if (candidate && fs.existsSync(candidate)) {
       return candidate;
     }
   }

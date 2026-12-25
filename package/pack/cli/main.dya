@@ -1,5 +1,5 @@
 # cli - membaca argumen baris perintah: --port=8080 --verbose nama (Daya 3.0)
-def cli_parse():
+mod cli_parse():
     out = {"flags": {}, "rest": []}
     for a in args():
         if a.startswith("--"):
@@ -8,9 +8,14 @@ def cli_parse():
                 out["flags"][a[2:]] = True
             else:
                 out["flags"][a[2:i]] = a[i + 1:]
+            end
         else:
             out["rest"].append(a)
+        end
+    end
     return out
 
-def cli_flag(name, default=None):
+end
+mod cli_flag(name, default=None):
     return cli_parse()["flags"].get(name, default)
+end

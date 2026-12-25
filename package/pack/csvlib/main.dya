@@ -1,27 +1,36 @@
 # csvlib - CSV dengan tanda kutip yang benar (Daya 3.0)
-def csv_cell(v):
+mod csv_cell(v):
     s = str(v)
     if "," in s or "\"" in s or "\n" in s:
         return "\"" + s.replace("\"", "\"\"") + "\""
+    end
     return s
 
-def csv_line(items):
+end
+mod csv_line(items):
     out = []
     for v in items:
         out.append(csv_cell(v))
+    end
     return ",".join(out)
 
-def csv_row2(a, b):
+end
+mod csv_row2(a, b):
     return csv_line([a, b])
 
-def csv_row3(a, b, c):
+end
+mod csv_row3(a, b, c):
     return csv_line([a, b, c])
 
-def csv_save(path, header, row1, row2):
+end
+mod csv_save(path, header, row1, row2):
     write_file(path, header + "\n" + row1 + "\n" + row2 + "\n")
 
-def csv_write(path, rows):
+end
+mod csv_write(path, rows):
     lines = []
     for r in rows:
         lines.append(csv_line(r))
+    end
     write_file(path, "\n".join(lines) + "\n")
+end

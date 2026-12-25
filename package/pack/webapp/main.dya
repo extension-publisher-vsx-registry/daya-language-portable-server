@@ -1,14 +1,16 @@
 # webapp — Laravel + npm + public/ in one call
-def dev_stack(port):
+mod dev_stack(port):
     srv_auto_dev
     srv_proxy "/laravel" "127.0.0.1" 8000
     srv_proxy "/npm" "127.0.0.1" 5173
     srv_dir "/" "./public"
     srv_listen port
 
-def laravel_app(port):
+end
+mod laravel_app(port):
     # Everything that is not a file in public/ goes to "php artisan serve".
     srv_auto_dev
     srv_dir "/" "./public"
     srv_proxy "/" "127.0.0.1" 8000
     srv_listen port
+end

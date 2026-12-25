@@ -16,7 +16,7 @@ export interface Issue {
 }
 
 export interface Block {
-  kind: 'if' | 'while' | 'fn';
+  kind: 'if' | 'while' | 'for' | 'try' | 'fn';
   open: number;   // line of opener
   close: number;  // line of matching `end` (-1 if unclosed)
   label: string;
@@ -29,7 +29,9 @@ export interface Analysis {
 
 /** Words that are valid at the start of a statement besides user variables / functions. */
 const CONTROL = new Set([
-  'if', 'elif', 'else', 'end', 'while', 'break', 'cont', 'mod', 'def', 'ret', 'return', 'import'
+  'if', 'elif', 'else', 'end', 'while', 'for', 'in', 'break', 'cont', 'continue', 'pass',
+  'mod', 'def', 'ret', 'return', 'import', 'from', 'class', 'with',
+  'try', 'except', 'finally', 'raise'
 ]);
 
 export const BUILTINS = [
@@ -53,7 +55,14 @@ export const BUILTINS = [
   'anim_spin', 'anim_bar', 'anim_type', 'anim_rainbow',
   'fs_mkdir', 'fs_exists', 'fs_copy', 'fs_rm', 'fs_ls',
   'sec_hash', 'sec_uuid', 'sec_b64e', 'sec_b64d',
-  'llama_start', 'llama_ask'
+  'llama_start', 'llama_ask',
+  'str', 'int', 'float', 'bool', 'list', 'dict', 'range', 'enumerate', 'zip',
+  'abs', 'min', 'max', 'sum', 'round', 'sorted', 'type', 'isinstance', 'sqrt',
+  'open', 'read_file', 'write_file', 'remove', 'getenv', 'setenv', 'dotenv',
+  'api_get', 'api_post', 'api_put', 'api_delete', 'api_healthcheck',
+  'rest_resource', 'auth_routes', 'bearer',
+  'json_parse', 'json_stringify', 'fetch', 'get_json', 'post_json', 'put_json', 'delete_url',
+  'assert_eq', 'test_summary'
 ];
 const BUILTIN_SET = new Set(BUILTINS);
 
@@ -102,7 +111,7 @@ function labelOf(trimmed: string): string {
 }
 
 interface Frame {
-  kind: 'if' | 'while' | 'fn';
+  kind: 'if' | 'while' | 'for' | 'try' | 'fn';
   line: number;
   label: string;
   sawElse: boolean;
@@ -172,8 +181,10 @@ export function analyze(lines: string[]): Analysis {
 
     switch (word) {
       case 'if':
-      case 'while': {
-        if (!restNoColon) {
+      case 'while':
+      case 'for':
+      case 'try': {
+        if ((word === 'if' || word === 'while' || word === 'for') && !restNoColon) {
           add(i, first, last, 'error', 'DY009', `'${word}' needs a condition. Example: ${word} x < 10:`);
         }
         const f: Frame = { kind: word, line: i, label: labelOf(trimmed), sawElse: false };
@@ -181,6 +192,14 @@ export function analyze(lines: string[]): Analysis {
         const b: Block = { kind: word, open: i, close: -1, label: f.label };
         blocks.push(b);
         frameBlock.set(f, b);
+        break;
+      }
+      case 'except':
+      case 'finally': {
+        const top = stack[stack.length - 1];
+        if (!top || top.kind !== 'try') {
+          add(i, first, last, 'error', 'DY004', `'${word}' without a matching 'try'.`);
+        }
         break;
       }
       case 'mod':
@@ -236,14 +255,15 @@ export function analyze(lines: string[]): Analysis {
         break;
       }
       case 'break':
-      case 'cont': {
+      case 'cont':
+      case 'continue': {
         let ok = false;
         for (let s = stack.length - 1; s >= 0; s--) {
           if (stack[s].kind === 'fn') break;
-          if (stack[s].kind === 'while') { ok = true; break; }
+          if (stack[s].kind === 'while' || stack[s].kind === 'for') { ok = true; break; }
         }
         if (!ok) {
-          add(i, first, last, 'error', 'DY005', `'${word}' can only be used inside a 'while' loop.`);
+          add(i, first, last, 'error', 'DY005', `'${word}' can only be used inside a 'while' or 'for' loop.`);
         }
         break;
       }
@@ -255,17 +275,21 @@ export function analyze(lines: string[]): Analysis {
       }
       case 'ret':
       case 'return':
+      case 'raise':
+      case 'pass':
+      case 'global':
         break;
       default: {
         if (word && BUILTIN_SET.has(word)) break;
         if (word) {
-          // user variable / function: must be `name = value` or `name(...)`
-          if (!/^\s*(?:\(|=(?!=))/.test(rest)) {
+          // user variable / function / indexed assignment / method call:
+          // `name = value`, `name += value`, `name(...)`, `name[k] = value`, `name.method(...)`
+          if (!/^\s*(?:[+\-*\/]?=(?!=)|\(|(?:\[|\.[A-Za-z_]\w*).*(?:\(|[+\-*\/]?=(?!=)))/.test(rest)) {
             add(i, first, last, 'error', 'DY013',
               `Invalid syntax: '${word}' is not a keyword. Variable assignment must use '='. ` +
               `Suggestion: write '${word} = value' or call it as '${word}(...)'.`);
           }
-        } else {
+        } else if (!/^[}\])"']/.test(trimmed)) {
           add(i, first, last, 'error', 'DY013',
             'Invalid syntax or unexpected token. Suggestion: check keyword spelling, \'=\', quotes, or block \'end\'.');
         }

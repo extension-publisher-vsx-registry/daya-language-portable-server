@@ -1,12 +1,16 @@
 # jsonlib - pembuat JSON (Daya 3.0, karakter khusus di-escape)
-def json_kv(k, v):
+mod json_kv(k, v):
     return json_dump({k: str(v)})
 
-def json_num(k, n):
+end
+mod json_num(k, n):
     return json_dump({k: n})
 
-def json_pair2(k1, v1, k2, v2):
+end
+mod json_pair2(k1, v1, k2, v2):
     return json_dump({k1: str(v1), k2: str(v2)})
 
-def json_arr2(a, b):
+end
+mod json_arr2(a, b):
     return "[" + a + "," + b + "]"
+end

@@ -1,28 +1,38 @@
 # textutil — title case, slug, truncate, word frequency
-def title_case(text):
+mod title_case(text):
     words = []
     for w in text.split():
         words.append(w[0:1].upper() + w[1:].lower())
+    end
     return " ".join(words)
 
-def slugify(text):
+end
+mod slugify(text):
     out = ""
     for ch in text.lower():
         if ch.isalpha() or ch.isdigit():
             out += ch
         elif out != "" and not out.endswith("-"):
             out += "-"
+        end
+    end
     if out.endswith("-"):
         out = out[0:-1]
+    end
     return out
 
-def truncate(text, limit):
+end
+mod truncate(text, limit):
     if len(text) <= limit:
         return text
+    end
     return text[0:limit] + "..."
 
-def word_count(text):
+end
+mod word_count(text):
     result = {}
     for w in text.lower().split():
         result[w] = result.get(w, 0) + 1
+    end
     return result
+end

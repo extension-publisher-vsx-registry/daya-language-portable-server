@@ -1,0 +1,26 @@
+; Contoh Tata Cara Menggunakan Package dari TEMPLATE (package/pack/TEMPLATE/main.dya)
+;
+; Cara membuat dan membagikan package sendiri:
+;   1. Salin folder package/pack/TEMPLATE/ ke repository GitHub baru dengan file main.dya di root.
+;   2. Tulis fungsi yang dapat dipakai ulang menggunakan:
+;        mod nama_fungsi(param1, param2):
+;            ret hasil
+;        end
+;   3. Pengguna lain dapat menginstal package tersebut dengan:
+;        daya install https://github.com/user/repo
+;      (atau di Windows: .\daya.exe install https://github.com/user/repo)
+;   4. Impor dan gunakan di skrip .dya mana pun dengan:
+;        import "TEMPLATE"   (atau: import repo)
+
+import "TEMPLATE"
+
+; Memanggil fungsi dari package/pack/TEMPLATE/main.dya
+pesan = contoh_fungsi("Daya Developer")
+print pesan
+
+; Membuat fungsi tambahan di skrip utama menggunakan `mod ... end`
+mod sapa_pengguna(nama, peran):
+    ret "Selamat datang, " + nama + " (" + peran + ")!"
+end
+
+print sapa_pengguna("Dwi Bakti N", "Publisher")

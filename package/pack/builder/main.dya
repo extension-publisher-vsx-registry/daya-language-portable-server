@@ -1,21 +1,28 @@
 # builder - membuat aplikasi mandiri di Windows, Linux, macOS (Daya 3.0)
-def build_app(dya_file, out_file, mode="terminal", icon_file=""):
+mod build_app(dya_file, out_file, mode="terminal", icon_file=""):
     cmd = "\"" + daya_exe() + "\" build \"" + dya_file + "\" \"" + out_file + "\" " + mode
     if icon_file != "":
         cmd += " \"" + icon_file + "\""
+    end
     sys(cmd)
 
-def build_terminal(dya_file, exe_file):
+end
+mod build_terminal(dya_file, exe_file):
     build_app(dya_file, exe_file, "terminal")
 
-def build_gui(dya_file, exe_file, icon_file):
+end
+mod build_gui(dya_file, exe_file, icon_file):
     build_app(dya_file, exe_file, "gui", icon_file)
 
-def build_web(dya_file, exe_file, icon_file):
+end
+mod build_web(dya_file, exe_file, icon_file):
     build_app(dya_file, exe_file, "web", icon_file)
 
-def compile_dll():
+end
+mod compile_dll():
     sys("gcc -O3 -Wall -Wextra -shared src/daya_server.c -o daya_server.dll -Wl,--out-implib,libdaya_server.a -lws2_32 -lsqlite3 -lwinhttp -luser32 -lgdi32 -lshell32 -lgdiplus -lwinmm")
 
-def compile_daya():
+end
+mod compile_daya():
     sys("cc -O2 -DSQLITE_OMIT_LOAD_EXTENSION -Ithird_party/sqlite src/daya_posix.c third_party/sqlite/sqlite3.c -o daya -lpthread -lm -ldl")
+end

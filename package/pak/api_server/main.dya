@@ -7,10 +7,12 @@ import "middleware"
 dotenv()
 db_open(db_path())
 
-def halo(req):
+mod halo(req):
     if not rate_ok(req, 100, 60):
         return api_fail(429, "terlalu banyak permintaan")
+    end
     return api_ok("Halo, " + req["params"]["nama"])
+end
 
 api_healthcheck("/health", "toko")
 api_get("/halo/:nama", halo)

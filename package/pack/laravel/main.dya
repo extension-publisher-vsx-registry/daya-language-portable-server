@@ -1,9 +1,12 @@
 # laravel — artisan shortcuts
-def migrate():
+mod migrate():
     return artisan("migrate --force")
 
-def seed():
+end
+mod seed():
     return artisan("db:seed --force")
 
-def cache_clear():
+end
+mod cache_clear():
     return artisan("optimize:clear")
+end

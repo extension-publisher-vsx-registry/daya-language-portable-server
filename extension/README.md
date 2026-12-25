@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Version-3.0.0-brightgreen?style=for-the-badge" alt="Version 3.0.0">
   <img src="https://img.shields.io/badge/Language-Daya%20(.dya)-blue?style=for-the-badge" alt="Daya Language">
   <a href = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/releases"> <img src="https://img.shields.io/badge/Server-Portable%20LSP-success?style=for-the-badge" alt="Portable Server"><a/>
   <a href = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/tags" ><img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey?style=for-the-badge" alt="Cross Platform"><a/>
