@@ -11,5 +11,4 @@ for os in linux macos; do
   cp installer/install.sh LICENSE.txt docs/DAYA3.md "$d/"
   tar -czf "$d.tar.gz" -C dist "daya-3.0-$os"; rm -rf "$d"
 done
-if command -v makensis >/dev/null; then makensis -V2 installer/daya.nsi; else echo "makensis not found: skipped the Windows setup"; fi
 ls -lh dist

@@ -3,25 +3,25 @@ def csv_cell(v):
     s = str(v)
     if "," in s or "\"" in s or "\n" in s:
         return "\"" + s.replace("\"", "\"\"") + "\""
-        return s
+    return s
 
-        def csv_line(items):
-            out = []
-            for v in items:
-            out.append(csv_cell(v))
-            return ",".join(out)
+def csv_line(items):
+    out = []
+    for v in items:
+        out.append(csv_cell(v))
+    return ",".join(out)
 
-            def csv_row2(a, b):
-                return csv_line([a, b])
+def csv_row2(a, b):
+    return csv_line([a, b])
 
-                def csv_row3(a, b, c):
-                    return csv_line([a, b, c])
+def csv_row3(a, b, c):
+    return csv_line([a, b, c])
 
-                    def csv_save(path, header, row1, row2):
-                        write_file(path, header + "\n" + row1 + "\n" + row2 + "\n")
+def csv_save(path, header, row1, row2):
+    write_file(path, header + "\n" + row1 + "\n" + row2 + "\n")
 
-                        def csv_write(path, rows):
-                            lines = []
-                            for r in rows:
-                            lines.append(csv_line(r))
-                            write_file(path, "\n".join(lines) + "\n")
+def csv_write(path, rows):
+    lines = []
+    for r in rows:
+        lines.append(csv_line(r))
+    write_file(path, "\n".join(lines) + "\n")

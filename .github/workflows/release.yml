@@ -17,9 +17,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install NSIS
-        run: sudo apt-get update && sudo apt-get install -y nsis
-
       - name: Setup Zig
         uses: mlugg/setup-zig@v2
         with:
@@ -42,19 +39,11 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*
+          files: dist/*.tar.gz
 
   test-native:
     needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-latest
-            pkg: macos
-          - os: windows-latest
-            pkg: windows
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -67,16 +56,8 @@ jobs:
           path: dist
 
       - name: Install and test on macOS
-        if: matrix.pkg == 'macos'
         run: |
           tar -xzf dist/daya-3.0-macos.tar.gz
           chmod +x ./daya-3.0-macos/install.sh
           ./daya-3.0-macos/install.sh
           "$HOME/.local/bin/daya" tests/test.dya
-
-      - name: Install and test on Windows
-        if: matrix.pkg == 'windows'
-        shell: pwsh
-        run: |
-          Start-Process dist/daya-setup-win64.exe -ArgumentList '/S' -Wait
-          & "$env:LOCALAPPDATA\Programs\Daya\daya.exe" tests/test.dya
