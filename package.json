@@ -1,0 +1,11 @@
+{
+    "name": "@extension-publisher-vsx-registry/daya-language-portable-server",
+    "version": "3.0.0",
+    "description": "Daya Programming Language & Portable Server",
+    "main": "main.dya",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com"
+    },
+    "license": "MIT"
+}
