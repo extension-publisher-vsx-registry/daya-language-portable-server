@@ -3,7 +3,7 @@
 #endif
 
 #define MyAppExeName "daya-launcher.bat"
-#define SourceRoot RemoveBackslash(SourcePath)
+#define SourceRoot RemoveBackslashUnlessRoot(SourcePath)
 
 [Setup]
 AppName=Daya Programming Language & Portable Server
@@ -128,56 +128,6 @@ begin
   else
     Result := OrigPath + AppDir;
 end;
-
-procedure RemoveAppFromPath();
-var
-  OrigPath, NewPath, Remaining, Item, NormApp: string;
-  SemiPos: Integer;
-begin
-  if not RegQueryStringValue(HKEY_LOCAL_MACHINE,
-    'SYSTEM\CurrentControlSet\Control\Session Manager\Environment',
-    'Path', OrigPath)
-  then
-    Exit;
-
-  NormApp := NormalizePath(ExpandConstant('{app}'));
-  NewPath := '';
-  Remaining := OrigPath;
-
-  while Remaining <> '' do
-  begin
-    SemiPos := Pos(';', Remaining);
-    if SemiPos > 0 then
-    begin
-      Item := Copy(Remaining, 1, SemiPos - 1);
-      Delete(Remaining, 1, SemiPos);
-    end
-    else
-    begin
-      Item := Remaining;
-      Remaining := '';
-    end;
-
-    if (Trim(Item) <> '') and (NormalizePath(Item) <> NormApp) then
-    begin
-      if NewPath <> '' then
-        NewPath := NewPath + ';' + Item
-      else
-        NewPath := Item;
-    end;
-  end;
-
-  RegWriteExpandStringValue(HKEY_LOCAL_MACHINE,
-    'SYSTEM\CurrentControlSet\Control\Session Manager\Environment',
-    'Path', NewPath);
-end;
-
-procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
-begin
-  if CurUninstallStep = usPostUninstall then
-    RemoveAppFromPath();
-end;
-
 
 procedure RemoveAppFromPath();
 var
