@@ -3,9 +3,9 @@ Version: 3.0.0
 Architecture: aarch64
 Maintainer: daya
 Filename: dists/stable/main/binary-aarch64/daya_3.0.0_aarch64.deb
-Size: 2774812
-MD5sum: 64b78a1d0ab8b0868c52b2371dfd984e
-SHA1: 7b3f484c8e2912d7100465b5eefcbf303c4b434b
-SHA256: eb63b8d1c87139828d1258297189629b8c868cb22967d6b28dd76fb2af03bed0
+Size: 2774826
+MD5sum: c96546471f97adcdbd14ac60e23a5468
+SHA1: d6387b33e826b1b63a8f7dbcea4dd01509b9a6dc
+SHA256: bdb3bed54bdc25a68297cd3f0c7478168b83af27529319fe38d755e120ce9c5a
 Description: Daya Language
 
