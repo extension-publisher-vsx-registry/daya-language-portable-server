@@ -1,28 +1,64 @@
-# builder - membuat aplikasi mandiri di Windows, Linux, macOS (Daya 3.0)
-mod build_app(dya_file, out_file, mode="terminal", icon_file=""):
-    cmd = "\"" + daya_exe() + "\" build \"" + dya_file + "\" \"" + out_file + "\" " + mode
+# builder - membuat aplikasi mandiri di Windows, Linux, macOS, dan Android APK (Daya 3.0)
+mod build_app(dya_file, out_file, mode="terminal", icon_file="", target="", app_name="", version="3.0.0", publisher="Dwi Bakti N", installer=0):
+    exe = daya_exe()
+    cmd = exe + " build \"" + dya_file + "\" \"" + out_file + "\" " + mode
     if icon_file != "":
-        cmd += " \"" + icon_file + "\""
+        cmd += " --icon \"" + icon_file + "\""
+    end
+    if target != "":
+        cmd += " --target " + target
+    end
+    if app_name != "":
+        cmd += " --name \"" + app_name + "\""
+    end
+    if version != "":
+        cmd += " --version \"" + version + "\""
+    end
+    if publisher != "":
+        cmd += " --publisher \"" + publisher + "\""
+    end
+    if installer == 1:
+        cmd += " --installer"
     end
     sys(cmd)
-
 end
+
 mod build_terminal(dya_file, exe_file):
     build_app(dya_file, exe_file, "terminal")
-
 end
-mod build_gui(dya_file, exe_file, icon_file):
+
+mod build_gui(dya_file, exe_file, icon_file=""):
     build_app(dya_file, exe_file, "gui", icon_file)
-
 end
-mod build_web(dya_file, exe_file, icon_file):
-    build_app(dya_file, exe_file, "web", icon_file)
 
+mod build_web(dya_file, exe_file, icon_file=""):
+    build_app(dya_file, exe_file, "webview", icon_file)
 end
+
+mod build_windows_webview(dya_file, out_exe, icon_file="icon/icon.ico", app_name="", version="3.0.0", publisher="Dwi Bakti N", installer=1):
+    build_app(dya_file, out_exe, "webview", icon_file, "windows-x64", app_name, version, publisher, installer)
+end
+
+mod build_macos_webview(dya_file, out_app, icon_file="icon/icon.png", app_name="", version="3.0.0", publisher="Dwi Bakti N", installer=1):
+    build_app(dya_file, out_app, "webview", icon_file, "macos", app_name, version, publisher, installer)
+end
+
+mod build_linux_webview(dya_file, out_bin, icon_file="icon/icon.png", app_name="", version="3.0.0", publisher="Dwi Bakti N", installer=1):
+    build_app(dya_file, out_bin, "webview", icon_file, "linux", app_name, version, publisher, installer)
+end
+
+mod build_android_apk(dya_file, out_apk, icon_file="icon/icon.png", app_name="", version="3.0.0", publisher="Dwi Bakti N"):
+    build_app(dya_file, out_apk, "apk", icon_file, "apk", app_name, version, publisher)
+end
+
+mod build_all_webview(dya_file, out_prefix, icon_file="icon/icon.png", app_name="", version="3.0.0", publisher="Dwi Bakti N"):
+    build_app(dya_file, out_prefix, "webview", icon_file, "all", app_name, version, publisher)
+end
+
 mod compile_dll():
     sys("gcc -O3 -Wall -Wextra -shared src/daya_server.c -o daya_server.dll -Wl,--out-implib,libdaya_server.a -lws2_32 -lsqlite3 -lwinhttp -luser32 -lgdi32 -lshell32 -lgdiplus -lwinmm")
-
 end
+
 mod compile_daya():
     sys("cc -O2 -DSQLITE_OMIT_LOAD_EXTENSION -Ithird_party/sqlite src/daya_posix.c third_party/sqlite/sqlite3.c -o daya -lpthread -lm -ldl")
 end

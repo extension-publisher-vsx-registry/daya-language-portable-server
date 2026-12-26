@@ -1,4 +1,4 @@
-name: Daya Cross-Platform Release
+name: Daya Multi-OS Release
 
 on:
   push:
@@ -10,8 +10,9 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  build-linux:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -24,12 +25,13 @@ jobs:
         with:
           version: '0.13.0'
 
-      - name: Build release packages and run tests
+      - name: Build Linux & cross-platform runtimes, test, and package .deb
         run: |
           chmod +x build-all.sh build.sh release.sh installer/install.sh
           ./release.sh
           ./build.sh
           ./daya tests/test.dya
+          ./daya build package/pak/webview_app/main.dya dist/DayaApp.deb webview --target linux-x64 --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
 
       - name: Generate release notes
         run: |
@@ -48,28 +50,35 @@ jobs:
             echo ""
             echo ""
             echo "### Downloads & Platforms"
-            echo "* **Linux (\`daya-3.0-linux.tar.gz\`):** Static binaries (\`x64\` & \`arm64\`), standard library (\`package/pack/\`), sample projects (\`package/pak/\`), and \`install.sh\`."
-            echo "* **macOS (\`daya-3.0-macos.tar.gz\`):** Native binaries (\`x64\` & \`arm64\`), standard library (\`package/pack/\`), sample projects (\`package/pak/\`), and \`install.sh\`."
-            echo "* **Windows (\`daya-setup-win64.exe\`):** Inno Setup 7 installer with automatic \`PATH\` registration, \`.dya\` file association, and clean uninstaller."
+            echo "* **Windows:** \`daya-setup-win64.exe\` (Setup Installer) & \`DayaApp-setup.exe\`"
+            echo "* **macOS:** \`daya-3.0-macos.tar.gz\` & \`DayaApp.dmg\` (Universal / Apple Silicon)"
+            echo "* **Linux:** \`daya-3.0-linux.tar.gz\` & \`DayaApp.deb\` (Debian/Ubuntu Installer)"
             echo ""
             echo "**Full Changelog:** [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) | [README.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/README.md)"
           } > release-notes.md
 
-      - name: Upload platform artifacts
+      - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: daya-all-platforms
-          path: dist/
+          name: daya-linux
+          path: |
+            dist/daya-3.0-linux.tar.gz
+            dist/daya-3.0-macos.tar.gz
+            dist/DayaApp.deb
+            release-notes.md
 
-      - name: Publish Tagged Release
+      - name: Publish Tagged Release (Linux)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           body_path: release-notes.md
           generate_release_notes: true
-          files: dist/*.tar.gz
+          files: |
+            dist/daya-3.0-linux.tar.gz
+            dist/daya-3.0-macos.tar.gz
+            dist/DayaApp.deb
 
-      - name: Update Latest Release (main)
+      - name: Update Latest Release (Linux)
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
@@ -77,4 +86,107 @@ jobs:
           name: Daya Latest (main)
           body_path: release-notes.md
           prerelease: false
-          files: dist/*.tar.gz
+          files: |
+            dist/daya-3.0-linux.tar.gz
+            dist/daya-3.0-macos.tar.gz
+            dist/DayaApp.deb
+
+  build-macos:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    continue-on-error: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build macOS binary, test, and package .dmg
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          ./daya tests/test.dya
+          mkdir -p dist
+          ./daya build package/pak/webview_app/main.dya dist/DayaApp.dmg webview --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+
+      - name: Upload macOS .dmg artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daya-macos-dmg
+          path: dist/DayaApp.dmg
+
+      - name: Publish Tagged Release (macOS .dmg)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/DayaApp.dmg
+
+      - name: Update Latest Release (macOS .dmg)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Daya Latest (main)
+          prerelease: false
+          files: dist/DayaApp.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Daya tests on Windows
+        shell: pwsh
+        run: .\daya.exe tests/test.dya
+
+      - name: Install Inno Setup 7
+        shell: pwsh
+        run: |
+          $isccPath = "C:\Program Files\Inno Setup 7\ISCC.exe"
+          if (-not (Test-Path $isccPath)) {
+            $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/jrsoftware/issrc/releases?per_page=15"
+            $asset = $releases |
+              ForEach-Object { $_.assets } |
+              Where-Object { $_.name -match '^innosetup-7.*\.exe$' } |
+              Select-Object -First 1
+            if ($asset) {
+              $installer = "$env:TEMP\$($asset.name)"
+              Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $installer
+              Start-Process -FilePath $installer -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR="C:\Program Files\Inno Setup 7"' -Wait
+            }
+          }
+
+      - name: Build Windows WebView Setup (.exe)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.exe webview --installer --icon icon/icon.ico --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daya-windows
+          path: |
+            dist/DayaApp.exe
+            dist/DayaApp-setup.exe
+
+      - name: Publish Tagged Release (Windows)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/DayaApp.exe
+            dist/DayaApp-setup.exe
+
+      - name: Update Latest Release (Windows)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Daya Latest (main)
+          prerelease: false
+          files: |
+            dist/DayaApp.exe
+            dist/DayaApp-setup.exe

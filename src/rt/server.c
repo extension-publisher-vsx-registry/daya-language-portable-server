@@ -11,6 +11,41 @@ static sqlite3 *g_db;
 static mutex_t g_lock; static int g_lock_ready;
 static volatile uint64_t g_requests, g_total_conn, g_bytes; static volatile int g_active;
 static int g_servers;
+static char *g_watch_files[260];
+static time_t g_watch_mtimes[260];
+static int g_nwatch;
+static char **g_orig_argv;
+
+static void watch_add(const char *path) {
+    if (!path || !*path || g_nwatch >= 260) return;
+    for (int i = 0; i < g_nwatch; i++) if (!strcmp(g_watch_files[i], path)) return;
+    struct stat st;
+    if (stat(path, &st) != 0) return;
+    g_watch_files[g_nwatch] = strdup(path);
+    g_watch_mtimes[g_nwatch] = st.st_mtime;
+    g_nwatch++;
+}
+static int watch_changed(void) {
+    for (int i = 0; i < g_nwatch; i++) {
+        struct stat st;
+        if (stat(g_watch_files[i], &st) == 0 && st.st_mtime != g_watch_mtimes[i]) return 1;
+    }
+    return 0;
+}
+static void reexec_self(void) {
+#ifdef _WIN32
+    STARTUPINFOA si = {0}; PROCESS_INFORMATION pi = {0}; si.cb = sizeof si;
+    if (CreateProcessA(g_self, GetCommandLineA(), NULL, NULL, TRUE, 0, NULL, NULL, &si, &pi)) {
+        CloseHandle(pi.hThread);
+        WaitForSingleObject(pi.hProcess, INFINITE);
+        DWORD code = 0; GetExitCodeProcess(pi.hProcess, &code);
+        CloseHandle(pi.hProcess);
+        exit((int)code);
+    }
+#else
+    if (g_orig_argv) execv(g_self, g_orig_argv);
+#endif
+}
 
 static void lock_init(void) { if (!g_lock_ready) { mutex_init(&g_lock); g_lock_ready = 1; } }
 
@@ -487,7 +522,24 @@ static int server_listen(const char *host, int port, int block, int gui) {
         if (!strcmp(host, "0.0.0.0")) { Buf b = {0}; lan_ips(&b); printf("[Daya] Also reachable from your network: %s port %d\n", b.p, port); free(b.p); }
         fflush(stdout);
     }
-    if (block) { il_release(); accept_loop(l); }
+    if (block) {
+        il_release();
+        if (!gui && g_nwatch > 0 && !getenv("DAYA_NO_WATCH")) {
+            if (!thread_start(accept_loop, l)) return 0;
+            for (;;) {
+                sleep_ms(400);
+                if (watch_changed()) {
+                    sleep_ms(80);
+                    puts("[Daya] File saved, reloading server..."); fflush(stdout);
+                    close_sock(ls);
+                    reexec_self();
+                    break;
+                }
+            }
+        } else {
+            accept_loop(l);
+        }
+    }
     else if (!thread_start(accept_loop, l)) return 0;
     return port;
 }

@@ -1,0 +1,14 @@
+; Cara Compile Aplikasi Android (.apk) menggunakan Native WebView dengan Icon, Versi & Publisher
+; Jalankan: .\daya.exe package/pak/build_android_apk/main.dya
+; Atau langsung lewat CLI:
+;   .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.apk apk --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+
+import "builder"
+
+mod compile_apk():
+    print "Memulai compile aplikasi Android (.apk) Native WebView..."
+    build_android_apk("package/pak/webview_app/main.dya", "dist/DayaApp.apk", "icon/icon.png", "Daya App", "3.0.0", "Dwi Bakti N")
+    print "Selesai! Cek dist/DayaApp.apk atau folder project Android yang dihasilkan."
+end
+
+compile_apk()

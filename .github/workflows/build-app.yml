@@ -1,0 +1,184 @@
+name: Daya Public App Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Entry .dya script path'
+        required: true
+        default: 'package/pak/webview_app/main.dya'
+        type: string
+      app_name:
+        description: 'Application display name'
+        required: true
+        default: 'Daya App'
+        type: string
+      version:
+        description: 'Application version'
+        required: true
+        default: '3.0.0'
+        type: string
+      publisher:
+        description: 'Publisher name'
+        required: true
+        default: 'Dwi Bakti N'
+        type: string
+      mode:
+        description: 'Build mode (webview, gui, terminal, apk)'
+        required: true
+        default: 'webview'
+        type: choice
+        options:
+          - webview
+          - gui
+          - terminal
+          - apk
+      icon_png:
+        description: 'PNG icon path (Linux, macOS, Android APK)'
+        required: false
+        default: 'icon/icon.png'
+        type: string
+      icon_ico:
+        description: 'ICO icon path (Windows .exe)'
+        required: false
+        default: 'icon/icon.ico'
+        type: string
+      targets:
+        description: 'Target platforms to build'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - windows
+          - linux
+          - macos
+          - apk
+
+jobs:
+  build-linux:
+    if: inputs.targets == 'all' || inputs.targets == 'linux'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: '0.13.0'
+
+      - name: Build Linux App & .deb Installer
+        run: |
+          chmod +x build-all.sh build.sh
+          ./build-all.sh
+          ./build.sh
+          mkdir -p dist
+          ./daya build "${{ inputs.script }}" dist/DayaApp.deb "${{ inputs.mode }}" --target linux-x64 --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+
+      - name: Upload Linux App & .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-linux-deb
+          path: dist/
+
+  build-windows:
+    if: inputs.targets == 'all' || inputs.targets == 'windows'
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Inno Setup 7
+        shell: pwsh
+        run: |
+          $isccPath = "C:\Program Files\Inno Setup 7\ISCC.exe"
+          if (-not (Test-Path $isccPath)) {
+            $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/jrsoftware/issrc/releases?per_page=15"
+            $asset = $releases |
+              ForEach-Object { $_.assets } |
+              Where-Object { $_.name -match '^innosetup-7.*\.exe$' } |
+              Select-Object -First 1
+            if ($asset) {
+              $installer = "$env:TEMP\$($asset.name)"
+              Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $installer
+              Start-Process -FilePath $installer -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR="C:\Program Files\Inno Setup 7"' -Wait
+            }
+          }
+
+      - name: Build Windows App & Setup Installer (.exe)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          .\daya.exe build "${{ inputs.script }}" dist/DayaApp.exe "${{ inputs.mode }}" --installer --icon "${{ inputs.icon_ico }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+
+      - name: Upload Windows App & Setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-windows-exe
+          path: |
+            dist/DayaApp.exe
+            dist/DayaApp-setup.exe
+
+  build-macos:
+    if: inputs.targets == 'all' || inputs.targets == 'macos'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    continue-on-error: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build macOS App & .dmg Installer
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          mkdir -p dist
+          ./daya build "${{ inputs.script }}" dist/DayaApp.dmg "${{ inputs.mode }}" --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+
+      - name: Upload macOS App & .dmg
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-macos-dmg
+          path: |
+            dist/DayaApp.app
+            dist/DayaApp.dmg
+
+  build-android-apk:
+    if: inputs.targets == 'all' || inputs.targets == 'apk' || inputs.mode == 'apk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17 & Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Android Native WebView .apk
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          mkdir -p dist
+          ./daya build "${{ inputs.script }}" dist/DayaApp.apk apk --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+
+      - name: Upload Android .apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-android-apk
+          path: dist/DayaApp.apk

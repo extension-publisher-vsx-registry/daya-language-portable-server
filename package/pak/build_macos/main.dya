@@ -1,0 +1,14 @@
+; Cara Compile Aplikasi macOS WebView (.app) dengan Icon (.icns), Nama Aplikasi, Versi & Publisher
+; Jalankan: .\daya.exe package/pak/build_macos/main.dya
+; Atau langsung lewat CLI:
+;   .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.app webview --target macos --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+
+import "builder"
+
+mod compile_macos():
+    print "Memulai compile aplikasi macOS WebView (.app)..."
+    build_macos_webview("package/pak/webview_app/main.dya", "dist/DayaApp.app", "icon/icon.png", "Daya App", "3.0.0", "Dwi Bakti N")
+    print "Selesai! Output: dist/DayaApp.app"
+end
+
+compile_macos()

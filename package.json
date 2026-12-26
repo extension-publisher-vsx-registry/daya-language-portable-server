@@ -1,12 +1,15 @@
-{
+﻿{
     "name": "@extension-publisher-vsx-registry/daya-language-portable-server",
-    "version": "3.0.0",
-    "description": "Daya Programming Language & Portable Server",
+    "version": "3.0.1",
+    "description": "Daya Programming Language \u0026 Portable Server",
     "main": "main.dya",
     "author": "Dwi Bakti N",
     "repository": {
         "type": "git",
         "url": "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server.git"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
     },
     "license": "MIT"
 }

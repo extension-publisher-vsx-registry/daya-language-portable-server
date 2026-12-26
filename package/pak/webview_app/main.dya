@@ -1,12 +1,16 @@
-; Electron-like WebView Desktop App in Daya (.dya)
+; Electron-like WebView Desktop & Mobile App in Daya (.dya)
 ; Automatically:
 ;   1. Starts Laravel (if artisan exists) & npm (if package.json exists) on 127.0.0.1
 ;   2. Creates data/app.sqlite in folder data/
 ;   3. Starts IOCP server + public/ Web UI (including Windows Package Installer)
-;   4. Opens native WebView window (no terminal window when built with mode: web)
+;   4. Opens native WebView window (no terminal window when built with mode: web/webview)
 ;
-; Build standalone .exe:
-;   .\daya.exe build package\pak\webview_app\main.dya webview_app.exe web
+; Build commands (with icon):
+;   Windows WebView (.exe):  .\daya.exe build package\pak\webview_app\main.dya dist\webview_app.exe webview --icon icon\icon.ico
+;   macOS WebView (.app):    .\daya.exe build package\pak\webview_app\main.dya dist\WebViewApp.app webview --target macos --icon icon\icon.png
+;   Linux WebView (+icon):   .\daya.exe build package\pak\webview_app\main.dya dist\webview_app webview --target linux --icon icon\icon.png
+;   Android Native WebView:  .\daya.exe build package\pak\webview_app\main.dya dist\webview_app.apk apk --icon icon\icon.png
+;   All Desktop Targets:     .\daya.exe build package\pak\webview_app\main.dya dist\webview_app webview --target all --icon icon\icon.png
 
 srv_auto_dev
 

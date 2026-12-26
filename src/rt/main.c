@@ -15,6 +15,7 @@ static int resolve_import(const char *name, char *out, size_t cap) {
     return 0;
 }
 static void run_path(const char *path) {
+    watch_add(path);
     char *src = read_all(path, NULL);
     if (!src) rt_error("cannot open '%s'", path);
     char prev[1024]; snprintf(prev, sizeof prev, "%s", g_script_dir);
@@ -33,12 +34,16 @@ static void import_package(const char *name) {
 }
 static void usage(void) {
     puts("Daya " DAYA_VERSION " (" DAYA_OS " " DAYA_ARCH ")\n"
-         "  daya <file.dya> [args]      run a script\n"
-         "  daya -c \"code\"              run code\n"
-         "  daya repl                   interactive mode\n"
-         "  daya build <file> <out>     make a standalone app (daya build --help)\n"
-         "  daya install <url>          add a package to package/pack\n"
-         "  daya -v                     version");
+         "  daya <file.dya> [args]                     run a script (auto-reloads server on save)\n"
+         "  daya -c \"code\"                             run inline code\n"
+         "  daya repl                                  interactive mode\n"
+         "  daya build <file> <out> [mode] [options]   compile app + installer\n"
+         "    Modes:    terminal | gui | web | webview | apk\n"
+         "    Targets:  --target windows | macos | linux | apk | all\n"
+         "    Package:  --installer   (builds -setup.exe / .deb / .dmg)\n"
+         "    Metadata: --icon <path> --name <app> --version <ver> --publisher <name>\n"
+         "  daya install <url>                         add a package to package/pack\n"
+         "  daya -v                                    version");
 }
 static void repl(void) {
     puts("Daya " DAYA_VERSION " - type exit to quit. Finish a block with an empty line.");
@@ -77,6 +82,7 @@ int main(int argc, char **argv) {
     atexit(kill_children);
 #endif
     seed_random(); lock_init();
+    g_orig_argv = argv;
     mutex_init(&g_ilock); mutex_lock(&g_ilock);
     get_self_exe(g_self, sizeof g_self);
 

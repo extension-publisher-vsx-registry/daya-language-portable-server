@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon/icon.png" alt="Daya Programming Language Logo" width="200" height="400">
+  <img src="https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/icon/icon.png" alt="Daya Programming Language Logo" width="200" height="400">
 </p>
 
 <h1 align="center">⚡ Daya Programming Language & Portable Server</h1>
@@ -15,7 +15,7 @@
   <a href = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server" ><img src="https://img.shields.io/badge/License-Open%20Source-orange?style=for-the-badge" alt="Open Source"><a/>
 </p>
 
-<img src = "dayaku.png">
+<img src = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/raw/main/dayaku.png">
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-<img src = "dy.png">
+<img src = "https://github.com/extension-publisher-vsx-registry/daya-language-portable-server/blob/main/dy.png">
 
 > **Baru: Daya 3 untuk Windows, Linux, dan macOS** dengan sintaks ala Python, `daya build` lintas platform, dan installer. Lihat [docs/DAYA3.md](docs/DAYA3.md).
 
