@@ -1,6 +1,6 @@
 ﻿{
     "name": "@extension-publisher-vsx-registry/daya-language-portable-server",
-    "version": "3.0.1",
+    "version": "3.0.2",
     "description": "Daya Programming Language \u0026 Portable Server",
     "main": "main.dya",
     "author": "Dwi Bakti N",

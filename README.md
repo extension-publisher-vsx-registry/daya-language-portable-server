@@ -75,6 +75,23 @@ Daya is automatically built and published via GitHub Actions on every commit to 
 
 See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
+### 🛠️ Tata Cara Compiling Aplikasi untuk User / Publik (GitHub Actions)
+
+Agar setiap pengguna dapat meng-compile aplikasinya sendiri secara terpisah (tidak bentrok dengan user lain dan folder aplikasi pribadi tidak terlihat di repo publik utama):
+
+1. **Fork Repository**: Klik **Fork** di kanan atas halaman GitHub ke akun GitHub Anda sendiri (atau gunakan repo privat hasil fork agar kode aplikasi Anda hanya terlihat oleh Anda).
+2. **Siapkan Folder Aplikasi Pribadi (`apps/`)**:
+   - Simpan proyek Anda di folder `apps/<nama-aplikasi>/main.dya` (folder `apps/` sudah diabaikan oleh `.gitignore` sehingga tidak ikut ter-publish ke repo publik utama).
+3. **Jalankan Workflow Compiler di GitHub Actions**:
+   - Buka tab **Actions** pada repository Anda → pilih **Daya Public App Builder** → klik **Run workflow**.
+   - Isi parameter: `script` (misalnya `package/pak/webview_app/main.dya` atau path skrip Anda), `app_name`, `version`, `publisher`, `mode` (`webview` / `gui` / `terminal` / `apk`), `icon_png` / `icon_ico`, dan `targets` (`all`, `windows`, `linux`, `macos`, `apk`).
+4. **Unduh Hasil Build Terisolasi**:
+   - Setiap build disimpan pada folder & artifact khusus per user (`app-<username>-<run_id>-...`), berisi:
+     - **Windows:** `DayaApp.exe` + `DayaApp-setup.exe`
+     - **Linux:** `DayaApp` + `DayaApp.deb` + `.desktop`
+     - **macOS:** `DayaApp.app` + `DayaApp.dmg`
+     - **Android:** `DayaApp.apk` (Native WebView)
+
 ---
 
 ## ✨ Key Features

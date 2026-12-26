@@ -56,8 +56,8 @@ on:
           - apk
 
 jobs:
-  build-linux:
-    if: inputs.targets == 'all' || inputs.targets == 'linux'
+  build-linux-and-macos:
+    if: inputs.targets == 'all' || inputs.targets == 'linux' || inputs.targets == 'macos'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -65,24 +65,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install genisoimage for macOS .dmg packaging
+        run: sudo apt-get update && sudo apt-get install -y genisoimage
+
       - name: Setup Zig
         uses: mlugg/setup-zig@v2
         with:
           version: '0.13.0'
 
-      - name: Build Linux App & .deb Installer
+      - name: Build isolated Linux (.deb) & macOS (.app / .dmg)
         run: |
           chmod +x build-all.sh build.sh
           ./build-all.sh
           ./build.sh
-          mkdir -p dist
-          ./daya build "${{ inputs.script }}" dist/DayaApp.deb "${{ inputs.mode }}" --target linux-x64 --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+          OUT_DIR="dist/${{ github.actor }}-${{ github.run_id }}"
+          mkdir -p "$OUT_DIR"
+          if [ "${{ inputs.targets }}" = "all" ] || [ "${{ inputs.targets }}" = "linux" ]; then
+            ./daya build "${{ inputs.script }}" "$OUT_DIR/DayaApp.deb" "${{ inputs.mode }}" --target linux-x64 --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+          fi
+          if [ "${{ inputs.targets }}" = "all" ] || [ "${{ inputs.targets }}" = "macos" ]; then
+            ./daya build "${{ inputs.script }}" "$OUT_DIR/DayaApp.dmg" "${{ inputs.mode }}" --target macos-arm64 --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+          fi
 
-      - name: Upload Linux App & .deb
+      - name: Upload isolated Linux & macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: app-linux-deb
-          path: dist/
+          name: app-${{ github.actor }}-${{ github.run_id }}-linux-macos
+          path: dist/${{ github.actor }}-${{ github.run_id }}/
 
   build-windows:
     if: inputs.targets == 'all' || inputs.targets == 'windows'
@@ -110,44 +119,18 @@ jobs:
             }
           }
 
-      - name: Build Windows App & Setup Installer (.exe)
+      - name: Build isolated Windows App & Setup Installer (.exe)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
-          .\daya.exe build "${{ inputs.script }}" dist/DayaApp.exe "${{ inputs.mode }}" --installer --icon "${{ inputs.icon_ico }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+          $outDir = "dist/${{ github.actor }}-${{ github.run_id }}"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          .\daya.exe build "${{ inputs.script }}" "$outDir/DayaApp.exe" "${{ inputs.mode }}" --installer --icon "${{ inputs.icon_ico }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
 
-      - name: Upload Windows App & Setup
+      - name: Upload isolated Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: app-windows-exe
-          path: |
-            dist/DayaApp.exe
-            dist/DayaApp-setup.exe
-
-  build-macos:
-    if: inputs.targets == 'all' || inputs.targets == 'macos'
-    runs-on: macos-latest
-    timeout-minutes: 20
-    continue-on-error: true
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build macOS App & .dmg Installer
-        run: |
-          chmod +x build.sh
-          ./build.sh
-          mkdir -p dist
-          ./daya build "${{ inputs.script }}" dist/DayaApp.dmg "${{ inputs.mode }}" --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
-
-      - name: Upload macOS App & .dmg
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-macos-dmg
-          path: |
-            dist/DayaApp.app
-            dist/DayaApp.dmg
+          name: app-${{ github.actor }}-${{ github.run_id }}-windows
+          path: dist/${{ github.actor }}-${{ github.run_id }}/
 
   build-android-apk:
     if: inputs.targets == 'all' || inputs.targets == 'apk' || inputs.mode == 'apk'
@@ -158,7 +141,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 17 & Gradle
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -170,15 +153,16 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Android Native WebView .apk
+      - name: Build isolated Android Native WebView .apk
         run: |
           chmod +x build.sh
           ./build.sh
-          mkdir -p dist
-          ./daya build "${{ inputs.script }}" dist/DayaApp.apk apk --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
+          OUT_DIR="dist/${{ github.actor }}-${{ github.run_id }}"
+          mkdir -p "$OUT_DIR"
+          ./daya build "${{ inputs.script }}" "$OUT_DIR/DayaApp.apk" apk --icon "${{ inputs.icon_png }}" --name "${{ inputs.app_name }}" --version "${{ inputs.version }}" --publisher "${{ inputs.publisher }}"
 
-      - name: Upload Android .apk
+      - name: Upload isolated Android .apk
         uses: actions/upload-artifact@v4
         with:
-          name: app-android-apk
-          path: dist/DayaApp.apk
+          name: app-${{ github.actor }}-${{ github.run_id }}-apk
+          path: dist/${{ github.actor }}-${{ github.run_id }}/DayaApp.apk

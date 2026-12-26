@@ -2,6 +2,10 @@
 build/
 build_obj/
 dist/
+apps/
+*-deb/
+*-android/
+*-setup.iss
 runtimes/
 pkg/
 remaster/

@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 jobs:
-  build-linux:
+  build-linux-and-macos:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -20,18 +20,22 @@ jobs:
         with:
           fetch-depth: 20
 
+      - name: Install genisoimage for macOS .dmg packaging
+        run: sudo apt-get update && sudo apt-get install -y genisoimage
+
       - name: Setup Zig
         uses: mlugg/setup-zig@v2
         with:
           version: '0.13.0'
 
-      - name: Build Linux & cross-platform runtimes, test, and package .deb
+      - name: Build Linux & macOS runtimes, test, and package .deb / .dmg
         run: |
           chmod +x build-all.sh build.sh release.sh installer/install.sh
           ./release.sh
           ./build.sh
           ./daya tests/test.dya
           ./daya build package/pak/webview_app/main.dya dist/DayaApp.deb webview --target linux-x64 --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+          ./daya build package/pak/webview_app/main.dya dist/DayaApp.dmg webview --target macos-arm64 --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
 
       - name: Generate release notes
         run: |
@@ -51,23 +55,24 @@ jobs:
             echo ""
             echo "### Downloads & Platforms"
             echo "* **Windows:** \`daya-setup-win64.exe\` (Setup Installer) & \`DayaApp-setup.exe\`"
-            echo "* **macOS:** \`daya-3.0-macos.tar.gz\` & \`DayaApp.dmg\` (Universal / Apple Silicon)"
+            echo "* **macOS:** \`daya-3.0-macos.tar.gz\` & \`DayaApp.dmg\`"
             echo "* **Linux:** \`daya-3.0-linux.tar.gz\` & \`DayaApp.deb\` (Debian/Ubuntu Installer)"
             echo ""
             echo "**Full Changelog:** [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) | [README.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/README.md)"
           } > release-notes.md
 
-      - name: Upload Linux artifacts
+      - name: Upload Linux & macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: daya-linux
+          name: daya-linux-macos
           path: |
             dist/daya-3.0-linux.tar.gz
             dist/daya-3.0-macos.tar.gz
             dist/DayaApp.deb
+            dist/DayaApp.dmg
             release-notes.md
 
-      - name: Publish Tagged Release (Linux)
+      - name: Publish Tagged Release (Linux & macOS)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
@@ -77,8 +82,9 @@ jobs:
             dist/daya-3.0-linux.tar.gz
             dist/daya-3.0-macos.tar.gz
             dist/DayaApp.deb
+            dist/DayaApp.dmg
 
-      - name: Update Latest Release (Linux)
+      - name: Update Latest Release (Linux & macOS)
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
@@ -90,44 +96,7 @@ jobs:
             dist/daya-3.0-linux.tar.gz
             dist/daya-3.0-macos.tar.gz
             dist/DayaApp.deb
-
-  build-macos:
-    runs-on: macos-latest
-    timeout-minutes: 20
-    continue-on-error: true
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build macOS binary, test, and package .dmg
-        run: |
-          chmod +x build.sh
-          ./build.sh
-          ./daya tests/test.dya
-          mkdir -p dist
-          ./daya build package/pak/webview_app/main.dya dist/DayaApp.dmg webview --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
-
-      - name: Upload macOS .dmg artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: daya-macos-dmg
-          path: dist/DayaApp.dmg
-
-      - name: Publish Tagged Release (macOS .dmg)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/DayaApp.dmg
-
-      - name: Update Latest Release (macOS .dmg)
-        if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Daya Latest (main)
-          prerelease: false
-          files: dist/DayaApp.dmg
+            dist/DayaApp.dmg
 
   build-windows:
     runs-on: windows-latest
