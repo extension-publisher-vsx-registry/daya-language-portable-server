@@ -1,4 +1,4 @@
-# builder - membuat aplikasi mandiri di Windows, Linux, macOS, dan Android APK (Daya 3.0)
+# builder - compile standalone apps & installers for Windows, Linux, macOS, and Android APK (Daya 3.0)
 mod build_app(dya_file, out_file, mode="terminal", icon_file="", target="", app_name="", version="3.0.0", publisher="Dwi Bakti N", installer=0):
     exe = daya_exe()
     cmd = exe + " build \"" + dya_file + "\" \"" + out_file + "\" " + mode

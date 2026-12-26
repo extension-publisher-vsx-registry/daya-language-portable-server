@@ -75,22 +75,46 @@ Daya is automatically built and published via GitHub Actions on every commit to 
 
 See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
-### 🛠️ Tata Cara Compiling Aplikasi untuk User / Publik (GitHub Actions)
+### 🛠️ Complete Tutorial: Private Cross-Platform App Compiling via GitHub Actions
 
-Agar setiap pengguna dapat meng-compile aplikasinya sendiri secara terpisah (tidak bentrok dengan user lain dan folder aplikasi pribadi tidak terlihat di repo publik utama):
+Every user can compile their own customizable WebView/Desktop/Mobile application directly in the cloud without colliding with other users and **without publishing their compiled app publicly**:
 
-1. **Fork Repository**: Klik **Fork** di kanan atas halaman GitHub ke akun GitHub Anda sendiri (atau gunakan repo privat hasil fork agar kode aplikasi Anda hanya terlihat oleh Anda).
-2. **Siapkan Folder Aplikasi Pribadi (`apps/`)**:
-   - Simpan proyek Anda di folder `apps/<nama-aplikasi>/main.dya` (folder `apps/` sudah diabaikan oleh `.gitignore` sehingga tidak ikut ter-publish ke repo publik utama).
-3. **Jalankan Workflow Compiler di GitHub Actions**:
-   - Buka tab **Actions** pada repository Anda → pilih **Daya Public App Builder** → klik **Run workflow**.
-   - Isi parameter: `script` (misalnya `package/pak/webview_app/main.dya` atau path skrip Anda), `app_name`, `version`, `publisher`, `mode` (`webview` / `gui` / `terminal` / `apk`), `icon_png` / `icon_ico`, dan `targets` (`all`, `windows`, `linux`, `macos`, `apk`).
-4. **Unduh Hasil Build Terisolasi**:
-   - Setiap build disimpan pada folder & artifact khusus per user (`app-<username>-<run_id>-...`), berisi:
-     - **Windows:** `DayaApp.exe` + `DayaApp-setup.exe`
-     - **Linux:** `DayaApp` + `DayaApp.deb` + `.desktop`
-     - **macOS:** `DayaApp.app` + `DayaApp.dmg`
-     - **Android:** `DayaApp.apk` (Native WebView)
+1. **Create Your Own Isolated Fork (Private Build Space)**
+   - Click **Fork** in the top-right corner of this GitHub repository to copy it to your own GitHub account.
+   - *(Recommended for privacy)*: In your forked repository **Settings → Danger Zone → Change repository visibility**, set it to **Private** (or keep your app scripts in `apps/` which is ignored by `.gitignore`) so only **you** can view your source code and compiled builds.
+   - **`Daya Public App Builder` never publishes to public GitHub Releases** — compiled files are uploaded strictly as workflow **Artifacts** scoped to your own GitHub run (`app-<username>-<run_id>-...`), so other users cannot overwrite or conflict with your build.
+
+2. **Customize Your WebView App (`apps/my_app/main.dya`)**
+   - Create `apps/my_app/main.dya` (or edit `package/pak/webview_app/main.dya`).
+   - Default WebView example (fully customizable URL, title, window size, icon, and metadata):
+   ```daya
+   ; Customizable Daya WebView App
+   app_title   = "My Daya App"
+   webview_url = "https://dayaku.pages.dev/"
+   win_width   = 1160
+   win_height  = 760
+
+   gui_web app_title webview_url win_width win_height
+   ```
+   - You can replace `"https://dayaku.pages.dev/"` with any web URL or local Daya server (`http://127.0.0.1:18082/`).
+
+3. **Run the Compiler in GitHub Actions**
+   - Open the **Actions** tab in your GitHub repository → select **Daya Public App Builder** → click **Run workflow**.
+   - Fill in the customization inputs:
+     - `script`: path to your `.dya` file (e.g. `package/pak/webview_app/main.dya` or `apps/my_app/main.dya`)
+     - `app_name`: your application display name (e.g. `My Daya App`)
+     - `version`: your application version (e.g. `1.0.0`)
+     - `publisher`: your publisher name
+     - `mode`: `webview`, `gui`, `terminal`, or `apk`
+     - `icon_png` / `icon_ico`: paths to your custom `.png` and `.ico` icons
+     - `targets`: `all`, `windows`, `linux`, `macos`, or `apk`
+
+4. **Download Your Compiled Apps & Installers**
+   - Once the workflow finishes, scroll down to **Artifacts** on your workflow run page (only visible in your own run/repo):
+     - **Windows:** `DayaApp.exe` (WebView app) & `DayaApp-setup.exe` (Inno Setup 7 installer)
+     - **Linux:** `DayaApp` (binary) & `DayaApp.deb` (Debian/Ubuntu installer)
+     - **macOS:** `DayaApp.app` (bundle) & `DayaApp.dmg` (disk image)
+     - **Android:** `DayaApp.apk` (Native WebView APK)
 
 ---
 

@@ -1,32 +1,22 @@
-; Electron-like WebView Desktop & Mobile App in Daya (.dya)
-; Automatically:
-;   1. Starts Laravel (if artisan exists) & npm (if package.json exists) on 127.0.0.1
-;   2. Creates data/app.sqlite in folder data/
-;   3. Starts IOCP server + public/ Web UI (including Windows Package Installer)
-;   4. Opens native WebView window (no terminal window when built with mode: web/webview)
+; Customizable WebView Desktop & Mobile App in Daya (.dya)
+; Default WebView URL: https://dayaku.pages.dev/ (customize any setting below)
 ;
-; Build commands (with icon):
-;   Windows WebView (.exe):  .\daya.exe build package\pak\webview_app\main.dya dist\webview_app.exe webview --icon icon\icon.ico
-;   macOS WebView (.app):    .\daya.exe build package\pak\webview_app\main.dya dist\WebViewApp.app webview --target macos --icon icon\icon.png
-;   Linux WebView (+icon):   .\daya.exe build package\pak\webview_app\main.dya dist\webview_app webview --target linux --icon icon\icon.png
-;   Android Native WebView:  .\daya.exe build package\pak\webview_app\main.dya dist\webview_app.apk apk --icon icon\icon.png
-;   All Desktop Targets:     .\daya.exe build package\pak\webview_app\main.dya dist\webview_app webview --target all --icon icon\icon.png
+; Build commands (with custom icon, name, version, and publisher):
+;   Windows WebView (.exe + setup): .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.exe webview --installer --icon icon/icon.ico --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+;   macOS WebView (.app + .dmg):    .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.dmg webview --target macos --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+;   Linux WebView (+ .deb):         .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.deb webview --target linux --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+;   Android Native WebView (.apk):  .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.apk apk --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
 
-srv_auto_dev
+; --- Customizable App Settings ---
+app_title   = "Daya WebView App"
+webview_url = "https://dayaku.pages.dev/"
+win_width   = 1160
+win_height  = 760
 
-db_open "data/app.sqlite"
-db_exec "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, status TEXT NOT NULL)"
+; Optional: start local backend / database if needed
+; db_open "data/app.sqlite"
+; srv_dir "/public" "./public"
+; srv_listen_bg 18082
+; webview_url = "http://127.0.0.1:18082/"
 
-srv_db "/api/items" "SELECT id, name, status FROM items ORDER BY id DESC"
-srv_db_post "/api/items" "INSERT INTO items (name, status) VALUES (?, ?)"
-srv_stats "/api/stats"
-srv_network "/api/network"
-srv_net_tools
-srv_proxy "/laravel" "127.0.0.1" 8000
-srv_proxy "/npm" "127.0.0.1" 5173
-srv_dir "/public" "./public"
-srv_dir "/icon" "./icon"
-srv_dir "/" "./public"
-
-srv_listen_bg 18082
-gui_web "Daya Desktop App" "http://127.0.0.1:18082/" 1160 760
+gui_web app_title webview_url win_width win_height

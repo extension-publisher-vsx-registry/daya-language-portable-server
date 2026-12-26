@@ -1,14 +1,14 @@
-; Cara Compile Aplikasi Windows WebView (.exe) dengan Icon, Nama Aplikasi, Versi & Publisher
-; Jalankan: .\daya.exe package/pak/build_windows/main.dya
-; Atau langsung lewat CLI:
-;   .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.exe webview --target windows --icon icon/icon.ico --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+; Build Windows WebView App (.exe) & Setup Installer (-setup.exe)
+; Run: .\daya.exe package/pak/build_windows/main.dya
+; Or via CLI:
+;   .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.exe webview --installer --target windows --icon icon/icon.ico --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
 
 import "builder"
 
 mod compile_windows():
-    print "Memulai compile aplikasi Windows WebView (.exe)..."
+    print "Building Windows WebView app (.exe + setup installer)..."
     build_windows_webview("package/pak/webview_app/main.dya", "dist/DayaApp.exe", "icon/icon.ico", "Daya App", "3.0.0", "Dwi Bakti N")
-    print "Selesai! Output: dist/DayaApp.exe"
+    print "Done! Output: dist/DayaApp.exe & dist/DayaApp-setup.exe"
 end
 
 compile_windows()

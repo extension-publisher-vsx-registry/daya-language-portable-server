@@ -1,26 +1,26 @@
-; Contoh Tata Cara Menggunakan Package dari TEMPLATE (package/pack/TEMPLATE/main.dya)
+; Example: How to Use a Custom Package from TEMPLATE (package/pack/TEMPLATE/main.dya)
 ;
-; Cara membuat dan membagikan package sendiri:
-;   1. Salin folder package/pack/TEMPLATE/ ke repository GitHub baru dengan file main.dya di root.
-;   2. Tulis fungsi yang dapat dipakai ulang menggunakan:
-;        mod nama_fungsi(param1, param2):
-;            ret hasil
+; How to create and share your own package:
+;   1. Copy package/pack/TEMPLATE/ to a new GitHub repository with main.dya at the root.
+;   2. Define reusable functions using:
+;        mod function_name(param1, param2):
+;            ret result
 ;        end
-;   3. Pengguna lain dapat menginstal package tersebut dengan:
+;   3. Other users can install your package with:
 ;        daya install https://github.com/user/repo
-;      (atau di Windows: .\daya.exe install https://github.com/user/repo)
-;   4. Impor dan gunakan di skrip .dya mana pun dengan:
-;        import "TEMPLATE"   (atau: import repo)
+;      (or on Windows: .\daya.exe install https://github.com/user/repo)
+;   4. Import and use it in any .dya script:
+;        import "TEMPLATE"   (or: import repo)
 
 import "TEMPLATE"
 
-; Memanggil fungsi dari package/pack/TEMPLATE/main.dya
-pesan = contoh_fungsi("Daya Developer")
-print pesan
+; Call function from package/pack/TEMPLATE/main.dya
+msg = contoh_fungsi("Daya Developer")
+print msg
 
-; Membuat fungsi tambahan di skrip utama menggunakan `mod ... end`
-mod sapa_pengguna(nama, peran):
-    ret "Selamat datang, " + nama + " (" + peran + ")!"
+; Define additional functions using `mod ... end`
+mod greet_user(name, role):
+    ret "Welcome, " + name + " (" + role + ")!"
 end
 
-print sapa_pengguna("Dwi Bakti N", "Publisher")
+print greet_user("Dwi Bakti N", "Publisher")

@@ -1,14 +1,14 @@
-; Cara Compile Aplikasi Linux WebView (+ .desktop & icon .png) dengan Nama Aplikasi, Versi & Publisher
-; Jalankan: .\daya.exe package/pak/build_linux/main.dya
-; Atau langsung lewat CLI:
-;   .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp webview --target linux --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
+; Build Linux WebView App (+ .desktop, .png & .deb installer)
+; Run: .\daya.exe package/pak/build_linux/main.dya
+; Or via CLI:
+;   .\daya.exe build package/pak/webview_app/main.dya dist/DayaApp.deb webview --target linux --icon icon/icon.png --name "Daya App" --version "3.0.0" --publisher "Dwi Bakti N"
 
 import "builder"
 
 mod compile_linux():
-    print "Memulai compile aplikasi Linux WebView..."
+    print "Building Linux WebView app (+ .deb installer)..."
     build_linux_webview("package/pak/webview_app/main.dya", "dist/DayaApp", "icon/icon.png", "Daya App", "3.0.0", "Dwi Bakti N")
-    print "Selesai! Output: dist/DayaApp (+ dist/DayaApp.desktop & dist/DayaApp.png)"
+    print "Done! Output: dist/DayaApp, dist/DayaApp.desktop, dist/DayaApp.png & dist/DayaApp.deb"
 end
 
 compile_linux()
